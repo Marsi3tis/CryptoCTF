@@ -16,12 +16,24 @@
         <div class="collapse navbar-collapse" id="mainNavbar">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="/">Pradžia</a>
+                    <a class="nav-link" href="/" data-en="Home">Pradžia</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/challenges">Uždaviniai</a>
+                    <a class="nav-link" href="/challenges" data-en="Challenges">Uždaviniai</a>
                 </li>
-            </ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="/game" data-en="Game">Žaidimas</a>
+                </li>
+                <li class="nav-item">
+                <label for="siteLanguage" class="visually-hidden">Language</label>
+                <select id="siteLanguage" class="nav-link site-language-select">
+                    <option value="lt">Lithuanian</option>
+                    <option value="en">English</option>
+                    <option value="base64">Base64</option>
+                </select>
+            </li>
+            </ul>   
         </div>
     </div>
 </nav>
+<script src="/js/language.js" defer></script>

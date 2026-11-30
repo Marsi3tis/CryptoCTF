@@ -123,7 +123,7 @@
 }
 
 .challenge-hero-art {
-    background-image: linear-gradient(to right, #080b09 0%, rgba(8,11,9,0.12) 70%), url('/images/cat-hood.jpg');
+    background-image: linear-gradient(to right, #080b09 0%, rgba(8,11,9,0.12) 70%), url('/images/cat-laptop.jpg');
     background-position: center, center 34%;
     background-size: cover;
     min-height: 225px;

@@ -42,8 +42,30 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-/* Poraštė */
-
 footer {
     border-top: 1px solid #343a40;
+}
+.site-language-select {
+    color-scheme: dark;
+    padding: .2rem .6rem;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background-color: #000;
+    color: #bdbdbd;
+    font-family: 'Caveat', 'Comic Sans MS', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.site-language-select:hover,
+.site-language-select:focus-visible {
+    border-color: #26bd50;
+    color: #26bd50;
+}
+
+.site-language-select:focus-visible {
+    outline: 2px solid #26bd50;
+    outline-offset: 3px;
 }

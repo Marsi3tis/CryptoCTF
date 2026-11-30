@@ -34,14 +34,27 @@
 
         <section class="challenge-detail-panel" aria-label="Uždavinio informacija ir atsakymo pateikimas">
             <div class="challenge-detail-meta">
-                <span>Kategorija: <strong><%= challenge.category %></strong></span>
-                <span>Sudėtingumas: <strong><%= challenge.difficulty %></strong></span>
+                <span>
+                    <span data-en="Category:">Kategorija:</span>
+                    <strong data-en="<%= challengeCategoriesEn.get(challenge.category) ?? challenge.category %>">
+                        <%= challenge.category %>
+                    </strong>
+                </span>
+                <span>
+                    <span data-en="Difficulty:">Sudėtingumas:</span>
+                    <strong data-en="<%= challengeDifficultiesEn.get(challenge.difficulty) ?? challenge.difficulty %>">
+                        <%= challenge.difficulty %>
+                    </strong>
+                </span>
                 <span class="challenge-detail-points"><%= challenge.points %> taškų</span>
             </div>
 
             <div class="challenge-detail-content">
                 <h2>Uždavinio aprašymas</h2>
-                <p class="challenge-detail-description"><%= challenge.description %></p>
+                <p class="challenge-detail-description"
+                data-en="<%= challengeDescriptionsEn.get(challenge.description) ?? challenge.description %>">
+                    <%= challenge.description %>
+                </p>
             </div>
 
             <div class="challenge-detail-submit">

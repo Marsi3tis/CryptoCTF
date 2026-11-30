@@ -1,0 +1,62 @@
+.game-page .game-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+}
+
+.game-panel {
+    width: min(100%, 780px);
+    margin-inline: auto;
+    padding: clamp(.75rem, 2.5vw, 1.75rem);
+    background: #0c0f0d;
+    border: 1px solid #347d48;
+    border-radius: 4px;
+}
+
+.game-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 1rem;
+    text-align: center;
+    color: #bebebe;
+}
+
+.game-stats > div + div {
+    border-left: 1px solid #333;
+}
+
+.game-stats strong {
+    display: block;
+    color: #5cdd79;
+    font-family: 'Caveat', 'Comic Sans MS', cursive;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #080b09;
+    outline: 1px solid #347d48;
+    border-radius: 3px;
+    touch-action: none;
+}
+
+.game-controls {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.game-controls p {
+    color: #c7c7c7;
+    margin-bottom: .75rem;
+}
+
+#gameMessage:empty,
+#restartGame[hidden] {
+    display: none;
+}
+
+.game-page header .navbar-nav {
+    flex-wrap: wrap;
+}

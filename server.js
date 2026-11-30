@@ -4,6 +4,29 @@ const path = require('path');
 const db = require('./database/db');
 
 const app = express();
+app.locals.challengeDescriptionsEn = new Map([
+    [
+        'Iššifruok Cezario šifru užkoduotą tekstą.',
+        'Decode the text encrypted with the Caesar cipher.'
+    ],
+    [
+        'Išspręsk demonstracinį XOR uždavinį.',
+        'Solve the sample XOR challenge.'
+    ],
+    [
+        'Išbandyk savo žinias apie RSA kriptosistemą.',
+        'Test your knowledge of the RSA cryptosystem.'
+    ]
+]);
+app.locals.challengeCategoriesEn = new Map([
+    ['Klasikiniai šifrai', 'Classical ciphers']
+]);
+
+app.locals.challengeDifficultiesEn = new Map([
+    ['Lengvas', 'Easy'],
+    ['Vidutinis', 'Medium'],
+    ['Sunkus', 'Hard']
+]);
 const PORT = process.env.PORT || 3000;
 
 // EJS sablonu variklis
@@ -36,7 +59,10 @@ app.get('/challenges', (req, res) => {
 
     res.render('challenges', { challenges });
 });
-
+// game
+app.get('/game', (req, res) =>{
+    res.render('game');
+})
 // Atskiro uzdavinio puslapis
 app.get('/challenges/:id', (req, res) => {
     const challenge = db.prepare(`
