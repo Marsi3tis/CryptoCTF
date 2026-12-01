@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uždavinių valdymas – CryptoCTF</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/challenges.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="challenges-page d-flex flex-column min-vh-100">
+
+    <%- include('partials/navbar') %>
+
+    <main class="container flex-grow-1 py-5">
+
+        <h1 class="admin-title" data-en="Challenge Management">
+            Uždavinių valdymas
+        </h1>
+
+        <div class="d-flex justify-content-between flex-wrap gap-2 my-4">
+
+            <a href="/admin"
+               class="btn btn-outline-success"
+               data-en="Back">
+                Grįžti
+            </a>
+
+            <button class="btn btn-success"
+                    data-en="New challenge" disabled>
+                + Naujas uždavinys
+            </button>
+
+        </div>
+
+        <div class="admin-card table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col" data-en="Title">Pavadinimas</th>
+                        <th scope="col" data-en="Category">Kategorija</th>
+                        <th scope="col" data-en="Difficulty">Sunkumas</th>
+                        <th scope="col" data-en="Points">Taškai</th>
+                        <th scope="col" data-en="Actions">Veiksmai</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% challenges.forEach(challenge => { %>
+
+                        <tr>
+                            <td><%= challenge.id %></td>
+
+                            <td><%= challenge.title %></td>
+
+                            <td data-en="<%= challengeCategoriesEn.get(challenge.category) || challenge.category %>">
+                                <%= challenge.category %>
+                            </td>
+
+                            <td data-en="<%= challengeDifficultiesEn.get(challenge.difficulty) || challenge.difficulty %>">
+                                <%= challenge.difficulty %>
+                            </td>
+
+                            <td><%= challenge.points %></td>
+
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <button class="btn btn-outline-warning btn-sm"
+                                            data-en="Edit" disabled>
+                                        Redaguoti
+                                    </button>
+
+                                    <button class="btn btn-outline-danger btn-sm"
+                                            data-en="Delete" disabled>
+                                        Šalinti
+                                    </button>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    <% }); %>
+
+                    <% if (challenges.length === 0) { %>
+                        <tr>
+                            <td colspan="6"
+                                class="text-center"
+                                data-en="No challenges found.">
+                                Uždavinių nėra.
+                            </td>
+                        </tr>
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
