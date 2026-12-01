@@ -20,20 +20,24 @@
 
 <body class="challenges-page login-page d-flex flex-column min-vh-100">
 
-    <%- include('partials/navbar') %>
+     <header>
+        <%- include('partials/navbar') %>
+    </header>
 
     <main class="container flex-grow-1 py-5">
 
         <section class="auth-panel">
 
-            <p class="auth-eyebrow">CryptoCTF</p>
+        <p class="auth-eyebrow" data-en="Welcome back">
+            Sveiki sugrįžę
+        </p>
 
             <h1 data-en="Login">Prisijungimas</h1>
 
-            <p class="auth-description"
-               data-en="Log in and start solving challenges.">
-                Prisijunk ir pradėk spręsti uždavinius.
-            </p>
+        <p class="auth-description"
+            data-en="Log in, solve challenges and earn points!">
+            Prisijunk, spręsk uždavinius ir rink taškus!
+        </p>
 
             <form action="/login" method="POST">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -69,7 +73,7 @@
                 </div>
 
                 <button type="submit"
-                        class="btn btn-success w-100"
+                class="btn auth-submit w-100"
                         data-en="Log in">
                     Prisijungti
                 </button>

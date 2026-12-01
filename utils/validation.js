@@ -1,4 +1,3 @@
-
 function validateRegistration(username, email, password, confirmPassword) {
     const errors = [];
 
