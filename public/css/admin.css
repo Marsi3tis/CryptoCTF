@@ -1,0 +1,57 @@
+
+.admin-title {
+    font-family: 'Permanent Marker', cursive;
+    color: #39ff14;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.admin-description {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    text-align: center;
+}
+
+.admin-card {
+    height: 100%;
+    padding: 25px;
+    background-color: #101010;
+    border: 1px solid #198754;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(25, 135, 84, 0.15);
+    overflow-wrap: anywhere;
+}
+
+.admin-card h2 {
+    font-family: 'Permanent Marker', cursive;
+    color: #39ff14;
+    font-size: 24px;
+}
+
+.admin-card p {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+}
+
+.admin-card .btn {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+}
+
+
+.admin-card .table {
+    margin-bottom: 0;
+    font-size: 16px;
+}
+
+.admin-card .table th {
+    color: #39ff14;
+}
+
+.admin-card .table td {
+    vertical-align: middle;
+}
+
+.admin-card .table .btn {
+    font-size: 18px;
+}

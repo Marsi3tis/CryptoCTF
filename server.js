@@ -3,6 +3,7 @@ require('dotenv').config();
 const { csrfSync } = require('csrf-sync');
 const { validateRegistration } = require('./utils/validation');
 const { hashPassword, verifyPassword } = require('./utils/password');
+const { requireAuth, requireAdmin } = require('./middleware/auth');
 
 const express = require('express');
 const path = require('path');
@@ -100,19 +101,30 @@ const {
 app.use(csrfSynchronisedProtection);
 
 
+// Naudotojo informacija EJS sablonams
+app.use((req, res, next) => {
+    res.locals.currentUser = req.session.userId
+        ? {
+            id: req.session.userId,
+            username: req.session.username,
+            role: req.session.role
+        }
+        : null;
+
+    res.locals.csrfToken = generateToken(req);
+
+    next();
+});
+
 
 // Pradzios puslapis
-app.get('/', (req, res) => {
-    if (!req.session.userId) {
-        return res.redirect('/login');
-    }
-
+app.get('/', requireAuth, (req, res) => {
     res.render('index');
 });
 
 
 // Uzdaviniu katalogas
-app.get('/challenges', (req, res) => {
+app.get('/challenges', requireAuth, (req, res) => {
     const challenges = db.prepare(`
         SELECT
             challenges.id,
@@ -130,11 +142,11 @@ app.get('/challenges', (req, res) => {
     res.render('challenges', { challenges });
 });
 // game
-app.get('/game', (req, res) =>{
+app.get('/game', requireAuth, (req, res) => {
     res.render('game');
 })
 // Atskiro uzdavinio puslapis
-app.get('/challenges/:id', (req, res) => {
+app.get('/challenges/:id', requireAuth, (req, res) => {
     const challenge = db.prepare(`
         SELECT
             challenges.id,
@@ -285,6 +297,44 @@ app.post('/login', async (req, res) => {
         console.error('Prisijungimo klaida:', error.code);
         res.status(500).send('Prisijungimo klaida.');
     }
+});
+
+
+// Naudotojo atsijungimas
+app.post('/logout', (req, res) => {
+    req.session.destroy((error) => {
+        if (error) {
+            return res.status(500).send('Atsijungimo klaida.');
+        }
+
+        res.clearCookie('cryptoctf.sid');
+
+        res.redirect(303, '/login');
+    });
+});
+
+
+// Administratoriaus puslapis
+app.get('/admin', requireAdmin, (req, res) => {
+    res.render('admin');
+});
+
+// Administratoriaus uzdaviniu sarasas
+app.get('/admin/challenges', requireAdmin, (req, res) => {
+    const challenges = db.prepare(`
+        SELECT
+            challenges.id,
+            challenges.title,
+            challenges.difficulty,
+            challenges.points,
+            categories.name AS category
+        FROM challenges
+        INNER JOIN categories
+            ON challenges.category_id = categories.id
+        ORDER BY challenges.id
+    `).all();
+
+    res.render('admin-challenges', { challenges });
 });
 
 
