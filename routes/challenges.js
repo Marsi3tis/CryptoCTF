@@ -44,9 +44,29 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
 
     return result.changes;
 });
-
 // Uzdaviniu katalogas
 router.get('/challenges', requireAuth, (req, res) => {
+
+    const search = typeof req.query.search === 'string'
+        ? req.query.search.trim().slice(0, 100)
+        : '';
+
+    const category = typeof req.query.category === 'string'
+        ? req.query.category
+        : '';
+
+    const difficulty = typeof req.query.difficulty === 'string'
+        ? req.query.difficulty
+        : '';
+
+    // Kategoriju sarasas filtravimui
+    const categories = db.prepare(`
+        SELECT id, name
+        FROM categories
+        ORDER BY name
+    `).all();
+
+    // Uzdaviniu paieska ir filtravimas
     const challenges = db.prepare(`
         SELECT
             challenges.id,
@@ -58,10 +78,23 @@ router.get('/challenges', requireAuth, (req, res) => {
         FROM challenges
         INNER JOIN categories
             ON challenges.category_id = categories.id
+        WHERE challenges.title LIKE ?
+            AND (? = '' OR challenges.category_id = ?)
+            AND (? = '' OR challenges.difficulty = ?)
         ORDER BY challenges.id
-    `).all();
+    `).all(
+        `%${search}%`,
+        category, category,
+        difficulty, difficulty
+    );
 
-    res.render('challenges', { challenges });
+    res.render('challenges', {
+        challenges,
+        categories,
+        search,
+        category,
+        difficulty
+    });
 });
 
 // Atskiro uzdavinio puslapis

@@ -10,30 +10,175 @@
 </head>
 
 <body class="challenges-page d-flex flex-column min-vh-100">
-        <%- include('partials/navbar') %>
+
+    <%- include('partials/navbar') %>
+
     <main class="challenge-main container flex-grow-1">
+
         <section class="challenge-hero" aria-labelledby="challenges-title">
             <div class="challenge-hero-copy">
-                <p class="challenge-eyebrow" data-en="CTF // CRYPTOGRAPHY">CTF // KRIPTOGRAFIJA</p>
-                <h1 id="challenges-title" data-en="Challenges">Uždaviniai</h1>
+                <p class="challenge-eyebrow" data-en="CTF // CRYPTOGRAPHY">
+                    CTF // KRIPTOGRAFIJA
+                </p>
+
+                <h1 id="challenges-title" data-en="Challenges">
+                    Uždaviniai
+                </h1>
+
                 <p data-en="Choose a challenge, find the hidden answer, and earn points.">
                     Pasirink uždavinį, rask paslėptą atsakymą ir uždirbk taškų.
                 </p>
             </div>
+
             <div class="challenge-hero-art" aria-hidden="true"></div>
         </section>
 
         <section class="challenge-list" aria-labelledby="challenge-list-title">
+
+            <!-- Uzdaviniu paieska ir filtravimas -->
+            <form action="/challenges" method="GET" class="mb-4">
+
+                <div class="row g-2 align-items-end">
+
+                    <!-- Paieska pagal pavadinima -->
+                    <div class="col-md-4">
+                        <label for="search" class="form-label"
+                               data-en="Search">
+                            Paieška
+                        </label>
+
+                        <input type="search"
+                               id="search"
+                               name="search"
+                               class="form-control"
+                               placeholder="Ieškoti uždavinio..."
+                               value="<%= search %>"
+                               maxlength="100">
+                    </div>
+
+                    <!-- Filtravimas pagal kategorija -->
+                    <div class="col-md-3">
+                        <label for="category" class="form-label"
+                               data-en="Category">
+                            Kategorija
+                        </label>
+
+                        <select id="category"
+                                name="category"
+                                class="form-select">
+
+                            <option value="" data-en="All categories">
+                                Visos kategorijos
+                            </option>
+
+                            <% categories.forEach(item => { %>
+                                <option
+                                    value="<%= item.id %>"
+                                    data-en="<%= challengeCategoriesEn.get(item.name) ?? item.name %>"
+                                    <%= String(item.id) === category ? 'selected' : '' %>>
+                                    <%= item.name %>
+                                </option>
+                            <% }); %>
+
+                        </select>
+                    </div>
+
+                    <!-- Filtravimas pagal sunkuma -->
+                    <div class="col-md-3">
+                        <label for="difficulty" class="form-label"
+                               data-en="Difficulty">
+                            Sunkumas
+                        </label>
+
+                        <select id="difficulty"
+                                name="difficulty"
+                                class="form-select">
+
+                            <option value="" data-en="All difficulties">
+                                Visi sunkumai
+                            </option>
+
+                            <option value="Lengvas" data-en="Easy"
+                                <%= difficulty === 'Lengvas' ? 'selected' : '' %>>
+                                Lengvas
+                            </option>
+
+                            <option value="Vidutinis" data-en="Medium"
+                                <%= difficulty === 'Vidutinis' ? 'selected' : '' %>>
+                                Vidutinis
+                            </option>
+
+                            <option value="Sunkus" data-en="Hard"
+                                <%= difficulty === 'Sunkus' ? 'selected' : '' %>>
+                                Sunkus
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- Paieskos mygtukas -->
+                    <div class="col-md-2">
+                        <button type="submit"
+                                class="btn challenge-button w-100"
+                                data-en="Search">
+                            Ieškoti
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Filtru isvalymas -->
+                <% if (search || category || difficulty) { %>
+                    <a href="/challenges"
+                       class="btn btn-outline-secondary btn-sm mt-3"
+                       data-en="Clear filters">
+                        Išvalyti filtrus
+                    </a>
+                <% } %>
+
+            </form>
+
+            <!-- Uzdaviniu saraso antraste -->
             <div class="challenge-section-heading">
-                <h2 id="challenge-list-title" data-en="All challenges">Visi iššūkiai</h2>
-                <p><span data-en="Challenges:">Uždavinių:</span> <%= challenges.length %></p>
+
+                <% if (search || category || difficulty) { %>
+                    <h2 id="challenge-list-title" data-en="Search results">
+                        Paieškos rezultatai
+                    </h2>
+                <% } else { %>
+                    <h2 id="challenge-list-title" data-en="All challenges">
+                        Visi iššūkiai
+                    </h2>
+                <% } %>
+
+                <p>
+                    <span data-en="Challenges:">Uždavinių:</span>
+                    <%= challenges.length %>
+                </p>
+
             </div>
 
+            <!-- Tikriname, ar yra uzdaviniu -->
             <% if (challenges.length === 0) { %>
-                <p class="challenge-empty" data-en="There are no challenges yet.">
-                    Uždavinių kol kas nėra.
-                </p>
+
+                <% if (search || category || difficulty) { %>
+
+                    <p class="challenge-empty"
+                       data-en="No challenges match your search.">
+                        Pagal pasirinktus filtrus uždavinių nerasta.
+                    </p>
+
+                <% } else { %>
+
+                    <p class="challenge-empty"
+                       data-en="There are no challenges yet.">
+                        Uždavinių kol kas nėra.
+                    </p>
+
+                <% } %>
+
             <% } else { %>
+
                 <%
                     const difficultyTranslations = new Map([
                         ['Lengvas', 'Easy'],
@@ -41,50 +186,85 @@
                         ['Sunkus', 'Hard']
                     ]);
                 %>
+
+                <!-- Uzdaviniu korteles -->
                 <div class="row g-4">
+
                     <% challenges.forEach(challenge => { %>
+
                         <div class="col-md-6 col-lg-4">
+
                             <article class="card challenge-card h-100">
+
                                 <div class="card-body d-flex flex-column">
+
+                                    <!-- Kategorija -->
                                     <p class="challenge-card-kicker">
-                                        CTF / <span data-en="<%= challengeCategoriesEn.get(challenge.category) ?? challenge.category %>"><%= challenge.category %></span>
+                                        CTF /
+                                        <span data-en="<%= challengeCategoriesEn.get(challenge.category) ?? challenge.category %>">
+                                            <%= challenge.category %>
+                                        </span>
                                     </p>
-                                    <h3 class="challenge-card-title"><%= challenge.title %></h3>
+
+                                    <!-- Pavadinimas -->
+                                    <h3 class="challenge-card-title">
+                                        <%= challenge.title %>
+                                    </h3>
+
+                                    <!-- Aprasymas -->
                                     <p class="challenge-card-description"
-                                    data-en="<%= challengeDescriptionsEn.get(challenge.description) ?? challenge.description %>">
+                                       data-en="<%= challengeDescriptionsEn.get(challenge.description) ?? challenge.description %>">
                                         <%= challenge.description %>
                                     </p>
 
+                                    <!-- Sunkumas ir taskai -->
                                     <div class="challenge-card-meta mt-auto">
+
                                         <span>
-                                            <span data-en="Difficulty:">Sudėtingumas:</span>
+                                            <span data-en="Difficulty:">
+                                                Sudėtingumas:
+                                            </span>
+
                                             <strong data-en="<%= difficultyTranslations.get(challenge.difficulty) ?? challenge.difficulty %>">
                                                 <%= challenge.difficulty %>
                                             </strong>
                                         </span>
+
                                         <span class="challenge-points">
                                             <%= challenge.points %>
+
                                             <span data-en="<%= Number(challenge.points) === 1 ? 'point' : 'points' %>">
                                                 <%= Number(challenge.points) === 1 ? 'taškas' : 'taškų' %>
                                             </span>
                                         </span>
+
                                     </div>
 
+                                    <!-- Nuoroda i uzdavini -->
                                     <a class="btn challenge-button"
                                        href="/challenges/<%= challenge.id %>"
                                        data-en="Solve challenge">
                                         Spręsti uždavinį
                                     </a>
+
                                 </div>
+
                             </article>
+
                         </div>
-                    <% }) %>
+
+                    <% }); %>
+
                 </div>
+
             <% } %>
+
         </section>
+
     </main>
 
     <%- include('partials/footer') %>
     <%- include('partials/scripts') %>
+
 </body>
 </html>
