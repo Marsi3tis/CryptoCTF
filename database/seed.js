@@ -1,12 +1,11 @@
 
 const db = require('./db');
 const { hashFlag } = require('../utils/flag');
+const challenges = require('./challenge-data');
 
-// Kategorijos
+// Unikalios uzdaviniu kategorijos
 const categories = [
-    'Klasikiniai šifrai',
-    'XOR',
-    'RSA'
+    ...new Set(challenges.map(challenge => challenge.category))
 ];
 
 const insertCategory = db.prepare(`
@@ -14,44 +13,16 @@ const insertCategory = db.prepare(`
     VALUES (?)
 `);
 
-for (const category of categories) {
-    insertCategory.run(category);
-}
-
-// Demonstraciniai uzdaviniai
-const challenges = [
-    {
-        title: 'Caesar Cipher',
-        description: 'Iššifruok Cezario šifru užkoduotą tekstą.',
-        category: 'Klasikiniai šifrai',
-        difficulty: 'Lengvas',
-        points: 100,
-        flag: 'CTF{caesar_demo}'
-    },
-    {
-        title: 'XOR Challenge',
-        description: 'Išspręsk demonstracinį XOR uždavinį.',
-        category: 'XOR',
-        difficulty: 'Vidutinis',
-        points: 200,
-        flag: 'CTF{xor_demo}'
-    },
-    {
-        title: 'RSA Challenge',
-        description: 'Išbandyk savo žinias apie RSA kriptosistemą.',
-        category: 'RSA',
-        difficulty: 'Sunkus',
-        points: 300,
-        flag: 'CTF{rsa_demo}'
-    }
-];
-
 const getCategory = db.prepare(`
-    SELECT id FROM categories WHERE name = ?
+    SELECT id
+    FROM categories
+    WHERE name = ?
 `);
 
 const getChallenge = db.prepare(`
-    SELECT id FROM challenges WHERE title = ?
+    SELECT id, description, flag_hash
+    FROM challenges
+    WHERE title = ?
 `);
 
 const insertChallenge = db.prepare(`
@@ -66,26 +37,100 @@ const insertChallenge = db.prepare(`
     VALUES (?, ?, ?, ?, ?, ?)
 `);
 
-for (const challenge of challenges) {
-    const category = getCategory.get(challenge.category);
+const updateChallenge = db.prepare(`
+    UPDATE challenges
+    SET description = ?
+    WHERE id = ?
+`);
 
-    if (!getChallenge.get(challenge.title)) {
-        insertChallenge.run(
-            category.id,
-            challenge.title,
-            challenge.description,
-            challenge.difficulty,
-            challenge.points,
-            hashFlag(challenge.flag)
-        );
+// Senieji demonstraciniu uzdaviniu aprasymai
+const oldDescriptions = new Map([
+    [
+        'Caesar Cipher',
+        'Iššifruok Cezario šifru užkoduotą tekstą.'
+    ],
+    [
+        'XOR Challenge',
+        'Išspręsk demonstracinį XOR uždavinį.'
+    ],
+    [
+        'RSA Challenge',
+        'Išbandyk savo žinias apie RSA kriptosistemą.'
+    ]
+]);
+
+// Duomenu uzpildymo transakcija
+const seedDatabase = db.transaction(() => {
+
+    let inserted = 0;
+    let updated = 0;
+    let skipped = 0;
+
+    // Kategoriju sukurimas
+    for (const category of categories) {
+        insertCategory.run(category);
     }
-}
+
+    // Uzdaviniu pridejimas ir atnaujinimas
+    for (const challenge of challenges) {
+
+        const category = getCategory.get(challenge.category);
+        const existing = getChallenge.get(challenge.title);
+        const flagHash = hashFlag(challenge.flag);
+
+        if (!existing) {
+
+            insertChallenge.run(
+                category.id,
+                challenge.title,
+                challenge.description,
+                challenge.difficulty,
+                challenge.points,
+                flagHash
+            );
+
+            inserted++;
+
+        } else if (
+            existing.description === oldDescriptions.get(challenge.title) &&
+            existing.flag_hash === flagHash
+        ) {
+
+            updateChallenge.run(
+                challenge.description,
+                existing.id
+            );
+
+            updated++;
+
+        } else {
+
+            skipped++;
+
+        }
+    }
+
+    return { inserted, updated, skipped };
+});
+
+const result = seedDatabase();
 
 console.log('Database seeded successfully!');
+console.log(`Inserted challenges: ${result.inserted}`);
+console.log(`Updated challenges: ${result.updated}`);
+console.log(`Skipped challenges: ${result.skipped}`);
 
 console.table(db.prepare(`
-    SELECT id, title, difficulty, points
+    SELECT
+        challenges.id,
+        challenges.title,
+        categories.name AS category,
+        challenges.difficulty,
+        challenges.points
     FROM challenges
+    INNER JOIN categories
+        ON challenges.category_id = categories.id
+    ORDER BY challenges.id
 `).all());
 
 db.close();

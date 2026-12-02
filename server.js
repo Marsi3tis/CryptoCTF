@@ -6,6 +6,7 @@ const session = require('express-session');
 const Database = require('better-sqlite3');
 const SQLiteStore = require('better-sqlite3-session-store')(session);
 const { csrfSync } = require('csrf-sync');
+const challengeData = require('./database/challenge-data');
 
 const { loadCurrentUser } = require('./middleware/auth');
 
@@ -33,12 +34,22 @@ app.locals.challengeDescriptionsEn = new Map([
     [
         'Išbandyk savo žinias apie RSA kriptosistemą.',
         'Test your knowledge of the RSA cryptosystem.'
-    ]
+    ],
+
+    ...challengeData.map(challenge => [
+        challenge.description,
+        challenge.descriptionEn
+    ])
 ]);
 
 // Kategoriju vertimai
 app.locals.challengeCategoriesEn = new Map([
-    ['Klasikiniai šifrai', 'Classical ciphers']
+    ['Klasikiniai šifrai', 'Classical ciphers'],
+    ['Kodavimas', 'Encoding'],
+    ['XOR', 'XOR'],
+    ['RSA', 'RSA'],
+    ['Raktų apsikeitimas', 'Key exchange'],
+    ['Kombinuoti šifrai', 'Combined ciphers']
 ]);
 
 // Sudetingumo vertimai
