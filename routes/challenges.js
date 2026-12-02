@@ -44,8 +44,11 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
 
     return result.changes;
 });
+
 // Uzdaviniu katalogas
 router.get('/challenges', requireAuth, (req, res) => {
+
+    const userId = req.user.id;
 
     const search = typeof req.query.search === 'string'
         ? req.query.search.trim().slice(0, 100)
@@ -66,7 +69,7 @@ router.get('/challenges', requireAuth, (req, res) => {
         ORDER BY name
     `).all();
 
-    // Uzdaviniu paieska ir filtravimas
+    // Uzdaviniu paieska, filtravimas ir sprendimo busena
     const challenges = db.prepare(`
         SELECT
             challenges.id,
@@ -74,15 +77,27 @@ router.get('/challenges', requireAuth, (req, res) => {
             challenges.description,
             challenges.difficulty,
             challenges.points,
-            categories.name AS category
+            categories.name AS category,
+
+            EXISTS (
+                SELECT 1
+                FROM solves
+                WHERE solves.challenge_id = challenges.id
+                    AND solves.user_id = ?
+            ) AS is_solved
+
         FROM challenges
         INNER JOIN categories
             ON challenges.category_id = categories.id
+
         WHERE challenges.title LIKE ?
             AND (? = '' OR challenges.category_id = ?)
             AND (? = '' OR challenges.difficulty = ?)
+
         ORDER BY challenges.id
+
     `).all(
+        userId,
         `%${search}%`,
         category, category,
         difficulty, difficulty
@@ -99,6 +114,7 @@ router.get('/challenges', requireAuth, (req, res) => {
 
 // Atskiro uzdavinio puslapis
 router.get('/challenges/:id', requireAuth, (req, res) => {
+
     const challenge = db.prepare(`
         SELECT
             challenges.id,
@@ -138,6 +154,7 @@ router.get('/challenges/:id', requireAuth, (req, res) => {
 
 // Flag pateikimas ir tikrinimas
 router.post('/challenges/:id/submit', requireAuth, (req, res, next) => {
+
     const { flag } = req.body ?? {};
 
     // Uzdavinio paieska

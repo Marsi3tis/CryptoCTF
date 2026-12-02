@@ -211,6 +211,25 @@
                                         <%= challenge.title %>
                                     </h3>
 
+
+                                    <!-- Uzdavinio sprendimo busena -->
+                                    <% if (challenge.is_solved) { %>
+
+                                        <span class="challenge-status challenge-status-solved"
+                                            data-en="✓ Solved">
+                                            ✓ Išspręsta
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="challenge-status challenge-status-unsolved"
+                                            data-en="Not solved">
+                                            Neišspręsta
+                                        </span>
+
+                                    <% } %>
+
+
                                     <!-- Aprasymas -->
                                     <p class="challenge-card-description"
                                        data-en="<%= challengeDescriptionsEn.get(challenge.description) ?? challenge.description %>">
@@ -240,12 +259,25 @@
 
                                     </div>
 
+
                                     <!-- Nuoroda i uzdavini -->
-                                    <a class="btn challenge-button"
-                                       href="/challenges/<%= challenge.id %>"
-                                       data-en="Solve challenge">
-                                        Spręsti uždavinį
-                                    </a>
+                                    <% if (challenge.is_solved) { %>
+
+                                        <a class="btn challenge-button challenge-button-solved"
+                                        href="/challenges/<%= challenge.id %>"
+                                        data-en="View challenge">
+                                            Peržiūrėti uždavinį
+                                        </a>
+
+                                    <% } else { %>
+
+                                        <a class="btn challenge-button"
+                                        href="/challenges/<%= challenge.id %>"
+                                        data-en="Solve challenge">
+                                            Spręsti uždavinį
+                                        </a>
+
+                                    <% } %>
 
                                 </div>
 

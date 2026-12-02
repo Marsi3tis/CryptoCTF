@@ -176,3 +176,42 @@
 @media (prefers-reduced-motion: reduce) {
     .challenges-page .challenge-card { transition: none; }
 }
+
+/* Uzdaviniu sprendimo busena */
+
+.challenge-status {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.challenge-status-solved {
+    color: #58df7c;
+    background: rgba(38, 189, 80, 0.1);
+    border: 1px solid #347d48;
+}
+
+.challenge-status-unsolved {
+    color: var(--color-muted);
+    background: transparent;
+    border: 1px solid #555;
+}
+
+/* Isspresto uzdavinio mygtukas */
+
+.challenges-page .challenge-button-solved {
+    background: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.challenges-page .challenge-button-solved:hover,
+.challenges-page .challenge-button-solved:focus-visible {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #000;
+}
