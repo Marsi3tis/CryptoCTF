@@ -1,14 +1,6 @@
 
 const db = require('./db');
-const crypto = require('crypto');
-
-// Flag maisos funkcija
-function hashFlag(flag) {
-    return crypto
-        .createHash('sha256')
-        .update(flag)
-        .digest('hex');
-}
+const { hashFlag } = require('../utils/flag');
 
 // Kategorijos
 const categories = [

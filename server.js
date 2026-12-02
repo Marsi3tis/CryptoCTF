@@ -9,14 +9,18 @@ const { csrfSync } = require('csrf-sync');
 
 const { loadCurrentUser } = require('./middleware/auth');
 
-// routes
+// Marsrutai
 const adminRoutes = require('./routes/admin');
 const challengeRoutes = require('./routes/challenges');
 const pageRoutes = require('./routes/pages');
 const authRoutes = require('./routes/auth');
+const profileRoutes = require('./routes/profile');
 
 const app = express();
 
+const PORT = process.env.PORT || 3000;
+
+// Uzdaviniu aprasymu vertimai
 app.locals.challengeDescriptionsEn = new Map([
     [
         'Iššifruok Cezario šifru užkoduotą tekstą.',
@@ -31,16 +35,18 @@ app.locals.challengeDescriptionsEn = new Map([
         'Test your knowledge of the RSA cryptosystem.'
     ]
 ]);
+
+// Kategoriju vertimai
 app.locals.challengeCategoriesEn = new Map([
     ['Klasikiniai šifrai', 'Classical ciphers']
 ]);
 
+// Sudetingumo vertimai
 app.locals.challengeDifficultiesEn = new Map([
     ['Lengvas', 'Easy'],
     ['Vidutinis', 'Medium'],
     ['Sunkus', 'Hard']
 ]);
-const PORT = process.env.PORT || 3000;
 
 // EJS sablonu variklis
 app.set('view engine', 'ejs');
@@ -48,8 +54,6 @@ app.set('views', path.join(__dirname, 'views'));
 
 // Statiniai failai
 app.use(express.static(path.join(__dirname, 'public')));
-
-
 
 // Slapto sesijos rakto tikrinimas
 if (!/^[a-f0-9]{64}$/i.test(process.env.SESSION_SECRET || '')) {
@@ -81,7 +85,6 @@ app.use(session({
     }
 }));
 
-
 // HTML formu duomenu nuskaitymas
 app.use(express.urlencoded({
     extended: false,
@@ -109,11 +112,15 @@ app.use((req, res, next) => {
     res.locals.csrfToken = generateToken(req);
     next();
 });
+
+// Marsrutu prijungimas
 app.use(adminRoutes);
 app.use(challengeRoutes);
 app.use(pageRoutes);
 app.use(authRoutes);
-// error puslapis
+app.use(profileRoutes);
+
+// 404 klaidos puslapis
 app.use((req, res) => {
     res.status(404).render('error', {
         statusCode: 404,
@@ -146,7 +153,6 @@ app.use((error, req, res, next) => {
         message: 'Įvyko netikėta klaida.'
     });
 });
-
 
 // Serverio paleidimas
 app.listen(PORT, () => {

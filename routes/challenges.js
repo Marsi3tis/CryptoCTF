@@ -1,8 +1,49 @@
 const express = require('express');
 const db = require('../database/db');
 const { requireAuth } = require('../middleware/auth');
+const { verifyFlag } = require('../utils/flag');
 
 const router = express.Router();
+
+// Bandymo ir sprendimo issaugojimo transakcija
+const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
+
+    // Bandymo issaugojimas
+    db.prepare(`
+        INSERT INTO submissions (
+            user_id,
+            challenge_id,
+            is_correct
+        )
+        VALUES (?, ?, ?)
+    `).run(
+        userId,
+        challenge.id,
+        isCorrect ? 1 : 0
+    );
+
+    // Neteisingam atsakymui taskai neskiriami
+    if (!isCorrect) {
+        return 0;
+    }
+
+    // Teisingo sprendimo issaugojimas
+    const result = db.prepare(`
+        INSERT INTO solves (
+            user_id,
+            challenge_id,
+            points_earned
+        )
+        VALUES (?, ?, ?)
+        ON CONFLICT(user_id, challenge_id) DO NOTHING
+    `).run(
+        userId,
+        challenge.id,
+        challenge.points
+    );
+
+    return result.changes;
+});
 
 // Uzdaviniu katalogas
 router.get('/challenges', requireAuth, (req, res) => {
@@ -39,6 +80,7 @@ router.get('/challenges/:id', requireAuth, (req, res) => {
         WHERE challenges.id = ?
     `).get(req.params.id);
 
+    // Tikriname, ar uzdavinys egzistuoja
     if (!challenge) {
         return res.status(404).render('error', {
             statusCode: 404,
@@ -47,7 +89,104 @@ router.get('/challenges/:id', requireAuth, (req, res) => {
         });
     }
 
-    res.render('challenge', { challenge });
+    // Atsakymo tikrinimo pranesimas
+    let flagResult = null;
+
+    if (req.session.flagResult?.challengeId === challenge.id) {
+        flagResult = req.session.flagResult;
+        delete req.session.flagResult;
+    }
+
+    res.render('challenge', {
+        challenge,
+        flagResult
+    });
+});
+
+// Flag pateikimas ir tikrinimas
+router.post('/challenges/:id/submit', requireAuth, (req, res, next) => {
+    const { flag } = req.body ?? {};
+
+    // Uzdavinio paieska
+    const challenge = db.prepare(`
+        SELECT id, flag_hash, points
+        FROM challenges
+        WHERE id = ?
+    `).get(req.params.id);
+
+    // Tikriname, ar uzdavinys egzistuoja
+    if (!challenge) {
+        return res.status(404).render('error', {
+            statusCode: 404,
+            title: 'Uždavinys nerastas',
+            message: 'Ieškomas uždavinys neegzistuoja.'
+        });
+    }
+
+    // Atsakymo validavimas
+    if (typeof flag !== 'string' ||
+        flag.trim().length === 0 ||
+        flag.length > 200) {
+
+        req.session.flagResult = {
+            challengeId: challenge.id,
+            type: 'warning',
+            message: 'Įvesk tinkamą flag.',
+            messageEn: 'Enter a valid flag.'
+        };
+
+    } else {
+
+        // Flag tikrinimas
+        const isCorrect = verifyFlag(
+            flag.trim(),
+            challenge.flag_hash
+        );
+
+        // Bandymo ir sprendimo issaugojimas
+        const changes = saveSubmission(
+            req.user.id,
+            challenge,
+            isCorrect
+        );
+
+        // Neteisingas atsakymas
+        if (!isCorrect) {
+            req.session.flagResult = {
+                challengeId: challenge.id,
+                type: 'danger',
+                message: 'Neteisingas flag. Bandyk dar kartą.',
+                messageEn: 'Incorrect flag. Try again.'
+            };
+
+        // Teisingas atsakymas ir skirti taskai
+        } else if (changes === 1) {
+            req.session.flagResult = {
+                challengeId: challenge.id,
+                type: 'success',
+                message: `Teisingas flag! Gavai ${challenge.points} taškų.`,
+                messageEn: `Correct flag! You earned ${challenge.points} points.`
+            };
+
+        // Uzdavinys jau buvo issprestas
+        } else {
+            req.session.flagResult = {
+                challengeId: challenge.id,
+                type: 'info',
+                message: 'Šį uždavinį jau išsprendei. Papildomi taškai neskiriami.',
+                messageEn: 'You have already solved this challenge. No additional points awarded.'
+            };
+        }
+    }
+
+    // Sesijos issaugojimas ir nukreipimas
+    req.session.save((error) => {
+        if (error) {
+            return next(error);
+        }
+
+        res.redirect(303, `/challenges/${challenge.id}`);
+    });
 });
 
 module.exports = router;
