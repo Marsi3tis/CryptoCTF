@@ -3,6 +3,7 @@
     --color-background: #000;
     --color-primary: #26bd50;
     --color-primary-hover: #58df7c;
+    --color-accent: #20c997;
     --color-panel: #0c0f0d;
     --color-hero: #080b09;
 
@@ -20,6 +21,38 @@
     --font-body: Arial, sans-serif;
 }
 
+/* Alternatyvios svetaines temos */
+
+/* Melyna tema */
+:root[data-theme="blue"] {
+    --color-primary: #4b9eff;
+    --color-primary-hover: #82bdff;
+    --color-accent: #4b9eff;
+    --color-panel: #0c1017;
+    --color-hero: #080b12;
+    --color-border-green: #305d90;
+}
+
+/* Violetine tema */
+:root[data-theme="purple"] {
+    --color-primary: #b47aff;
+    --color-primary-hover: #d0a8ff;
+    --color-accent: #b47aff;
+    --color-panel: #130d19;
+    --color-hero: #0c0812;
+    --color-border-green: #69469a;
+}
+
+/* Raudona tema */
+:root[data-theme="red"] {
+    --color-primary: #ff6464;
+    --color-primary-hover: #ff9696;
+    --color-accent: #ff6464;
+    --color-panel: #170c0c;
+    --color-hero: #120808;
+    --color-border-green: #963e3e;
+}
+
 /* Bendri svetainės stiliai */
 
 body {
@@ -33,13 +66,13 @@ body {
 }
 
 .navbar-brand {
-    color: #20c997 !important;
+    color: var(--color-accent) !important;
 }
 
 /* Pagrindinė antraštė */
 
 main h1 {
-    color: #20c997;
+    color: var(--color-accent);
 }
 
 /* Uždavinių ir informacijos kortelės */
@@ -59,13 +92,14 @@ main h1 {
 
 a:focus-visible,
 button:focus-visible {
-    outline: 2px solid #20c997;
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
 
 footer {
     border-top: 1px solid #343a40;
 }
+
 .site-language-select {
     color-scheme: dark;
     padding: .2rem .6rem;
@@ -211,7 +245,6 @@ footer {
     }
 }
 
-
 /* Administratoriaus navigacija */
 
 :is(.home-page, .challenges-page) header .navbar-nav.admin-navigation {
@@ -236,4 +269,31 @@ footer {
     :is(.home-page, .challenges-page) header .admin-navigation .nav-link {
         font-size: clamp(1.5rem, 5vw, 2.2rem);
     }
+}
+
+/* Svetaines temos pasirinkimas */
+
+.site-theme-select {
+    color-scheme: dark;
+    padding: .2rem .6rem;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background-color: #000;
+    color: #bdbdbd;
+    font-family: var(--font-handwritten);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.site-theme-select:hover,
+.site-theme-select:focus-visible {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.site-theme-select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }

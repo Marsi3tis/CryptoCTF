@@ -1,7 +1,30 @@
+/* Administravimo temu spalvos */
+
+:root {
+    --admin-title-color: #39ff14;
+    --admin-card-background: #101010;
+    --admin-card-border: #198754;
+    --admin-card-shadow: rgba(25, 135, 84, 0.15);
+}
+
+/* Alternatyvios temos */
+
+:root[data-theme="blue"],
+:root[data-theme="purple"],
+:root[data-theme="red"] {
+    --admin-title-color: var(--color-primary);
+    --admin-card-background: var(--color-panel);
+    --admin-card-border: var(--color-border-green);
+    --admin-card-shadow: color-mix(
+        in srgb, var(--color-primary) 15%, transparent
+    );
+}
+
+/* Administravimo antrastes */
 
 .admin-title {
     font-family: 'Permanent Marker', cursive;
-    color: #39ff14;
+    color: var(--admin-title-color);
     text-align: center;
     overflow-wrap: anywhere;
 }
@@ -12,19 +35,21 @@
     text-align: center;
 }
 
+/* Administravimo korteles */
+
 .admin-card {
     height: 100%;
     padding: 25px;
-    background-color: #101010;
-    border: 1px solid #198754;
+    background-color: var(--admin-card-background);
+    border: 1px solid var(--admin-card-border);
     border-radius: 12px;
-    box-shadow: 0 0 20px rgba(25, 135, 84, 0.15);
+    box-shadow: 0 0 20px var(--admin-card-shadow);
     overflow-wrap: anywhere;
 }
 
 .admin-card h2 {
     font-family: 'Permanent Marker', cursive;
-    color: #39ff14;
+    color: var(--admin-title-color);
     font-size: 24px;
 }
 
@@ -38,6 +63,7 @@
     font-size: 22px;
 }
 
+/* Administravimo lenteles */
 
 .admin-card .table {
     margin-bottom: 0;
@@ -45,7 +71,7 @@
 }
 
 .admin-card .table th {
-    color: #39ff14;
+    color: var(--admin-title-color);
 }
 
 .admin-card .table td {
@@ -54,4 +80,100 @@
 
 .admin-card .table .btn {
     font-size: 18px;
+}
+
+/* Bootstrap mygtukai alternatyviose temose */
+
+:root:is(
+    [data-theme="blue"],
+    [data-theme="purple"],
+    [data-theme="red"]
+) main .btn-success {
+    --bs-btn-color: #000;
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: var(--color-primary-hover);
+    --bs-btn-hover-border-color: var(--color-primary-hover);
+
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: var(--color-primary-hover);
+    --bs-btn-active-border-color: var(--color-primary-hover);
+
+    --bs-btn-disabled-color: #000;
+    --bs-btn-disabled-bg: var(--color-primary);
+    --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+:root:is(
+    [data-theme="blue"],
+    [data-theme="purple"],
+    [data-theme="red"]
+) main .btn-outline-success {
+    --bs-btn-color: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: var(--color-primary);
+    --bs-btn-hover-border-color: var(--color-primary);
+
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: var(--color-primary-hover);
+    --bs-btn-active-border-color: var(--color-primary-hover);
+
+    --bs-btn-disabled-color: var(--color-primary);
+    --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+/* Mygtuku fokusas */
+
+:root:is(
+    [data-theme="blue"],
+    [data-theme="purple"],
+    [data-theme="red"]
+) main :is(
+    .btn-success,
+    .btn-outline-success
+):focus-visible {
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb, var(--color-primary) 30%, transparent
+    );
+}
+
+/* Administravimo formos */
+
+:root:is(
+    [data-theme="blue"],
+    [data-theme="purple"],
+    [data-theme="red"]
+) .admin-card :is(.form-control, .form-select) {
+    background-color: var(--color-hero);
+    border-color: var(--color-border-green);
+    color: var(--color-text);
+}
+
+:root:is(
+    [data-theme="blue"],
+    [data-theme="purple"],
+    [data-theme="red"]
+) .admin-card :is(.form-control, .form-select):focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb, var(--color-primary) 20%, transparent
+    );
+}
+
+/* Lenteliu spalvos alternatyviose temose */
+
+:root:is(
+    [data-theme="blue"],
+    [data-theme="purple"],
+    [data-theme="red"]
+) .admin-card .table {
+    --bs-table-color: var(--color-text);
+    --bs-table-bg: var(--color-hero);
+    --bs-table-border-color: var(--color-border-green);
+    --bs-table-hover-color: var(--color-text);
+    --bs-table-hover-bg: var(--color-panel);
 }

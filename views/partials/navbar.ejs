@@ -79,6 +79,27 @@
                         </select>
                     </li>
 
+                    
+                <!-- Svetaines temos pasirinkimas -->
+                <li class="nav-item">
+                    <label for="siteTheme"
+                        class="visually-hidden"
+                        data-en="Theme">
+                        Tema
+                    </label>
+
+                    <select id="siteTheme"
+                            class="nav-link site-theme-select">
+
+                        <option value="green" data-en="Green">Žalia</option>
+                        <option value="blue" data-en="Blue">Mėlyna</option>
+                        <option value="purple" data-en="Purple">Violetinė</option>
+                        <option value="red" data-en="Red">Raudona</option>
+
+                    </select>
+                </li>
+
+
                 </ul>
 
                 <% if (currentUser) { %>

@@ -1,3 +1,27 @@
+/* Autentifikavimo temu spalvos */
+
+:root {
+    --auth-panel-background: #101513;
+    --auth-panel-border: #267d45;
+    --auth-input-border: #426d51;
+    --auth-focus-shadow: rgba(38, 189, 80, 0.2);
+    --auth-submit-hover: #1fa142;
+}
+
+:root[data-theme="blue"],
+:root[data-theme="purple"],
+:root[data-theme="red"] {
+    --auth-panel-background: var(--color-panel);
+    --auth-panel-border: var(--color-border-green);
+    --auth-input-border: var(--color-border-green);
+    --auth-focus-shadow: color-mix(
+        in srgb, var(--color-primary) 20%, transparent
+    );
+    --auth-submit-hover: var(--color-primary-hover);
+}
+
+/* Pagrindiniai autentifikavimo stiliai */
+
 .register-page {
     background: #000 !important;
     color: #dadada;
@@ -7,21 +31,21 @@
     max-width: 520px;
     margin: 20px auto;
     padding: 35px;
-    background: #101513;
-    border: 2px solid #267d45;
+    background: var(--auth-panel-background);
+    border: 2px solid var(--auth-panel-border);
     border-radius: 12px;
 }
 
 .auth-eyebrow {
     color: #929292;
-    font-family: 'Caveat', cursive;
+    font-family: var(--font-handwritten);
     font-size: 1.6rem;
     text-align: center;
 }
 
 .auth-panel h1 {
-    color: #26bd50;
-    font-family: 'Permanent Marker', cursive;
+    color: var(--color-primary);
+    font-family: var(--font-title);
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 400;
     text-align: center;
@@ -36,24 +60,24 @@
 
 .auth-panel .form-label {
     color: #dadada;
-    font-family: 'Caveat', cursive;
+    font-family: var(--font-handwritten);
     font-size: 1.6rem;
     font-weight: 700;
 }
 
 .auth-panel .form-control {
-    background: #080b09;
-    border: 1px solid #426d51;
+    background: var(--color-hero);
+    border: 1px solid var(--auth-input-border);
     border-radius: 6px;
     color: #fff;
     padding: 12px;
 }
 
 .auth-panel .form-control:focus {
-    background: #080b09;
+    background: var(--color-hero);
     color: #fff;
-    border-color: #26bd50;
-    box-shadow: 0 0 0 3px rgba(38, 189, 80, 0.2);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--auth-focus-shadow);
 }
 
 .auth-hint {
@@ -62,11 +86,10 @@
     color: #b6b6b6;
 }
 
-
 .auth-submit {
-    background: #26bd50;
+    background: var(--color-primary);
     color: #000;
-    font-family: 'Caveat', cursive;
+    font-family: var(--font-handwritten);
     font-size: 1.8rem;
     font-weight: 700;
     border: none;
@@ -74,7 +97,7 @@
 }
 
 .auth-submit:hover {
-    background: #1fa142;
+    background: var(--auth-submit-hover);
     color: #000;
 }
 
@@ -83,11 +106,9 @@
     outline-offset: 3px;
 }
 
-
 .auth-panel [data-en] {
     overflow-wrap: anywhere;
 }
-
 
 @media (max-width: 576px) {
     .auth-panel {
@@ -95,7 +116,6 @@
         margin: 0 auto;
     }
 }
-
 
 /* Prisijungimo ir registracijos puslapiai */
 
@@ -186,7 +206,6 @@
         font-size: 24px;
     }
 }
-
 
 /* Kompaktiskas registracijos puslapis */
 
