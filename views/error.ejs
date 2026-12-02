@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <%- include('partials/head') %>
+
+    <title>Klaida – CryptoCTF</title>
+</head>
+
+<body class="bg-black text-light">
+
+    <main class="min-vh-100 d-flex flex-column
+                 justify-content-center align-items-center
+                 text-center p-4">
+
+        <h1 class="display-1 text-success"
+            style="font-family: 'Permanent Marker', cursive;">
+            <%= statusCode %>
+        </h1>
+
+        <h2><%= title %></h2>
+
+        <p class="text-secondary">
+            <%= message %>
+        </p>
+
+        <a href="/" class="btn btn-outline-success mt-3"
+           data-en="Back to home">
+            Grįžti į pradžią
+        </a>
+
+    </main>
+</body>
+</html>

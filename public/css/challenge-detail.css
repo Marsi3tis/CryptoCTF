@@ -6,7 +6,7 @@
     display: inline-block;
     margin: 0 0 1.4rem;
     color: #bcbcbc;
-    font-family: 'Caveat', 'Comic Sans MS', cursive;
+    font-family: var(--font-handwritten);
     font-size: clamp(1.8rem, 2.8vw, 2.5rem);
     font-weight: 700;
     text-decoration: none;
@@ -26,8 +26,8 @@
 }
 
 .challenge-detail-panel {
-    background: #0c0f0d;
-    border: 1px solid #347d48;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
     margin-top: 1.75rem;
     margin-bottom: 0.5rem;
 }
@@ -58,8 +58,8 @@
 
 .challenge-detail-content h2,
 .challenge-detail-submit h2 {
-    color: #26bd50;
-    font-family: 'Caveat', 'Comic Sans MS', cursive;
+    color: var(--color-primary);
+    font-family: var(--font-handwritten);
     font-weight: 700;
     font-size: clamp(2.2rem, 3.8vw, 3.4rem);
     line-height: 1.15;
@@ -113,8 +113,8 @@
 
 .challenge-detail-page .challenge-detail-button {
     display: inline-block;
-    background: #26bd50;
-    border: 1px solid #26bd50;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
     border-radius: 3px;
     color: #070907;
     font-weight: 700;
@@ -123,8 +123,8 @@
 
 .challenge-detail-page .challenge-detail-button:hover,
 .challenge-detail-page .challenge-detail-button:focus-visible {
-    background: #58df7c;
-    border-color: #58df7c;
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
     color: #050805;
 }
 

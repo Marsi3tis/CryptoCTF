@@ -1,34 +1,46 @@
-function validateRegistration(username, email, password, confirmPassword) {
-    const errors = [];
+function validateRegistration(data = {}) {
+    const errors = {};
+
+    // Duomenu normalizavimas
+    const username = typeof data.username === 'string'
+        ? data.username.trim() : '';
+
+    const email = typeof data.email === 'string'
+        ? data.email.trim().toLowerCase() : '';
+
+    const password = typeof data.password === 'string'
+        ? data.password : '';
+
+    const confirmPassword = typeof data.confirmPassword === 'string'
+        ? data.confirmPassword : '';
 
     // Naudotojo vardo tikrinimas
-    if (typeof username !== 'string' ||
-        !/^[a-zA-Z0-9_]{3,30}$/.test(username)) {
-        errors.push('Netinkamas naudotojo vardas.');
+    if (!/^[a-zA-Z0-9_]{3,30}$/.test(username)) {
+        errors.username = 'Naudotojo vardas turi būti 3–30 simbolių ir gali turėti tik raides, skaičius bei pabraukimo simbolį.';
     }
 
     // El. pasto tikrinimas
-    if (typeof email !== 'string' ||
-        email.length > 254 ||
+    if (email.length > 254 ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errors.push('Netinkamas el. pastas.');
+        errors.email = 'Neteisingas el. pašto formatas.';
     }
 
     // Slaptazodzio tikrinimas
-    if (typeof password !== 'string' ||
-        password.length < 15 ||
-        password.length > 128) {
-        errors.push('Slaptazodis turi buti 15-128 simboliu.');
+    if (password.length < 15 || password.length > 128) {
+        errors.password = 'Slaptažodis turi būti 15–128 simbolių ilgio.';
     }
 
-    // Slaptazodziu sutapimo tikrinimas
     if (password !== confirmPassword) {
-        errors.push('Slaptazodziai nesutampa.');
+        errors.confirmPassword = 'Slaptažodžiai nesutampa.';
     }
 
-    return errors;
+    return {
+        isValid: Object.keys(errors).length === 0,
+        errors,
+        username,
+        email,
+        password
+    };
 }
 
-module.exports = {
-    validateRegistration
-};
+module.exports = { validateRegistration };

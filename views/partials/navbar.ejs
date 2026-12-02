@@ -1,97 +1,101 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-black">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/">
-            CryptoCTF
-        </a>
+<% if (typeof compactNavbar === 'undefined' || !compactNavbar) { %>
+<header>
+<% } %>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                CryptoCTF
+            </a>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar"
-                aria-expanded="false"
-                aria-label="Atidaryti navigaciją">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Atidaryti navigaciją">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav me-auto">
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto">
+
+                    <% if (currentUser) { %>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/" data-en="Home">Pradžia</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/challenges" data-en="Challenges">Uždaviniai</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/game" data-en="Game">Žaidimas</a>
+                        </li>
+
+
+                        <% if (currentUser.role === 'admin') { %>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/admin"
+                                    data-en="Admin">Administravimas</a>
+                            </li>
+                        <% } %>
+
+
+                    <% } else { %>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login" data-en="Log in">Prisijungti</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/register" data-en="Register">Registruotis</a>
+                        </li>
+
+                    <% } %>
+
+                    <li class="nav-item">
+                        <label for="siteLanguage" class="visually-hidden">Language</label>
+                        <select id="siteLanguage" class="nav-link site-language-select">
+                            <option value="lt">Lithuanian</option>
+                            <option value="en">English</option>
+                            <option value="base64">Base64</option>
+                        </select>
+                    </li>
+
+                </ul>
 
                 <% if (currentUser) { %>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/" data-en="Home">Pradžia</a>
-                    </li>
+                    <div class="navbar-nav align-items-lg-center gap-2">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/challenges" data-en="Challenges">Uždaviniai</a>
-                    </li>
+                        <span class="navbar-text">
+                            <%= currentUser.username %>
+                        </span>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/game" data-en="Game">Žaidimas</a>
-                    </li>
+                        <span class="badge text-bg-success">
+                            <%= currentUser.role.toUpperCase() %>
+                        </span>
 
+                        <form action="/logout" method="POST">
 
-                    <% if (currentUser.role === 'admin') { %>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/admin"
-                                data-en="Admin">Administravimas</a>
-                        </li>
-                     <% } %>
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
+                            <button type="submit"
+                                    class="btn btn-outline-danger"
+                                    data-en="Log out">
+                                Atsijungti
+                            </button>
 
-                <% } else { %>
+                        </form>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/login" data-en="Log in">Prisijungti</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="/register" data-en="Register">Registruotis</a>
-                    </li>
+                    </div>
 
                 <% } %>
 
-                <li class="nav-item">
-                    <label for="siteLanguage" class="visually-hidden">Language</label>
-                    <select id="siteLanguage" class="nav-link site-language-select">
-                        <option value="lt">Lithuanian</option>
-                        <option value="en">English</option>
-                        <option value="base64">Base64</option>
-                    </select>
-                </li>
-
-            </ul>
-
-            <% if (currentUser) { %>
-
-                <div class="navbar-nav align-items-lg-center gap-2">
-
-                    <span class="navbar-text">
-                        <%= currentUser.username %>
-                    </span>
-
-                    <span class="badge text-bg-success">
-                        <%= currentUser.role.toUpperCase() %>
-                    </span>
-
-                    <form action="/logout" method="POST">
-
-                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-
-                        <button type="submit"
-                                class="btn btn-outline-danger"
-                                data-en="Log out">
-                            Atsijungti
-                        </button>
-
-                    </form>
-
-                </div>
-
-            <% } %>
-
+            </div>
         </div>
-    </div>
-</nav>
-
-<script src="/js/language.js" defer></script>
+    </nav>
+<% if (typeof compactNavbar === 'undefined' || !compactNavbar) { %>
+</header>
+<% } %>

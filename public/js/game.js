@@ -6,10 +6,10 @@ const gameMessage = document.getElementById('gameMessage');
 const restartButton = document.getElementById('restartGame');
 
 const ramImage = new Image();
-ramImage.src = '/images/ram.png';
+ramImage.src = '/images/ram.webp';
 
 const samImage = new Image();
-samImage.src = '/images/sam-altman.png';
+samImage.src = '/images/sam-altman.webp';
 
 const ramWidth = 60;
 const ramHeight = 27;
