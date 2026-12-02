@@ -28,10 +28,11 @@
                 Grįžti
             </a>
 
-            <button class="btn btn-success"
-                    data-en="New challenge" disabled>
-                + Naujas uždavinys
-            </button>
+            <a href="/admin/challenges/new"
+                class="btn btn-success"
+                data-en="New challenge">
+                + Naujas Uždavinys
+            </a>
 
         </div>
 
@@ -72,16 +73,24 @@
                             <td>
                                 <div class="d-flex flex-wrap gap-2">
 
-                                    <button class="btn btn-outline-warning btn-sm"
-                                            data-en="Edit" disabled>
+                                    <a href="/admin/challenges/<%= challenge.id %>/edit"
+                                        class="btn btn-outline-success btn-sm"
+                                        data-en="Edit">
                                         Redaguoti
-                                    </button>
+                                    </a>
+                                    <form action="/admin/challenges/<%= challenge.id %>/delete"
+                                        method="POST"
+                                        onsubmit="return confirm('Ar tikrai norite pašalinti šį uždavinį?');">
 
-                                    <button class="btn btn-outline-danger btn-sm"
-                                            data-en="Delete" disabled>
-                                        Šalinti
-                                    </button>
+                                        <input type="hidden" name="_csrf"
+                                            value="<%= csrfToken %>">
 
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                                data-en="Delete">
+                                            Šalinti
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
 

@@ -123,16 +123,16 @@ router.post('/challenges/:id/submit', requireAuth, (req, res, next) => {
         });
     }
 
-    // Atsakymo validavimas
+    // Atsakymo formato validavimas
     if (typeof flag !== 'string' ||
-        flag.trim().length === 0 ||
-        flag.length > 200) {
+        flag.length > 200 ||
+        !/^CTF\{[^{}\s]+\}$/.test(flag.trim())) {
 
         req.session.flagResult = {
             challengeId: challenge.id,
             type: 'warning',
-            message: 'Įvesk tinkamą flag.',
-            messageEn: 'Enter a valid flag.'
+            message: 'Flag turi būti CTF{flag} formato.',
+            messageEn: 'Flag must use the CTF{flag} format.'
         };
 
     } else {

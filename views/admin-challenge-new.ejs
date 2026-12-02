@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <%- include('partials/head') %>
+
+    <title>Naujas uždavinys – CryptoCTF</title>
+
+    <link rel="stylesheet" href="/css/challenges.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="challenges-page d-flex flex-column min-vh-100">
+
+    <%- include('partials/navbar') %>
+
+    <main class="container flex-grow-1 py-5">
+
+        <h1 class="admin-title" data-en="New challenge">
+            Naujas uždavinys
+        </h1>
+
+        <a href="/admin/challenges"
+           class="btn btn-outline-success my-4"
+           data-en="Back">
+            Grįžti
+        </a>
+
+        
+        <div class="admin-card p-4">
+            <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+                <div class="alert alert-danger" role="alert">
+                    <% errors.forEach(error => { %>
+                        <div><%= error %></div>
+                    <% }); %>
+                </div>
+            <% } %>
+            <form action="/admin/challenges/new" method="POST">
+
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <!-- pavadinimas -->
+                <div class="mb-3">
+                    <label for="title" class="form-label"
+                        data-en="Title">Pavadinimas</label>
+
+                    <input type="text" id="title" name="title"
+                        class="form-control" maxlength="100" required>
+                </div>
+
+                <!-- aprasymas -->
+                <div class="mb-3">
+                    <label for="description" class="form-label"
+                        data-en="Description">Aprašymas</label>
+
+                    <textarea id="description" name="description"
+                            class="form-control" rows="6"
+                            maxlength="5000" required></textarea>
+                </div>
+
+                <!-- kategorija -->
+                <div class="mb-3">
+                    <label for="category_id" class="form-label"
+                        data-en="Category">Kategorija</label>
+
+                    <select id="category_id" name="category_id"
+                            class="form-select" required>
+
+                        <% categories.forEach(category => { %>
+                            <option value="<%= category.id %>">
+                                <%= category.name %>
+                            </option>
+                        <% }); %>
+
+                    </select>
+                </div>
+
+                <!-- sunkumas -->
+                <div class="mb-3">
+                    <label for="difficulty" class="form-label"
+                        data-en="Difficulty">Sunkumas</label>
+
+                    <select id="difficulty" name="difficulty"
+                            class="form-select" required>
+
+                        <option value="Lengvas" data-en="Easy">
+                            Lengvas
+                        </option>
+
+                        <option value="Vidutinis" data-en="Medium">
+                            Vidutinis
+                        </option>
+
+                        <option value="Sunkus" data-en="Hard">
+                            Sunkus
+                        </option>
+
+                    </select>
+                </div>
+
+                <!-- taskai -->
+                <div class="mb-3">
+                    <label for="points" class="form-label"
+                        data-en="Points">Taškai</label>
+
+                    <input type="number" id="points" name="points"
+                        class="form-control" min="1" max="1000"
+                        step="1" required>
+                </div>
+                <!-- Teisingas atsakymas -->
+                <div class="mb-4">
+                    <label for="flag" class="form-label"
+                        data-en="Correct flag">Teisingas flag</label>
+
+                    <input type="text" id="flag" name="flag"
+                        class="form-control"
+                        placeholder="CTF{flag}"
+                        maxlength="200" required>
+
+                    <small class="text-secondary"
+                        data-en="Required format: CTF{flag}. The flag will be stored as a hash.">
+                        Privalomas formatas: CTF{flag}.
+                        Flag bus saugomas hash pavidalu.
+                    </small>
+                </div>
+                <button type="submit" class="btn btn-success"
+                        data-en="Create challenge">
+                    Sukurti uždavinį
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/scripts') %>
+
+</body>
+</html>
