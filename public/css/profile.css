@@ -233,3 +233,105 @@
         font-size: 22px;
     }
 }
+/* Spausdinama rezultatu ataskaita */
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    body.profile-page {
+        display: block !important;
+        min-height: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    /* Paslepiame navigacija ir puslapio apacia */
+    .profile-page > :not(main) {
+        display: none !important;
+    }
+
+    /* Paslepiame iprasta profilio turini */
+    .profile-page main > :not(.print-report) {
+        display: none !important;
+    }
+
+    .profile-page main {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    .profile-page .print-report {
+        display: block !important;
+        font-family: Arial, sans-serif;
+        font-size: 11pt;
+        color: #000;
+        background: #fff;
+        overflow-wrap: anywhere;
+    }
+
+    .print-report h1,
+    .print-report h2 {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: #000 !important;
+    }
+
+    .print-report h1 {
+        font-size: 24pt;
+        margin-bottom: 8px;
+    }
+
+    .print-report h2 {
+        font-size: 16pt;
+        margin-bottom: 25px;
+    }
+
+    .print-report h3 {
+        font-family: Arial, sans-serif;
+        font-size: 13pt;
+        color: #000 !important;
+        margin-top: 25px;
+        margin-bottom: 12px;
+        break-after: avoid;
+    }
+
+    .print-report .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        font-size: 10pt;
+    }
+
+    .print-report .report-table th,
+    .print-report .report-table td {
+        border: 1px solid #888;
+        padding: 8px;
+        text-align: left;
+        vertical-align: top;
+        color: #000;
+    }
+
+    .print-report .report-table thead {
+        display: table-header-group;
+    }
+
+    .print-report .report-table tr {
+        break-inside: avoid;
+    }
+
+    .print-report .report-table tfoot {
+        font-weight: bold;
+    }
+
+    .print-report .report-footer {
+        font-size: 9pt;
+        text-align: center;
+        color: #555;
+    }
+}

@@ -44,7 +44,12 @@
             </p>
 
             <h2 class="profile-username"><%= username %></h2>
-
+            <button type="button"
+                    id="print-report"
+                    class="btn challenge-button my-3"
+                    data-en="Print report">
+                Spausdinti ataskaitą
+            </button>
             <% if (role === 'admin') { %>
                 <span class="badge text-bg-success"
                       data-en="Administrator">
@@ -197,11 +202,151 @@
                 <% }); %>
             <% } %>
         </section>
+        <!-- Spausdinama rezultatu ataskaita -->
+        <section class="print-report d-none d-print-block">
+
+            <h1>CryptoCTF</h1>
+
+            <h2 data-en="User results report">
+                Naudotojo rezultatų ataskaita
+            </h2>
+
+            <p>
+                <strong data-en="Username:">Naudotojas:</strong>
+                <%= username %>
+            </p>
+
+            <hr>
+
+            <h3 data-en="Statistics">Statistika</h3>
+
+            <table class="report-table">
+                <tbody>
+                    <tr>
+                        <th scope="row" data-en="Total points">
+                            Surinkti taškai
+                        </th>
+                        <td><%= stats.total_points %></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row" data-en="Solved challenges">
+                            Išspręsti uždaviniai
+                        </th>
+                        <td><%= stats.solved %> / <%= totalChallenges %></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row" data-en="Submitted answers">
+                            Pateikti atsakymai
+                        </th>
+                        <td><%= attempts.total %></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row" data-en="Answer accuracy">
+                            Atsakymų tikslumas
+                        </th>
+                        <td><%= accuracy.toFixed(1) %> %</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row" data-en="Progress">
+                            Uždavinių sprendimo progresas
+                        </th>
+                        <td><%= progress.toFixed(1) %> %</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 data-en="Solved challenge history">
+                Išspręstų uždavinių istorija
+            </h3>
+
+            <% if (solvedChallenges.length === 0) { %>
+
+                <p data-en="No challenges solved yet.">
+                    Dar neišspręstas nė vienas uždavinys.
+                </p>
+
+            <% } else { %>
+
+                <table class="report-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col" data-en="Challenge">
+                                Uždavinys
+                            </th>
+                            <th scope="col" data-en="Category">
+                                Kategorija
+                            </th>
+                            <th scope="col" data-en="Difficulty">
+                                Sunkumas
+                            </th>
+                            <th scope="col" data-en="Points">
+                                Taškai
+                            </th>
+                            <th scope="col" data-en="Solved at">
+                                Išsprendimo data
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% solvedChallenges.forEach(challenge => { %>
+
+                            <tr>
+                                <td><%= challenge.title %></td>
+
+                                <td data-en="<%= challengeCategoriesEn.get(challenge.category) ?? challenge.category %>">
+                                    <%= challenge.category %>
+                                </td>
+
+                                <td data-en="<%= challengeDifficultiesEn.get(challenge.difficulty) ?? challenge.difficulty %>">
+                                    <%= challenge.difficulty %>
+                                </td>
+
+                                <td><%= challenge.points_earned %></td>
+
+                                <td><%= challenge.solved_at %> UTC</td>
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" data-en="Total points">
+                                Iš viso taškų
+                            </th>
+
+                            <td colspan="2">
+                                <%= stats.total_points %>
+                            </td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+            <% } %>
+
+            <hr>
+
+            <p class="report-footer"
+            data-en="CryptoCTF – user results report">
+                CryptoCTF – naudotojo rezultatų ataskaita
+            </p>
+
+        </section>
 
     </main>
 
     <%- include('partials/footer') %>
     <%- include('partials/scripts') %>
+    <script src="/js/profile.js" defer></script>
 
 </body>
 </html>
