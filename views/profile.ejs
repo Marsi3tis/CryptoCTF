@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+
+<head>
+    <%- include('partials/head') %>
+
+    <title data-en="Profile – CryptoCTF">Profilis – CryptoCTF</title>
+
+    <link rel="stylesheet" href="/css/challenges.css">
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+
+<body class="challenges-page profile-page d-flex flex-column min-vh-100">
+
+    <%- include('partials/navbar') %>
+
+    <main class="challenge-main container flex-grow-1">
+
+        <section class="challenge-hero" aria-labelledby="profile-title">
+            <div class="challenge-hero-copy">
+
+                <p class="challenge-eyebrow"
+                   data-en="CRYPTOCTF // PROFILE">
+                    CRYPTOCTF // PROFILIS
+                </p>
+
+                <h1 id="profile-title" data-en="User profile">
+                    Naudotojo profilis
+                </h1>
+
+                <p data-en="Track your progress and achievements.">
+                    Stebėk savo progresą ir pasiekimus.
+                </p>
+
+            </div>
+
+            <div class="challenge-hero-art" aria-hidden="true"></div>
+        </section>
+
+        <section class="profile-user">
+
+            <p class="profile-label" data-en="Username">
+                Naudotojo vardas
+            </p>
+
+            <h2 class="profile-username"><%= username %></h2>
+
+            <% if (role === 'admin') { %>
+                <span class="badge text-bg-success"
+                      data-en="Administrator">
+                    Administratorius
+                </span>
+            <% } else { %>
+                <span class="badge text-bg-secondary"
+                      data-en="User">
+                    Naudotojas
+                </span>
+            <% } %>
+
+        </section>
+
+        <section class="row g-4 profile-stats">
+
+            <div class="col-sm-6 col-lg-3">
+                <article class="profile-stat-card">
+
+                    <h2 data-en="Total points">
+                        Surinkti taškai
+                    </h2>
+
+                    <p class="profile-stat-value">
+                        <%= stats.total_points %>
+                    </p>
+
+                </article>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <article class="profile-stat-card">
+
+                    <h2 data-en="Solved challenges">
+                        Išspręsti uždaviniai
+                    </h2>
+
+                    <p class="profile-stat-value">
+                        <%= stats.solved %> / <%= totalChallenges %>
+                    </p>
+
+                </article>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <article class="profile-stat-card">
+
+                    <h2 data-en="Submitted answers">
+                        Pateikti atsakymai
+                    </h2>
+
+                    <p class="profile-stat-value">
+                        <%= attempts.total %>
+                    </p>
+
+                </article>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <article class="profile-stat-card">
+
+                    <h2 data-en="Answer accuracy">
+                        Atsakymų tikslumas
+                    </h2>
+
+                    <p class="profile-stat-value">
+                        <%= accuracy.toFixed(1) %> %
+                    </p>
+
+                </article>
+            </div>
+
+        </section>
+
+        <section class="profile-progress">
+
+            <h2 data-en="Challenge progress">
+                Uždavinių sprendimo progresas
+            </h2>
+
+            <div class="profile-progress-info">
+
+                <p data-en="<%= stats.solved %> of <%= totalChallenges %> challenges solved">
+                    Išspręsta <%= stats.solved %> iš <%= totalChallenges %> uždavinių
+                </p>
+
+                <strong><%= progress.toFixed(1) %> %</strong>
+
+            </div>
+
+            <progress
+                class="profile-progress-bar"
+                max="100"
+                value="<%= progress %>"
+                aria-label="Uždavinių sprendimo progresas">
+            </progress>
+
+        </section>
+
+        <section class="profile-history">
+            <h2 data-en="Solved challenge history">
+                Išspręstų uždavinių istorija
+            </h2>
+
+            <p class="profile-history-description"
+               data-en="View the challenges you have successfully solved.">
+                Čia gali peržiūrėti savo išspręstus uždavinius.
+            </p>
+
+            <% if (solvedChallenges.length === 0) { %>
+                <div class="profile-history-empty">
+                    <p data-en="You have not solved any challenges yet.">
+                        Dar neišsprendei nė vieno uždavinio.
+                    </p>
+                    <a href="/challenges" class="btn challenge-button"
+                       data-en="Browse challenges">
+                        Peržiūrėti uždavinius
+                    </a>
+                </div>
+            <% } else { %>
+                <% solvedChallenges.forEach(challenge => { %>
+                    <article class="profile-history-card">
+                        <div class="profile-history-header">
+                            <h3><%= challenge.title %></h3>
+                            <span class="profile-history-points">
+                                +<%= challenge.points_earned %>
+                            </span>
+                        </div>
+
+                        <div class="profile-history-meta">
+                            <span data-en="<%= challengeCategoriesEn.get(challenge.category) ?? challenge.category %>">
+                                <%= challenge.category %>
+                            </span>
+                            <span>/</span>
+                            <span data-en="<%= challengeDifficultiesEn.get(challenge.difficulty) ?? challenge.difficulty %>">
+                                <%= challenge.difficulty %>
+                            </span>
+                        </div>
+
+                        <p class="profile-history-date">
+                            <span data-en="Solved:">Išspręsta:</span>
+                            <%= challenge.solved_at %> UTC
+                        </p>
+
+                        <a href="/challenges/<%= challenge.id %>"
+                           class="btn challenge-button" data-en="View challenge">
+                            Peržiūrėti uždavinį
+                        </a>
+                    </article>
+                <% }); %>
+            <% } %>
+        </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/scripts') %>
+
+</body>
+</html>

@@ -11,51 +11,111 @@
 </head>
 
 <body class="challenges-page challenge-detail-page d-flex flex-column min-vh-100">
-        <%- include('partials/navbar') %>
+
+    <%- include('partials/navbar') %>
+
     <main class="challenge-main container flex-grow-1">
-        <a href="/challenges" class="challenge-back-link">&larr; Grįžti į uždavinius</a>
+
+        <a href="/challenges" class="challenge-back-link"
+           data-en="← Back to challenges">
+            &larr; Grįžti į uždavinius
+        </a>
 
         <section class="challenge-hero" aria-labelledby="challenge-title">
             <div class="challenge-hero-copy">
-                <p class="challenge-eyebrow">CRYPTOCTF // IŠŠŪKIS #<%= challenge.id %></p>
+
+                <p class="challenge-eyebrow"
+                   data-en="CRYPTOCTF // CHALLENGE #<%= challenge.id %>">
+                    CRYPTOCTF // IŠŠŪKIS #<%= challenge.id %>
+                </p>
+
                 <h1 id="challenge-title"><%= challenge.title %></h1>
-                <p>Rask paslėptą atsakymą ir įveik šį šifrą.</p>
+
+                <p data-en="Find the hidden answer and crack this cipher.">
+                    Rask paslėptą atsakymą ir įveik šį šifrą.
+                </p>
+
             </div>
+
             <div class="challenge-hero-art" aria-hidden="true"></div>
         </section>
 
-        <section class="challenge-detail-panel" aria-label="Uždavinio informacija ir atsakymo pateikimas">
+        <section class="challenge-detail-panel"
+                 aria-label="Uždavinio informacija ir atsakymo pateikimas">
+
             <div class="challenge-detail-meta">
+
                 <span>
                     <span data-en="Category:">Kategorija:</span>
+
                     <strong data-en="<%= challengeCategoriesEn.get(challenge.category) ?? challenge.category %>">
                         <%= challenge.category %>
                     </strong>
                 </span>
+
                 <span>
                     <span data-en="Difficulty:">Sudėtingumas:</span>
+
                     <strong data-en="<%= challengeDifficultiesEn.get(challenge.difficulty) ?? challenge.difficulty %>">
                         <%= challenge.difficulty %>
                     </strong>
                 </span>
-                <span class="challenge-detail-points"><%= challenge.points %> taškų</span>
+
+                <span class="challenge-detail-points"
+                      data-en="<%= challenge.points %> <%= Number(challenge.points) === 1 ? 'point' : 'points' %>">
+                    <%= challenge.points %>
+                    <%= Number(challenge.points) % 10 === 1 && Number(challenge.points) % 100 !== 11
+                        ? 'taškas'
+                        : Number(challenge.points) % 10 >= 2 && Number(challenge.points) % 10 <= 9 &&
+                          (Number(challenge.points) % 100 < 11 || Number(challenge.points) % 100 > 19)
+                            ? 'taškai'
+                            : 'taškų' %>
+                </span>
+
             </div>
 
             <div class="challenge-detail-content">
-                <h2>Uždavinio aprašymas</h2>
+
+                <h2 data-en="Challenge description">
+                    Uždavinio aprašymas
+                </h2>
+
                 <p class="challenge-detail-description"
-                data-en="<%= challengeDescriptionsEn.get(challenge.description) ?? challenge.description %>">
+                   data-en="<%= challengeDescriptionsEn.get(challenge.description) ?? challenge.description %>">
                     <%= challenge.description %>
                 </p>
+
             </div>
 
             <div class="challenge-detail-submit">
-                <h2>Pateikti flag</h2>
-                <p>Įvesk rastą atsakymą. Teisingus atsakymus vėliau tikrins serveris.</p>
+
+                <h2 data-en="Submit flag">
+                    Pateikti flag
+                </h2>
+
+                <p data-en="Enter the answer you found and check if it is correct.">
+                    Įvesk rastą atsakymą ir patikrink, ar jis teisingas.
+                </p>
+
+                <% if (flagResult) { %>
+                    <div class="alert alert-<%= flagResult.type %>"
+                         role="alert"
+                         data-en="<%= flagResult.messageEn %>">
+                        <%= flagResult.message %>
+                    </div>
+                <% } %>
 
                 <form method="POST" action="/challenges/<%= challenge.id %>/submit">
+
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
                     <div class="mb-3">
-                        <label for="flag" class="form-label">Rastas flag</label>
+
+                        <label for="flag" class="form-label"
+                               data-en="Your flag">
+                            Rastas flag
+                        </label>
+
                         <input
                             class="form-control challenge-flag-input"
                             type="text"
@@ -67,14 +127,25 @@
                             spellcheck="false"
                             required
                         >
+
                     </div>
-                    <button type="submit" class="btn challenge-detail-button">Pateikti atsakymą</button>
+
+                    <button type="submit"
+                            class="btn challenge-detail-button"
+                            data-en="Submit answer">
+                        Pateikti atsakymą
+                    </button>
+
                 </form>
+
             </div>
+
         </section>
+
     </main>
 
     <%- include('partials/footer') %>
     <%- include('partials/scripts') %>
+
 </body>
 </html>
