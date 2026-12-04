@@ -48,4 +48,6 @@ languageSelect.addEventListener('change', () => {
     const language = languageSelect.value;
     localStorage.setItem(languageKey, language);
     applyLanguage(language);
+
+    window.dispatchEvent(new Event('site-language-changed'));
 });

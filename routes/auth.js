@@ -1,8 +1,8 @@
-
 const express = require('express');
 const db = require('../database/db');
 const { validateRegistration } = require('../utils/validation');
 const { hashPassword, verifyPassword } = require('../utils/password');
+const { loginLimiter } = require('../middleware/rateLimit');
 
 const router = express.Router();
 
@@ -15,10 +15,15 @@ router.get('/register', (req, res) => {
 router.post('/register', async (req, res, next) => {
     try {
         const result = validateRegistration(req.body);
+        // Saugus formos duomenu issaugojimas
+        res.locals.formValues = {
+        username: result.username,
+        email: result.email
+        };
 
         if (!result.isValid) {
             return res.status(400).render('register', {
-                errors: Object.values(result.errors)
+            errors: result.errors
             });
         }
 
@@ -33,7 +38,7 @@ router.post('/register', async (req, res, next) => {
 
         if (existingUser) {
             return res.status(409).render('register', {
-                errors: ['Naudotojo vardas arba el. paštas jau naudojamas.']
+            formError: 'Naudotojo vardas arba el. paštas jau naudojamas.'
             });
         }
 
@@ -51,7 +56,7 @@ router.post('/register', async (req, res, next) => {
     } catch (error) {
         if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') {
             return res.status(409).render('register', {
-                errors: ['Naudotojo vardas arba el. paštas jau naudojamas.']
+            formError: 'Naudotojo vardas arba el. paštas jau naudojamas.'
             });
         }
 
@@ -69,7 +74,7 @@ router.get('/login', (req, res) => {
 });
 
 // Naudotojo prisijungimas
-router.post('/login', async (req, res, next) => {
+router.post('/login', loginLimiter, async (req, res, next) => {
     try {
         const { identifier, password } = req.body;
 

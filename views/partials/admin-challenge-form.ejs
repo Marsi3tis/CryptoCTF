@@ -1,0 +1,211 @@
+<form action="<%= formAction %>" method="POST">
+
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <!-- Pavadinimas -->
+    <div class="mb-3">
+
+        <label for="title" class="form-label"
+               data-en="Title">Pavadinimas</label>
+
+        <input type="text" id="title" name="title"
+               class="form-control <%= fieldErrors.title ? 'is-invalid' : '' %>"
+               value="<%= values.title || '' %>"
+               aria-invalid="<%= !!fieldErrors.title %>"
+               <% if (fieldErrors.title) { %>
+                   aria-describedby="titleError"
+               <% } %>
+               maxlength="100" required>
+
+        <% if (fieldErrors.title) { %>
+            <div id="titleError" class="invalid-feedback d-block"
+                 data-en="Invalid challenge title.">
+                <%= fieldErrors.title %>
+            </div>
+        <% } %>
+
+    </div>
+
+    <!-- Aprasymas -->
+    <div class="mb-3">
+
+        <label for="description" class="form-label"
+               data-en="Description">Aprašymas</label>
+
+        <textarea id="description" name="description"
+                  class="form-control <%= fieldErrors.description ? 'is-invalid' : '' %>"
+                  aria-invalid="<%= !!fieldErrors.description %>"
+                  <% if (fieldErrors.description) { %>
+                      aria-describedby="descriptionError"
+                  <% } %>
+                  rows="6" maxlength="5000"
+                  required><%= values.description || '' %></textarea>
+
+        <% if (fieldErrors.description) { %>
+            <div id="descriptionError" class="invalid-feedback d-block"
+                 data-en="Invalid challenge description.">
+                <%= fieldErrors.description %>
+            </div>
+        <% } %>
+
+    </div>
+
+    <!-- Kategorija -->
+    <div class="mb-3">
+
+        <label for="category_id" class="form-label"
+               data-en="Category">Kategorija</label>
+
+        <select id="category_id" name="category_id"
+                class="form-select <%= fieldErrors.category_id ? 'is-invalid' : '' %>"
+                aria-invalid="<%= !!fieldErrors.category_id %>"
+                <% if (fieldErrors.category_id) { %>
+                    aria-describedby="categoryError"
+                <% } %>
+                required>
+
+            <option value="" data-en="Select category">
+                Pasirinkite kategoriją
+            </option>
+
+            <% categories.forEach(category => { %>
+
+                <option value="<%= category.id %>"
+                    <%= String(category.id) === String(values.category_id)
+                        ? 'selected' : '' %>>
+                    <%= category.name %>
+                </option>
+
+            <% }); %>
+
+        </select>
+
+        <% if (fieldErrors.category_id) { %>
+            <div id="categoryError" class="invalid-feedback d-block"
+                 data-en="Select a valid category.">
+                <%= fieldErrors.category_id %>
+            </div>
+        <% } %>
+
+    </div>
+
+    <!-- Sunkumas -->
+    <div class="mb-3">
+
+        <label for="difficulty" class="form-label"
+               data-en="Difficulty">Sunkumas</label>
+
+        <select id="difficulty" name="difficulty"
+                class="form-select <%= fieldErrors.difficulty ? 'is-invalid' : '' %>"
+                aria-invalid="<%= !!fieldErrors.difficulty %>"
+                <% if (fieldErrors.difficulty) { %>
+                    aria-describedby="difficultyError"
+                <% } %>
+                required>
+
+            <option value="" data-en="Select difficulty">
+                Pasirinkite sunkumą
+            </option>
+
+            <option value="Lengvas" data-en="Easy"
+                <%= values.difficulty === 'Lengvas'
+                    ? 'selected' : '' %>>
+                Lengvas
+            </option>
+
+            <option value="Vidutinis" data-en="Medium"
+                <%= values.difficulty === 'Vidutinis'
+                    ? 'selected' : '' %>>
+                Vidutinis
+            </option>
+
+            <option value="Sunkus" data-en="Hard"
+                <%= values.difficulty === 'Sunkus'
+                    ? 'selected' : '' %>>
+                Sunkus
+            </option>
+
+        </select>
+
+        <% if (fieldErrors.difficulty) { %>
+            <div id="difficultyError" class="invalid-feedback d-block"
+                 data-en="Select a valid difficulty.">
+                <%= fieldErrors.difficulty %>
+            </div>
+        <% } %>
+
+    </div>
+
+    <!-- Taskai -->
+    <div class="mb-3">
+
+        <label for="points" class="form-label"
+               data-en="Points">Taškai</label>
+
+        <input type="number" id="points" name="points"
+               class="form-control <%= fieldErrors.points ? 'is-invalid' : '' %>"
+               value="<%= values.points ?? '' %>"
+               aria-invalid="<%= !!fieldErrors.points %>"
+               <% if (fieldErrors.points) { %>
+                   aria-describedby="pointsError"
+               <% } %>
+               min="1" max="1000" step="1" required>
+
+        <% if (fieldErrors.points) { %>
+            <div id="pointsError" class="invalid-feedback d-block"
+                 data-en="Points must be between 1 and 1000.">
+                <%= fieldErrors.points %>
+            </div>
+        <% } %>
+
+    </div>
+
+    <!-- Flag -->
+    <div class="mb-4">
+
+        <label for="flag" class="form-label"
+               data-en="<%= editing ? 'New flag' : 'Correct flag' %>">
+            <%= editing ? 'Naujas flag' : 'Teisingas flag' %>
+        </label>
+
+        <input type="text" id="flag" name="flag"
+               class="form-control <%= fieldErrors.flag ? 'is-invalid' : '' %>"
+               placeholder="CTF{flag}"
+               aria-invalid="<%= !!fieldErrors.flag %>"
+               aria-describedby="<%= fieldErrors.flag ? 'flagHelp flagError' : 'flagHelp' %>"
+               maxlength="200"
+               autocomplete="off"
+               <%= editing ? '' : 'required' %>>
+
+        <% if (fieldErrors.flag) { %>
+            <div id="flagError" class="invalid-feedback d-block"
+                 data-en="Flag must use the CTF{flag} format.">
+                <%= fieldErrors.flag %>
+            </div>
+        <% } %>
+
+        <small id="flagHelp" class="text-secondary"
+            data-en="<%= editing
+                ? 'Leave empty to keep the current flag.'
+                : 'Required format: CTF{flag}.' %>">
+
+            <%= editing
+                ? 'Palik tuščią, jeigu nenori keisti esamo flag.'
+                : 'Privalomas formatas: CTF{flag}.' %>
+
+        </small>
+
+    </div>
+
+    <button type="submit" class="btn btn-success"
+            data-en="<%= editing
+                ? 'Save changes'
+                : 'Create challenge' %>">
+
+        <%= editing
+            ? 'Išsaugoti pakeitimus'
+            : 'Sukurti uždavinį' %>
+
+    </button>
+
+</form>

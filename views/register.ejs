@@ -1,17 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="lt" data-bs-theme="dark">
 <head>
     <%- include('partials/head') %>
 
-    <title data-en="Register – CryptoCTF">Registracija – CryptoCTF</title>
+    <title data-en="Register – CryptoCTF">
+        Registracija – CryptoCTF
+    </title>
 
     <link rel="stylesheet" href="/css/challenges.css">
     <link rel="stylesheet" href="/css/auth.css">
 </head>
 
 <body class="challenges-page auth-page register-page d-flex flex-column min-vh-100">
-            <%- include('partials/navbar') %>
+
+    <%- include('partials/navbar') %>
+
+    <% 
+        const fieldErrors = typeof errors !== 'undefined'
+            ? errors : {};
+
+        const values = typeof formValues !== 'undefined'
+            ? formValues : {};
+    %>
+
     <main class="container flex-grow-1 py-5">
 
         <section class="auth-panel">
@@ -25,82 +36,145 @@
                 Sukurk paskyrą ir pradėk spręsti uždavinius.
             </p>
 
-            
-            <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
-                <div class="alert alert-danger" role="alert">
-                    <% errors.forEach(error => { %>
-                        <div><%= error %></div>
-                    <% }); %>
+            <% if (typeof formError !== 'undefined') { %>
+                <div class="alert alert-danger" role="alert"
+                     data-en="Username or email is already in use.">
+                    <%= formError %>
                 </div>
             <% } %>
-            <form action="/register" method="POST">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
+            <form action="/register" method="POST">
+
+                <input type="hidden" name="_csrf"
+                       value="<%= csrfToken %>">
+
+                <!-- Naudotojo vardas -->
                 <div class="mb-3">
+
                     <label for="username" class="form-label"
                            data-en="Username">
                         Naudotojo vardas
                     </label>
 
                     <input type="text"
-                           class="form-control"
+                           class="form-control <%= fieldErrors.username ? 'is-invalid' : '' %>"
                            id="username"
                            name="username"
+                           value="<%= values.username || '' %>"
                            minlength="3"
                            maxlength="30"
                            autocomplete="username"
+                           aria-invalid="<%= !!fieldErrors.username %>"
+                           <% if (fieldErrors.username) { %>
+                               aria-describedby="usernameError"
+                           <% } %>
                            required>
+
+                    <% if (fieldErrors.username) { %>
+                        <div id="usernameError"
+                             class="invalid-feedback d-block"
+                             data-en="Username must contain 3–30 letters, numbers or underscores.">
+                            <%= fieldErrors.username %>
+                        </div>
+                    <% } %>
+
                 </div>
 
+                <!-- E pastas -->
                 <div class="mb-3">
+
                     <label for="email" class="form-label"
                            data-en="Email">
                         El. paštas
                     </label>
 
                     <input type="email"
-                           class="form-control"
+                           class="form-control <%= fieldErrors.email ? 'is-invalid' : '' %>"
                            id="email"
                            name="email"
+                           value="<%= values.email || '' %>"
                            maxlength="254"
                            autocomplete="email"
+                           aria-invalid="<%= !!fieldErrors.email %>"
+                           <% if (fieldErrors.email) { %>
+                               aria-describedby="emailError"
+                           <% } %>
                            required>
+
+                    <% if (fieldErrors.email) { %>
+                        <div id="emailError"
+                             class="invalid-feedback d-block"
+                             data-en="Invalid email format.">
+                            <%= fieldErrors.email %>
+                        </div>
+                    <% } %>
+
                 </div>
 
+                <!-- Slaptazodis -->
                 <div class="mb-3">
+
                     <label for="password" class="form-label"
                            data-en="Password">
                         Slaptažodis
                     </label>
 
                     <input type="password"
-                           class="form-control"
+                           class="form-control <%= fieldErrors.password ? 'is-invalid' : '' %>"
                            id="password"
                            name="password"
                            minlength="15"
                            maxlength="128"
                            autocomplete="new-password"
+                           aria-invalid="<%= !!fieldErrors.password %>"
+                           <% if (fieldErrors.password) { %>
+                               aria-describedby="passwordError"
+                           <% } %>
                            required>
+
+                    <% if (fieldErrors.password) { %>
+                        <div id="passwordError"
+                             class="invalid-feedback d-block"
+                             data-en="Password must be 15–128 characters long.">
+                            <%= fieldErrors.password %>
+                        </div>
+                    <% } %>
+
                 </div>
 
+                <!-- Slaptazodzio pakartojimas -->
                 <div class="mb-4">
+
                     <label for="confirmPassword" class="form-label"
                            data-en="Confirm password">
                         Pakartok slaptažodį
                     </label>
 
                     <input type="password"
-                           class="form-control"
+                           class="form-control <%= fieldErrors.confirmPassword ? 'is-invalid' : '' %>"
                            id="confirmPassword"
                            name="confirmPassword"
                            minlength="15"
                            maxlength="128"
                            autocomplete="new-password"
+                           aria-invalid="<%= !!fieldErrors.confirmPassword %>"
+                           <% if (fieldErrors.confirmPassword) { %>
+                               aria-describedby="confirmPasswordError"
+                           <% } %>
                            required>
+
+                    <% if (fieldErrors.confirmPassword) { %>
+                        <div id="confirmPasswordError"
+                             class="invalid-feedback d-block"
+                             data-en="Passwords do not match.">
+                            <%= fieldErrors.confirmPassword %>
+                        </div>
+                    <% } %>
+
                 </div>
 
                 <button type="submit"
-                class="btn auth-submit w-100"
+                        class="btn auth-submit w-100"
                         data-en="Register">
                     Registruotis
                 </button>
@@ -108,6 +182,7 @@
             </form>
 
             <p class="text-center mt-4">
+
                 <span data-en="Already have an account?">
                     Jau turi paskyrą?
                 </span>
@@ -116,6 +191,7 @@
                    data-en="Log in">
                     Prisijungti
                 </a>
+
             </p>
 
         </section>
@@ -123,7 +199,6 @@
     </main>
 
     <%- include('partials/footer') %>
-
     <%- include('partials/scripts') %>
 
 </body>

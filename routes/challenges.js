@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../database/db');
 const { requireAuth } = require('../middleware/auth');
 const { verifyFlag } = require('../utils/flag');
+const { flagLimiter } = require('../middleware/rateLimit');
 
 const router = express.Router();
 
@@ -153,7 +154,7 @@ router.get('/challenges/:id', requireAuth, (req, res) => {
 });
 
 // Flag pateikimas ir tikrinimas
-router.post('/challenges/:id/submit', requireAuth, (req, res, next) => {
+router.post('/challenges/:id/submit', requireAuth, flagLimiter, (req, res, next) => {
 
     const { flag } = req.body ?? {};
 

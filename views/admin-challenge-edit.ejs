@@ -27,138 +27,14 @@
 
         <div class="admin-card p-4">
 
-            <!-- Klaidu atvaizdavimas -->
-            <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
-                <div class="alert alert-danger" role="alert">
-                    <% errors.forEach(error => { %>
-                        <div><%= error %></div>
-                    <% }); %>
-                </div>
-            <% } %>
-
-            <form action="/admin/challenges/<%= challenge.id %>/edit"
-                  method="POST">
-
-                <input type="hidden" name="_csrf"
-                       value="<%= csrfToken %>">
-
-                <!-- Pavadinimas -->
-                <div class="mb-3">
-                    <label for="title" class="form-label"
-                           data-en="Title">
-                        Pavadinimas
-                    </label>
-
-                    <input type="text" id="title" name="title"
-                           class="form-control"
-                           value="<%= challenge.title %>"
-                           maxlength="100" required>
-                </div>
-
-                <!-- Aprasymas -->
-                <div class="mb-3">
-                    <label for="description" class="form-label"
-                           data-en="Description">
-                        Aprašymas
-                    </label>
-
-                    <textarea id="description" name="description"
-                              class="form-control" rows="6"
-                              maxlength="5000"
-                              required><%= challenge.description %></textarea>
-                </div>
-
-                <!-- Kategorija -->
-                <div class="mb-3">
-                    <label for="category_id" class="form-label"
-                           data-en="Category">
-                        Kategorija
-                    </label>
-
-                    <select id="category_id" name="category_id"
-                            class="form-select" required>
-
-                        <% categories.forEach(category => { %>
-                            <option value="<%= category.id %>"
-                                <%= category.id === challenge.category_id
-                                    ? 'selected' : '' %>>
-                                <%= category.name %>
-                            </option>
-                        <% }); %>
-
-                    </select>
-                </div>
-
-                <!-- Sunkumas -->
-                <div class="mb-3">
-                    <label for="difficulty" class="form-label"
-                           data-en="Difficulty">
-                        Sunkumas
-                    </label>
-
-                    <select id="difficulty" name="difficulty"
-                            class="form-select" required>
-
-                        <option value="Lengvas" data-en="Easy"
-                            <%= challenge.difficulty === 'Lengvas'
-                                ? 'selected' : '' %>>
-                            Lengvas
-                        </option>
-
-                        <option value="Vidutinis" data-en="Medium"
-                            <%= challenge.difficulty === 'Vidutinis'
-                                ? 'selected' : '' %>>
-                            Vidutinis
-                        </option>
-
-                        <option value="Sunkus" data-en="Hard"
-                            <%= challenge.difficulty === 'Sunkus'
-                                ? 'selected' : '' %>>
-                            Sunkus
-                        </option>
-
-                    </select>
-                </div>
-
-                <!-- Taskai -->
-                <div class="mb-3">
-                    <label for="points" class="form-label"
-                           data-en="Points">
-                        Taškai
-                    </label>
-
-                    <input type="number" id="points" name="points"
-                           class="form-control"
-                           value="<%= challenge.points %>"
-                           min="1" max="1000" step="1" required>
-                </div>
-
-                <!-- Naujas flag -->
-                <div class="mb-4">
-                    <label for="flag" class="form-label"
-                           data-en="New flag">
-                        Naujas flag
-                    </label>
-
-                    <input type="text" id="flag" name="flag"
-                           class="form-control"
-                           placeholder="CTF{flag}"
-                           maxlength="200">
-
-                    <small class="text-secondary"
-                           data-en="Leave empty to keep the current flag. Required format: CTF{flag}.">
-                        Palik tuščią, jeigu nenori keisti esamo flag.
-                        Privalomas formatas: CTF{flag}.
-                    </small>
-                </div>
-
-                <!-- Issaugojimas -->
-                <button type="submit" class="btn btn-success"
-                        data-en="Save changes">
-                    Išsaugoti pakeitimus
-                </button>
-
-            </form>
+            <%- include('partials/admin-challenge-form', {
+                formAction: '/admin/challenges/' + challenge.id + '/edit',
+                editing: true,
+                values: typeof formValues !== 'undefined'
+                    ? formValues : challenge,
+                fieldErrors: typeof errors !== 'undefined'
+                    ? errors : {}
+            }) %>
 
         </div>
 

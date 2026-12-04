@@ -4,6 +4,26 @@ const { requireAdmin } = require('../middleware/auth');
 const { hashFlag } = require('../utils/flag');
 const router = express.Router();
 
+// Saugus formos duomenu issaugojimas
+function getChallengeFormValues(body = {}) {
+
+    const values = {};
+
+    for (const field of [
+        'title',
+        'description',
+        'category_id',
+        'difficulty',
+        'points'
+    ]) {
+        values[field] = typeof body[field] === 'string'
+            ? body[field]
+            : '';
+    }
+
+    return values;
+}
+
 // Administratoriaus puslapis
 router.get('/admin', requireAdmin, (req, res) => {
     res.render('admin');
@@ -26,23 +46,25 @@ router.get('/admin/challenges', requireAdmin, (req, res) => {
 
     res.render('admin-challenges', { challenges });
 });
-// naujo uzdavinio kurimo psl
+
+// Naujo uzdavinio kurimo psl
 router.get('/admin/challenges/new', requireAdmin, (req, res) => {
-    console.log('NEW ROUTE VEIKIA');
     const categories = db.prepare(`
         SELECT id, name
         FROM categories
         ORDER BY name
-        `).all();
-    res.render('admin-challenge-new', {categories});
+    `).all();
+
+    res.render('admin-challenge-new', { categories });
 });
-//naujo uzdavinio issaugojimas
+
+// Naujo uzdavinio issaugojimas
 router.post('/admin/challenges/new', requireAdmin, (req, res, next) => {
     try {
         const { title, description, category_id,
                 difficulty, points, flag } = req.body ?? {};
 
-        const errors = [];
+        const errors = {};
 
         const categories = db.prepare(`
             SELECT id, name
@@ -50,51 +72,61 @@ router.post('/admin/challenges/new', requireAdmin, (req, res, next) => {
             ORDER BY name
         `).all();
 
-        // tikrinimas
+        // Pavadinimo tikrinimas
         if (typeof title !== 'string' ||
             title.trim().length === 0 ||
             title.length > 100) {
-            errors.push('Netinkamas uždavinio pavadinimas.');
+            errors.title = 'Netinkamas uždavinio pavadinimas.';
         }
 
+        // Aprasymo tikrinimas
         if (typeof description !== 'string' ||
             description.trim().length === 0 ||
             description.length > 5000) {
-            errors.push('Netinkamas uždavinio aprašymas.');
+            errors.description = 'Netinkamas uždavinio aprašymas.';
         }
 
+        // Kategorijos tikrinimas
         if (typeof category_id !== 'string' ||
             !categories.some(category =>
                 category.id === Number(category_id))) {
-            errors.push('Pasirinkite tinkamą kategoriją.');
+            errors.category_id = 'Pasirinkite tinkamą kategoriją.';
         }
 
+        // Sunkumo tikrinimas
         if (!['Lengvas', 'Vidutinis', 'Sunkus'].includes(difficulty)) {
-            errors.push('Netinkamas sunkumo lygis.');
+            errors.difficulty = 'Netinkamas sunkumo lygis.';
         }
+
+        // Tasku tikrinimas
         const pointValue = Number(points);
 
         if (typeof points !== 'string' ||
             !Number.isInteger(pointValue) ||
             pointValue < 1 ||
             pointValue > 1000) {
-            errors.push('Taškų skaičius turi būti nuo 1 iki 1000.');
+            errors.points = 'Taškų skaičius turi būti nuo 1 iki 1000.';
         }
+
         // Flag formato tikrinimas
         if (typeof flag !== 'string' ||
             flag.length > 200 ||
             !/^CTF\{[^{}\s]+\}$/.test(flag.trim())) {
-            errors.push('Flag turi būti CTF{flag} formato.');
+            errors.flag = 'Flag turi būti CTF{flag} formato.';
         }
-        if (errors.length > 0) {
+
+        // Klaidu atvaizdavimas
+        if (Object.keys(errors).length > 0) {
             return res.status(400).render('admin-challenge-new', {
                 categories,
-                errors
+                errors,
+                formValues: getChallengeFormValues(req.body ?? {})
             });
         }
+
         const flagHash = hashFlag(flag.trim());
 
-        // uzdavinio issaugojimas
+        // Uzdavinio issaugojimas
         db.prepare(`
             INSERT INTO challenges (
                 category_id,
@@ -120,6 +152,7 @@ router.post('/admin/challenges/new', requireAdmin, (req, res, next) => {
         next(error);
     }
 });
+
 // Uzdavinio redagavimo puslapis
 router.get('/admin/challenges/:id/edit', requireAdmin, (req, res) => {
 
@@ -149,6 +182,7 @@ router.get('/admin/challenges/:id/edit', requireAdmin, (req, res) => {
         categories
     });
 });
+
 // Uzdavinio pakeitimu issaugojimas
 router.post('/admin/challenges/:id/edit', requireAdmin, (req, res, next) => {
     try {
@@ -170,7 +204,7 @@ router.post('/admin/challenges/:id/edit', requireAdmin, (req, res, next) => {
         const { title, description, category_id,
                 difficulty, points, flag } = req.body ?? {};
 
-        const errors = [];
+        const errors = {};
 
         const categories = db.prepare(`
             SELECT id, name
@@ -182,26 +216,26 @@ router.post('/admin/challenges/:id/edit', requireAdmin, (req, res, next) => {
         if (typeof title !== 'string' ||
             title.trim().length === 0 ||
             title.length > 100) {
-            errors.push('Netinkamas uždavinio pavadinimas.');
+            errors.title = 'Netinkamas uždavinio pavadinimas.';
         }
 
         // Aprasymo tikrinimas
         if (typeof description !== 'string' ||
             description.trim().length === 0 ||
             description.length > 5000) {
-            errors.push('Netinkamas uždavinio aprašymas.');
+            errors.description = 'Netinkamas uždavinio aprašymas.';
         }
 
         // Kategorijos tikrinimas
         if (typeof category_id !== 'string' ||
             !categories.some(category =>
                 category.id === Number(category_id))) {
-            errors.push('Pasirinkite tinkamą kategoriją.');
+            errors.category_id = 'Pasirinkite tinkamą kategoriją.';
         }
 
         // Sunkumo tikrinimas
         if (!['Lengvas', 'Vidutinis', 'Sunkus'].includes(difficulty)) {
-            errors.push('Netinkamas sunkumo lygis.');
+            errors.difficulty = 'Netinkamas sunkumo lygis.';
         }
 
         // Tasku tikrinimas
@@ -211,7 +245,7 @@ router.post('/admin/challenges/:id/edit', requireAdmin, (req, res, next) => {
             !Number.isInteger(pointValue) ||
             pointValue < 1 ||
             pointValue > 1000) {
-            errors.push('Taškų skaičius turi būti nuo 1 iki 1000.');
+            errors.points = 'Taškų skaičius turi būti nuo 1 iki 1000.';
         }
 
         // Flag tikrinimas
@@ -219,15 +253,16 @@ router.post('/admin/challenges/:id/edit', requireAdmin, (req, res, next) => {
             flag.length > 200 ||
             (flag.trim() !== '' &&
             !/^CTF\{[^{}\s]+\}$/.test(flag.trim()))) {
-            errors.push('Flag turi būti CTF{flag} formato.');
+            errors.flag = 'Flag turi būti CTF{flag} formato.';
         }
 
         // Klaidu atvaizdavimas
-        if (errors.length > 0) {
+        if (Object.keys(errors).length > 0) {
             return res.status(400).render('admin-challenge-edit', {
                 challenge,
                 categories,
-                errors
+                errors,
+                formValues: getChallengeFormValues(req.body ?? {})
             });
         }
 
@@ -262,6 +297,7 @@ router.post('/admin/challenges/:id/edit', requireAdmin, (req, res, next) => {
         next(error);
     }
 });
+
 // Uzdavinio salinimas
 router.post('/admin/challenges/:id/delete', requireAdmin, (req, res, next) => {
     try {

@@ -9,6 +9,14 @@ CREATE TABLE IF NOT EXISTS users (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Naudotojo vardo unikalumas
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_nocase
+ON users (username COLLATE NOCASE);
+
+-- pasto unikalumas
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_nocase
+ON users (email COLLATE NOCASE);
+
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
