@@ -19,6 +19,11 @@ const profileRoutes = require('./routes/profile');
 
 const app = express();
 
+// vietinis Nginx reverse proxy
+app.set('trust proxy', 'loopback');
+// Express paslepimas
+app.disable('x-powered-by');
+
 const PORT = process.env.PORT || 3000;
 
 // Uzdaviniu aprasymu vertimai
@@ -166,6 +171,6 @@ app.use((error, req, res, next) => {
 });
 
 // Serverio paleidimas
-app.listen(PORT, () => {
-    console.log(`Server is up: http://localhost:${PORT}`);
+app.listen(PORT, '127.0.0.1', () => {
+    console.log(`Server is up: http://127.0.0.1:${PORT}`);
 });
