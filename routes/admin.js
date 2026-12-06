@@ -4,6 +4,35 @@ const { requireAdmin } = require('../middleware/auth');
 const { hashFlag } = require('../utils/flag');
 const router = express.Router();
 
+// CRUD sekmes pranesimai
+const successMessages = {
+    created: {
+        lt: 'Uždavinys sėkmingai sukurtas.',
+        en: 'Challenge created successfully.'
+    },
+    updated: {
+        lt: 'Uždavinys sėkmingai atnaujintas.',
+        en: 'Challenge updated successfully.'
+    },
+    deleted: {
+        lt: 'Uždavinys sėkmingai pašalintas.',
+        en: 'Challenge deleted successfully.'
+    }
+};
+
+// Pranesimo issaugojimas sesijoje
+function redirectWithSuccess(req, res, next, action) {
+    req.session.adminChallengeSuccess = action;
+
+    req.session.save(error => {
+        if (error) {
+            return next(error);
+        }
+
+        res.redirect(303, '/admin/challenges');
+    });
+}
+
 // Saugus formos duomenu issaugojimas
 function getChallengeFormValues(body = {}) {
 
@@ -44,7 +73,17 @@ router.get('/admin/challenges', requireAdmin, (req, res) => {
         ORDER BY challenges.id
     `).all();
 
-    res.render('admin-challenges', { challenges });
+    // Vienkartinio pranesimo gavimas
+    const successMessage =
+        successMessages[req.session.adminChallengeSuccess] || null;
+
+    // Pranesimo pasalinimas is sesijos
+    delete req.session.adminChallengeSuccess;
+
+    res.render('admin-challenges', {
+        challenges,
+        successMessage
+    });
 });
 
 // Naujo uzdavinio kurimo psl
@@ -146,7 +185,8 @@ router.post('/admin/challenges/new', requireAdmin, (req, res, next) => {
             flagHash
         );
 
-        res.redirect(303, '/admin/challenges');
+        // Sekmingo sukurimo pranesimas
+        return redirectWithSuccess(req, res, next, 'created');
 
     } catch (error) {
         next(error);
@@ -291,7 +331,8 @@ router.post('/admin/challenges/:id/edit', requireAdmin, (req, res, next) => {
             challenge.id
         );
 
-        res.redirect(303, '/admin/challenges');
+        // Sekmingo atnaujinimo pranesimas
+        return redirectWithSuccess(req, res, next, 'updated');
 
     } catch (error) {
         next(error);
@@ -336,7 +377,8 @@ router.post('/admin/challenges/:id/delete', requireAdmin, (req, res, next) => {
             });
         }
 
-        res.redirect(303, '/admin/challenges');
+        // Sekmingo pasalinimo pranesimas
+        return redirectWithSuccess(req, res, next, 'deleted');
 
     } catch (error) {
         next(error);

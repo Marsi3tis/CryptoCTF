@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="lt" data-bs-theme="dark">
 <head>
@@ -20,6 +19,20 @@
             Uždavinių valdymas
         </h1>
 
+        <!-- CRUD sekmes pranesimas -->
+        <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+
+            <div class="alert alert-success mt-3"
+                 role="status">
+
+                <span data-en="<%= successMessage.en %>">
+                    <%= successMessage.lt %>
+                </span>
+
+            </div>
+
+        <% } %>
+
         <div class="d-flex justify-content-between flex-wrap gap-2 my-4">
 
             <a href="/admin"
@@ -29,8 +42,8 @@
             </a>
 
             <a href="/admin/challenges/new"
-                class="btn btn-success"
-                data-en="New challenge">
+               class="btn btn-success"
+               data-en="New challenge">
                 + Naujas Uždavinys
             </a>
 
@@ -74,23 +87,26 @@
                                 <div class="d-flex flex-wrap gap-2">
 
                                     <a href="/admin/challenges/<%= challenge.id %>/edit"
-                                        class="btn btn-outline-success btn-sm"
-                                        data-en="Edit">
+                                       class="btn btn-outline-success btn-sm"
+                                       data-en="Edit">
                                         Redaguoti
                                     </a>
+
                                     <form action="/admin/challenges/<%= challenge.id %>/delete"
-                                        method="POST"
-                                        onsubmit="return confirm('Ar tikrai norite pašalinti šį uždavinį?');">
+                                          method="POST"
+                                          onsubmit="return confirm('Ar tikrai norite pašalinti šį uždavinį?');">
 
                                         <input type="hidden" name="_csrf"
-                                            value="<%= csrfToken %>">
+                                               value="<%= csrfToken %>">
 
                                         <button type="submit"
                                                 class="btn btn-outline-danger btn-sm"
                                                 data-en="Delete">
                                             Šalinti
                                         </button>
+
                                     </form>
+
                                 </div>
                             </td>
 
@@ -99,6 +115,7 @@
                     <% }); %>
 
                     <% if (challenges.length === 0) { %>
+
                         <tr>
                             <td colspan="6"
                                 class="text-center"
@@ -106,6 +123,7 @@
                                 Uždavinių nėra.
                             </td>
                         </tr>
+
                     <% } %>
 
                 </tbody>
