@@ -74,4 +74,86 @@ router.get('/profile', requireAuth, (req, res) => {
     });
 });
 
+
+// CSV reiksmiu formatavimas
+function escapeCsv(value) {
+    let text = String(value ?? '');
+
+    // Apsauga nuo CSV formuliu vykdymo
+    if (/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(text)) {
+        text = "'" + text;
+    }
+
+    return '"' + text.replace(/"/g, '""') + '"';
+}
+
+// Naudotojo rezultatu eksportavimas i CSV
+router.get('/profile/export', requireAuth, (req, res, next) => {
+    try {
+        const userId = req.user.id;
+
+        // Naudotojo issprestu uzdaviniu istorija
+        const challenges = db.prepare(`
+            SELECT
+                challenges.title,
+                categories.name AS category,
+                challenges.difficulty,
+                solves.points_earned,
+                solves.solved_at
+            FROM solves
+            INNER JOIN challenges
+                ON solves.challenge_id = challenges.id
+            INNER JOIN categories
+                ON challenges.category_id = categories.id
+            WHERE solves.user_id = ?
+            ORDER BY solves.solved_at DESC, solves.id DESC
+        `).all(userId);
+
+        // CSV stulpeliu pavadinimai
+        const rows = [
+            [
+                'Uždavinys',
+                'Kategorija',
+                'Sunkumas',
+                'Taškai',
+                'Išsprendimo data (UTC)'
+            ]
+        ];
+
+        // Uzdaviniu duomenys
+        for (const challenge of challenges) {
+            rows.push([
+                challenge.title,
+                challenge.category,
+                challenge.difficulty,
+                challenge.points_earned,
+                challenge.solved_at
+            ]);
+        }
+
+        // CSV failo generavimas
+        const csv = rows
+            .map(row => row.map(escapeCsv).join(','))
+            .join('\r\n');
+
+        // Failo atsisiuntimas
+        res.setHeader(
+            'Content-Type',
+            'text/csv; charset=utf-8'
+        );
+
+        res.setHeader(
+            'Content-Disposition',
+            'attachment; filename="cryptoctf-rezultatai.csv"'
+        );
+
+        res.setHeader('Cache-Control', 'no-store');
+
+        res.send('\uFEFF' + csv);
+
+    } catch (error) {
+        next(error);
+    }
+});
+
 module.exports = router;
