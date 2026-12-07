@@ -3,7 +3,7 @@
 <head>
     <%- include('partials/head') %>
 
-    <title>Uždavinių administravimas – CryptoCTF</title>
+    <title data-en="Challenge Management – CryptoCTF">Uždavinių administravimas – CryptoCTF</title>
 
     <link rel="stylesheet" href="/css/challenges.css">
     <link rel="stylesheet" href="/css/admin.css">
@@ -42,9 +42,9 @@
             </a>
 
             <a href="/admin/challenges/new"
-               class="btn btn-success"
-               data-en="New challenge">
-                + Naujas Uždavinys
+                class="btn btn-success"
+                data-en="+ New challenge">
+                    + Naujas uždavinys
             </a>
 
         </div>
@@ -94,7 +94,7 @@
 
                                     <form action="/admin/challenges/<%= challenge.id %>/delete"
                                           method="POST"
-                                          onsubmit="return confirm('Ar tikrai norite pašalinti šį uždavinį?');">
+                                          class="delete-challenge-form">
 
                                         <input type="hidden" name="_csrf"
                                                value="<%= csrfToken %>">
@@ -136,6 +136,5 @@
 
     <%- include('partials/footer') %>
     <%- include('partials/scripts') %>
-
 </body>
 </html>

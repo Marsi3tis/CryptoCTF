@@ -2,8 +2,7 @@
 <html lang="lt" data-bs-theme="dark">
 <head>
     <%- include('partials/head') %>
-
-    <title>Klaida – CryptoCTF</title>
+    <title data-en="Error – CryptoCTF">Klaida – CryptoCTF</title>
 </head>
 
 <body class="bg-black text-light">
@@ -12,16 +11,55 @@
                  justify-content-center align-items-center
                  text-center p-4">
 
-        <h1 class="display-1 text-success"
-            style="font-family: 'Permanent Marker', cursive;">
+        <h1 class="display-1 text-success error-status">
             <%= statusCode %>
         </h1>
+        <%
+            const errorTranslations = new Map([
+                ['Puslapis nerastas', 'Page not found'],
+                ['Ieškomas puslapis neegzistuoja.', 'The requested page does not exist.'],
 
-        <h2><%= title %></h2>
+                ['Užklausa atmesta', 'Request rejected'],
+                ['Atnaujinkite puslapį ir bandykite dar kartą.', 'Refresh the page and try again.'],
 
-        <p class="text-secondary">
+                ['Prieiga draudžiama', 'Access denied'],
+                ['Neturite reikiamų teisių šiam puslapiui atidaryti.', 'You do not have permission to access this page.'],
+
+                ['Uždavinys nerastas', 'Challenge not found'],
+                ['Ieškomas uždavinys neegzistuoja.', 'The requested challenge does not exist.'],
+
+                ['Uždavinio pašalinti negalima', 'Challenge cannot be deleted'],
+                ['Šis uždavinys turi naudotojų sprendimo istoriją.', 'This challenge has user submission history.'],
+
+                ['Per daug bandymų', 'Too many attempts'],
+                ['Pateikėte per daug atsakymų. Bandykite vėliau.', 'Too many submissions. Please try again later.'],
+
+                ['Per daug registracijos bandymų', 'Too many registration attempts'],
+                ['Bandykite užsiregistruoti vėliau.', 'Please try to register again later.'],
+
+                ['Netinkama užklausa', 'Bad request'],
+                ['Pateikti netinkami užklausos duomenys.', 'Invalid request data.'],
+
+                ['Užklausa per didelė', 'Request too large'],
+                ['Pateikta per daug duomenų. Sumažinkite duomenų kiekį ir bandykite dar kartą.', 'Reduce the amount of data and try again.'],
+
+                ['Nepalaikomas duomenų formatas', 'Unsupported media type'],
+                ['Pateiktas nepalaikomas užklausos duomenų formatas.', 'The request data format is not supported.'],
+
+                ['Serverio klaida', 'Server error'],
+                ['Įvyko netikėta klaida.', 'An unexpected error occurred.']
+            ]);
+        %>
+
+        <h2 data-en="<%= errorTranslations.get(title) || title %>">
+            <%= title %>
+        </h2>
+
+        <p class="text-secondary"
+        data-en="<%= errorTranslations.get(message) || message %>">
             <%= message %>
         </p>
+
 
         <a href="/" class="btn btn-outline-success mt-3"
            data-en="Back to home">
@@ -29,5 +67,6 @@
         </a>
 
     </main>
+    <%- include('partials/scripts') %>
 </body>
 </html>

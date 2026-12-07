@@ -71,6 +71,7 @@
             <% categories.forEach(category => { %>
 
                 <option value="<%= category.id %>"
+                    data-en="<%= challengeCategoriesEn.get(category.name) || category.name %>"
                     <%= String(category.id) === String(values.category_id)
                         ? 'selected' : '' %>>
                     <%= category.name %>

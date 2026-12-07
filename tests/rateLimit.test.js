@@ -183,7 +183,32 @@ test('Prisijungimo, registracijos ir flag bandymu ribojimas', async (t) => {
 
     assert.equal(countSubmissions.get(user1).count, 20);
     assert.equal(countSubmissions.get(user2).count, 1);
+    // Pakartotinis teisingo flag pateikimas
+    const repeatedFlag = await post(
+        `/challenges/${challengeId}/submit`,
+        { flag: 'CTF{test}' },
+        cookie2
+    );
 
+    assert.equal(repeatedFlag.status, 303);
+
+    // Tikriname sprendimu ir tasku skaiciu
+    const result = db.prepare(`
+        SELECT
+            COUNT(*) AS count,
+            SUM(points_earned) AS points
+        FROM solves
+        WHERE user_id = ? AND challenge_id = ?
+    `).get(user2, challengeId);
+
+    // Uzdavinys turi buti iskaitytas tik viena karta
+    assert.equal(result.count, 1);
+
+    // Taskai negali buti skiriami pakartotinai
+    assert.equal(result.points, 100);
+
+    // Abu atsakymo pateikimai turi buti issaugoti
+    assert.equal(countSubmissions.get(user2).count, 2);
     // Penki nesekmingi prisijungimai
     for (let i = 0; i < 5; i++) {
         const response = await post('/login', {

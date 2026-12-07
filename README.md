@@ -1,138 +1,291 @@
 # CryptoCTF – kriptografijos CTF uždavinių platforma
 
+- **Vieša svetainė:** [cryptoctf.dev](https://cryptoctf.dev)
+- **GitHub:** [Marsi3tis/CryptoCTF](https://github.com/Marsi3tis/CryptoCTF)
+- **Pradinis projekto planas:** [PROJECT_PLAN.md](docs/PROJECT_PLAN.md)
+**Praktinis darbas:** PD2 – Informacijos pateikimo internete technologijos
+
 ## 1. Projekto aprašymas
 
-**CryptoCTF** – internetinė platforma, kurioje registruoti naudotojai galės spręsti kriptografijos CTF (*Capture The Flag*) uždavinius. Išsprendęs uždavinį, naudotojas pateiks rastą atsakymą (*flag*). Sistema patikrins jį serveryje ir už teisingą sprendimą skirs uždaviniui nustatytą taškų skaičių. Naudotojo profilyje bus rodoma surinktų taškų suma ir išspręstų uždavinių istorija.
+**CryptoCTF** – internetinė mokomoji platforma, kurioje registruoti naudotojai sprendžia kriptografijos CTF (*Capture The Flag*) uždavinius. Naudotojas pateikia rastą atsakymą (*flag*), o serveris patikrina jo teisingumą ir skiria uždaviniui nustatytą taškų skaičių. Profilyje pateikiama surinktų taškų suma, išspręstų uždavinių istorija ir sprendimo statistika.
 
-**Tiksliniai naudotojai:** besidomintys kriptografija, kibernetiniu saugumu ir CTF uždaviniais.
+**Tiksliniai naudotojai:** studentai ir kiti asmenys, besidomintys kriptografija, kibernetiniu saugumu ir CTF uždaviniais.
 
 ### Pagrindiniai naudojimo scenarijai
 
-1. **Uždavinio sprendimas:** naudotojas prisijungia, pasirenka uždavinį, pateikia `flag`, gauna informaciją apie atsakymo teisingumą ir, jei atsakymas teisingas, vieną kartą gauna uždavinio taškus.
-2. **Uždavinių administravimas:** administratorius prisijungia, prideda naują uždavinį, koreguoja jo duomenis arba pašalina uždavinį, patvirtinęs veiksmą.
+1. **Uždavinio sprendimas:** naudotojas prisijungia, pasirenka uždavinį, pateikia atsakymą `CTF{atsakymas}` formatu ir gauna informaciją apie jo teisingumą. Už tą patį teisingai išspręstą uždavinį taškai skiriami tik vieną kartą.
+2. **Uždavinių administravimas:** administratorius sukuria, peržiūri, redaguoja arba pašalina uždavinius. Šalinant prašoma patvirtinti veiksmą.
+3. **Rezultatų peržiūra:** naudotojas peržiūri savo profilį, statistiką ir sprendimų istoriją, gali atsisiųsti CSV suvestinę arba ją atsispausdinti.
 
-## 2. Planuojamos funkcijos
+## 2. Planuotos ir įgyvendintos funkcijos
 
-- Registracija, prisijungimas ir atsijungimas.
-- Naudotojų ir administratorių prieigos teisės.
-- Kriptografijos uždavinių katalogas ir detalių peržiūra.
-- Uždavinių paieška bei filtravimas pagal bent du kriterijus (pvz., kategoriją ir sunkumą).
-- `Flag` pateikimas ir tikrinimas serveryje.
-- Vienkartinis taškų skyrimas už kiekvieną teisingai išspręstą uždavinį.
-- Profilis su surinktais taškais ir išspręstų uždavinių sąrašu.
-- Administratoriaus uždavinių kūrimas, peržiūra, redagavimas ir šalinimas (CRUD).
-- Spausdinti pritaikyta naudotojo rezultatų suvestinė.
-- Pasirinktos sąsajos temos įsiminimas slapuku (be slaptų duomenų).
-- Prie mobiliųjų ir didesnių ekranų prisitaikantis dizainas.
+Pradinis planas išsaugotas atskirame [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) faile. Žemiau palyginti visi vienuolika pradinio plano funkcinių reikalavimų su dabartine realizacija.
+
+| Pradiniame plane numatyta | Faktiškai įgyvendinta | Būsena |
+| --- | --- | --- |
+| Registracija, prisijungimas ir atsijungimas | Paskyros kūrimas, autentifikavimas ir sesijos sunaikinimas atsijungus. | Įgyvendinta |
+| Naudotojų ir administratorių prieigos teisės | Du vaidmenys, serverio pusės autentifikavimas ir autorizavimas. | Įgyvendinta |
+| Uždavinių katalogas ir detalių peržiūra | 15 pradinių uždavinių, šešios kategorijos, trys sunkumo lygiai. | Įgyvendinta |
+| Paieška ir filtravimas pagal bent du kriterijus | Paieška pagal pavadinimą, filtrai pagal kategoriją ir sunkumą. | Įgyvendinta |
+| Flag pateikimas ir tikrinimas serveryje | Atsakymų formato validavimas, SHA-256 maišų tikrinimas ir rezultato pranešimas. | Įgyvendinta |
+| Vienkartinis taškų skyrimas | Unikali naudotojo ir uždavinio pora lentelėje `solves`; transakcija ir pakartotinio skyrimo testas. | Įgyvendinta |
+| Profilis su taškais ir sprendimų sąrašu | Taškai, sprendimų istorija, progresas, bandymų statistika ir atsakymų tikslumas. | Įgyvendinta |
+| Administratoriaus CRUD | Uždavinių kūrimas, peržiūra, redagavimas ir šalinimas su patvirtinimu. | Įgyvendinta |
+| Spausdinti pritaikyta rezultatų suvestinė | Profilio spausdinimo stiliai ir spausdinimo funkcija. | Įgyvendinta |
+| Temos pasirinkimo įsiminimas slapuku | Keturios spalvinės temos: žalia, mėlyna, violetinė ir raudona. | Įgyvendinta |
+| Prisitaikantis dizainas | Bootstrap tinklelis ir individualūs CSS stiliai skirtingiems ekranams. | Įgyvendinta; galutinis patikrinimas likęs |
+
+### 2.1. Papildomai įgyvendinta
+
+Funkcijos ir techniniai sprendimai, kurie nebuvo atskirai numatyti pradiniame funkcijų sąraše:
+
+- CSV rezultatų eksportas ir išspręstų uždavinių žymėjimas kataloge.
+- Lietuvių ir anglų kalbos bei Base64 teksto režimas; pasirinkimas išsaugomas `localStorage`.
+- Papildomas interaktyvus RAM žaidimas.
+- Prisijungimo, registracijos ir flag pateikimo dažnio ribojimas.
+- Pradinių atsakymų atskyrimas į privatų, Git ignoruojamą failą.
+- Automatiniai integraciniai testai, apimantys administravimo teises, CRUD, CSRF ir užklausų ribojimą.
+- Vietinėje versijoje aktyvuota Content Security Policy (CSP); produkcinį diegimą dar reikia patvirtinti.
+- Azure hostingas, nuosavas domenas, HTTPS, vietinės automatinės DB atsarginės kopijos ir atnaujinimo iš GitHub skriptas.
+
+### 2.2. Plano ir realizacijos skirtumai
+
+Planavimo metu serverio technologija ir duomenų bazė dar nebuvo pasirinktos. Realizacijai pasirinkta Node.js, Express, EJS ir SQLite. Vietoje planuoto bendro `app/` aplanko serverio logika suskirstyta į `routes/`, `middleware/` ir `utils/`, o šablonai saugomi `views/`. Pradinio funkcijų sąrašo apimtis išlaikyta ir papildyta aukščiau išvardytomis funkcijomis. Galutinis naršyklių, prieinamumo ir HTML/CSS validavimo patikrinimas dar nėra patvirtintas.
 
 ## 3. Naudotojų vaidmenys
 
-Svečias - Peržiūrėti viešai prieinamą informaciją, atsidaryti registracijos ir prisijungimo puslapius.
-Naudotojas - Peržiūrėti uždavinius, pateikti `flag`, matyti savo profilį ir rezultatus.
-Administratorius - Naudotojo galimybės ir uždavinių valdymas (CRUD).
+| Vaidmuo | Galimybės |
+| --- | --- |
+| Svečias | Atidaryti registracijos ir prisijungimo puslapius. |
+| Naudotojas (`user`) | Prisijungti, peržiūrėti ir spręsti uždavinius, matyti savo profilį, eksportuoti rezultatus ir žaisti žaidimą. |
+| Administratorius (`admin`) | Visos naudotojo galimybės ir uždavinių administravimas. |
 
-Prieigos teisės turi būti tikrinamos **serverio pusėje**, o ne vien paslepiant mygtukus naudotojo sąsajoje.
+Prieigos teisės tikrinamos serverio pusėje naudojant `requireAuth` ir `requireAdmin` funkcijas. Naujos paskyros pagal nutylėjimą turi paprasto naudotojo vaidmenį.
 
-## 4. Planuojama duomenų bazė
+## 4. Duomenų bazė
 
-Numatoma naudoti **reliacinę duomenų bazę** su šiomis pagrindinėmis lentelėmis:
+Naudojama reliacinė **SQLite** duomenų bazė. Schema aprašyta `database/schema.sql`, o lentelės sukuriamos automatiškai inicijuojant duomenų bazę.
 
-| `users` | Naudotojų paskyros, slaptažodžių maišos ir vaidmenys. |
+| Lentelė | Paskirtis |
+| --- | --- |
+| `users` | Naudotojų paskyros, unikalūs vardai, el. pašto adresai, slaptažodžių maišos, vaidmenys ir sukūrimo datos. |
 | `categories` | Kriptografijos uždavinių kategorijos. |
-| `challenges` | Uždavinių pavadinimai, aprašymai, kategorijos, sunkumas, taškai ir saugiam atsakymo patikrinimui reikalingi duomenys. |
-| `submissions` | Naudotojų pateikimų istorija ir tikrinimo rezultatai, nesaugant pateiktų slaptų reikšmių be būtinybės. |
-| `solves` | Unikalūs teisingi sprendimai ir už juos paskirti taškai. |
+| `challenges` | Uždavinių pavadinimai, aprašymai, kategorijos, sunkumas, taškai ir atsakymų maišos. |
+| `submissions` | Naudotojų pateikimų istorija, atsakymo teisingumo požymis ir pateikimo laikas. Pateikto atsakymo tekstas nesaugomas. |
+| `solves` | Unikalūs teisingi sprendimai, už juos skirti taškai ir išsprendimo laikas. |
 
-Ryšiai: vienas naudotojas gali turėti daug pateikimų ir teisingų sprendimų; viena kategorija gali turėti daug uždavinių; vienas uždavinys gali turėti daug pateikimų ir teisingų sprendimų.
+### Lentelių ryšiai
 
-**Svarbi taisyklė:** tam pačiam naudotojui už tą patį uždavinį taškai suteikiami tik vieną kartą. Ši taisyklė turi būti užtikrinama ir duomenų bazės apribojimu (pvz., unikali `user_id` ir `challenge_id` pora lentelėje `solves`). Bendras taškų skaičius apskaičiuojamas pagal įskaitytus sprendimus.
+```mermaid
+erDiagram
+    USERS ||--o{ SUBMISSIONS : pateikia
+    USERS ||--o{ SOLVES : issprendzia
+    CATEGORIES ||--o{ CHALLENGES : grupuoja
+    CHALLENGES ||--o{ SUBMISSIONS : turi
+    CHALLENGES ||--o{ SOLVES : turi
+```
 
-Galutinė ER diagrama, lentelių laukai ir apribojimai bus pateikti projekto dokumentacijoje.
+Lentelėje `solves` nustatytas unikalus apribojimas `UNIQUE (user_id, challenge_id)`. Atsakymo pateikimas ir teisingo sprendimo registravimas vykdomi transakcijoje. Bendras taškų skaičius apskaičiuojamas sumuojant `points_earned`, todėl vėlesnis uždavinio taškų pakeitimas nekeičia jau uždirbtų taškų.
+
+Pagrindinė duomenų bazė saugoma `database/cryptoctf.sqlite`, o sesijos – atskirame `database/sessions.sqlite` faile. Testavimo režimu naudojama laikina duomenų bazė `:memory:`.
 
 ## 5. Technologijos ir priklausomybės
 
-**Dar nepasirinkta / pildoma po komandos sprendimo:**
+| Dalis | Technologija |
+| --- | --- |
+| Kliento dalis | HTML5, CSS3, JavaScript, Bootstrap 5.3.3 |
+| Serverio aplinka | Node.js 22 (naudota 22.20.0) |
+| Serverio karkasas | Express 5 |
+| Šablonų variklis | EJS |
+| Duomenų bazė | SQLite, `better-sqlite3` |
+| Sesijos | `express-session`, `better-sqlite3-session-store` |
+| Slaptažodžių maišymas | `argon2` (Argon2id) |
+| CSRF apsauga | `csrf-sync` |
+| Užklausų dažnio ribojimas | `express-rate-limit` |
+| Aplinkos kintamieji | `dotenv` |
+| Testavimas | Node.js `node:test` ir `node:assert/strict` |
+| Versijų valdymas | Git ir GitHub |
+| Hostingas | Microsoft Azure VM, Ubuntu 24.04 LTS, Nginx, systemd |
+| HTTPS | Let's Encrypt sertifikatas, Certbot |
 
-| Dalis | Technologija / versija |
-| Kliento dalis | HTML, CSS, JavaScript (versijos / bibliotekos – patikslinti) |
-| Serverio dalis | **TODO:** pasirinkti (pvz., PHP, Node.js arba ASP.NET) |
-| Duomenų bazė | **TODO:** pasirinkti (pvz., MySQL, PostgreSQL arba SQLite) |
-| Vietinis serveris ir įrankiai | **TODO:** nurodyti |
-| Versijų valdymas | Git; **TODO:** įrašyti saugyklos adresą |
-
-Tik pasirinkus technologijas bus įrašytos tikslios versijos ir diegimui reikalingos priklausomybės.
+Tikslios Node.js bibliotekų versijos fiksuojamos `package-lock.json`. Priklausomybėms įdiegti naudojama `npm ci` komanda.
 
 ## 6. Projekto struktūra
 
-Numatoma struktūra (gali keistis pagal pasirinktas technologijas):
-
+```text
 CryptoCTF/
-├── app/           # Programos ir serverio logika
-├── public/        # Viešieji failai ir statiniai ištekliai
-├── database/      # DB schema, migracijos, pradiniai duomenys
-├── tests/         # Testai ir testavimo scenarijai
-├── docs/          # ER diagrama, maketai, techninė ataskaita
-└── README.md      # Projekto aprašymas ir instrukcijos
+├── database/
+│   ├── db.js                 # Duomenų bazės inicijavimas
+│   ├── schema.sql            # Lentelės ir apribojimai
+│   ├── challenge-data.js      # Pradinių uždavinių duomenys
+│   └── seed.js               # Pradinio katalogo užpildymas
+├── docs/
+│   └── PROJECT_PLAN.md       # Pradinis projekto planas
+├── middleware/               # Autentifikavimas, autorizavimas, ribojimai
+├── public/
+│   ├── css/                  # Svetainės stiliai
+│   ├── js/                   # Kliento pusės JavaScript
+│   └── images/               # Paveikslėliai
+├── routes/                   # Express maršrutai
+├── scripts/                  # Administravimo pagalbiniai skriptai
+├── tests/                    # Automatiniai testai
+├── utils/                    # Validavimas, slaptažodžių ir flag maišymas
+├── views/                    # EJS šablonai
+│   └── partials/             # Bendros puslapių dalys
+├── .env.example              # Aplinkos kintamųjų pavyzdys
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── server.js                 # Pagrindinė Express aplikacija
+└── README.md
 ```
+
+Privatūs failai `.env`, `database/challenge-flags.json`, SQLite duomenų bazės ir `node_modules/` į Git saugyklą nekeliami.
 
 ## 7. Vietinis diegimas ir paleidimas
 
-**Ši dalis turi būti užbaigta, kai bus pasirinktos technologijos ir įgyvendinta paleidžiama versija. Kol kas tikslių veikiančių komandų nėra.**
+### 7.1. Reikalavimai
 
-Planuojami diegimo etapai:
+Reikalingi Git, Node.js 22 ir npm. Jei vietinėje sistemoje nėra tinkamų paruoštų natyviųjų bibliotekų paketų, gali reikėti C/C++ kompiliavimo įrankių ir Python.
 
-1. Atsisiųsti arba nuklonuoti projekto saugyklą: **TODO – Git saugyklos URL**.
-2. Įdiegti reikiamos versijos serverio aplinką ir priklausomybes: **TODO – tikslios komandos**.
-3. Sukurti vietinį konfigūracijos failą pagal pateiktą pavyzdį (`.env.example` arba analogą), nurodyti DB prisijungimo duomenis ir kitus reikalingus nustatymus.
-4. Sukurti duomenų bazę naudojant `database/` pateiktą schemą / migracijas: **TODO – tikslios komandos**.
-5. Įkelti demonstracinius, neslaptus duomenis: **TODO – tikslios komandos**.
-6. Paleisti serverį: **TODO – tiksli komanda ir vietinis adresas**.
-7. Prisijungti demonstracine paskyra ir išbandyti pagrindinį scenarijų: **TODO – saugus paskyros sukūrimo būdas**.
+### 7.2. Projekto atsisiuntimas ir priklausomybės
 
-**Sauga:** tikrų slaptažodžių, slaptų raktų ir vietinės `.env` konfigūracijos į Git nekelti. Demonstracinės paskyros instrukciją pateikti taip, kad nereikėtų viešinti realių prisijungimo paslapčių.
+```powershell
+git clone https://github.com/Marsi3tis/CryptoCTF.git
+cd CryptoCTF
+npm.cmd ci
+```
 
-## 8. Saugumo principai
+Windows PowerShell pavyzdžiuose naudojama `npm.cmd`. Linux ir macOS sistemose naudokite `npm`.
 
-Planuojama taikyti:
+### 7.3. Aplinkos konfigūravimas
 
-- Slaptažodžių saugojimą naudojant adaptyvų maišymą (pvz., Argon2id arba bcrypt).
-- Sesijų valdymą ir saugius sesijų slapukų nustatymus.
-- Visų svarbių formų duomenų validavimą serveryje.
-- Parametrizuotas DB užklausas arba saugiai sukonfigūruotą ORM (SQL injection prevencija).
-- Saugų išvedamų duomenų kodavimą (XSS prevencija).
-- CSRF apsaugą būseną keičiančioms užklausoms.
-- Serverio pusės autorizavimą.
-- `Flag` tikrinimą serveryje, neatskleidžiant teisingo atsakymo naršyklei.
-- Klaidų pranešimus, neatskleidžiančius vidinių sistemos detalių.
+Jeigu `.env` failo dar nėra, sukurkite jį pagal pateiktą pavyzdį (neperrašykite esamos konfigūracijos):
 
-Realios įgyvendinimo vietos ir saugumo testų rezultatai bus dokumentuoti projektui vystantis.
+```powershell
+Copy-Item .env.example .env
+```
+
+Vietinės aplinkos nustatymai:
+
+```dotenv
+PORT=3000
+NODE_ENV=development
+SESSION_SECRET=
+```
+
+Sugeneruokite savo 64 šešioliktainių simbolių sesijos raktą:
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Gautą reikšmę įrašykite į `SESSION_SECRET` savo `.env` faile. Nenaudokite svetimo ar viešai paskelbto rakto.
+
+### 7.4. Pradinių uždavinių įrašymas
+
+Norint įrašyti visus 15 pradinių uždavinių, reikalingas privatus `database/challenge-flags.json` failas. Jame kiekvieno uždavinio pavadinimas susietas su teisingu atsakymu. Failą reikia gauti iš projekto komandos saugiu būdu, atskirai nuo GitHub saugyklos.
+
+Gavus failą, naujai vietinei duomenų bazei užpildyti vykdykite:
+
+```powershell
+npm.cmd run seed
+```
+
+Be šio failo galima paleisti aplikaciją su tuščiu katalogu, tačiau nebus galima užpildyti pradinio katalogo arba sėkmingai paleisti visų katalogo testų.
+
+### 7.5. Serverio paleidimas
+
+```powershell
+npm.cmd start
+```
+
+Atidarykite [http://127.0.0.1:3000](http://127.0.0.1:3000) ir užregistruokite savo testavimo paskyrą.
+
+### 7.6. Administratoriaus paskyra
+
+Administratoriaus teises vietinėje testavimo aplinkoje gali suteikti projekto valdytojas. Pirmiausia reikia užregistruoti paskyrą, tada projekto terminale vykdyti:
+
+```powershell
+node scripts/makeAdmin.js testadmin
+```
+
+`testadmin` pakeiskite jau užregistruotos testavimo paskyros vardu. Viešai prieinamų numatytųjų administratoriaus slaptažodžių nėra.
+
+### 7.7. Diegimas serveryje
+
+Svetainė talpinama Microsoft Azure virtualioje mašinoje. Nginx priima HTTPS užklausas ir perduoda jas vietiniam Node.js procesui. Aplikacijos veikimą prižiūri systemd. Produkcinėje aplinkoje naudojama `NODE_ENV=production` ir atskira privati konfigūracija.
+
+Atnaujinant svetainę naudojamas serverio `deploy.sh` skriptas: sukuriama DB atsarginė kopija, atsisiunčiami GitHub pakeitimai, įdiegiamos priklausomybės ir perkraunama aplikacija. Privati konfigūracija ir esamos duomenų bazės išsaugomos.
+
+## 8. Saugumo priemonės
+
+- Slaptažodžiai saugomi naudojant Argon2id ir atsitiktinę druską (*salt*).
+- Sesijos identifikatorius regeneruojamas prisijungus, o atsijungus sesija sunaikinama. Sesijų slapukai turi `HttpOnly`, `SameSite=Lax` ir produkcinėje aplinkoje `Secure` atributus.
+- Formų duomenys validuojami serveryje, ribojamas užklausų dydis.
+- Naudojamos parametrizuotos SQL užklausos ir EJS duomenų kodavimas, mažinant SQL injection bei XSS riziką.
+- Būseną keičiančioms užklausoms naudojama CSRF apsauga.
+- Prieigos teisės tikrinamos serverio pusėje.
+- Uždavinių atsakymai tikrinami serveryje pagal SHA-256 maišas. Pradinių atsakymų failas atskirtas nuo viešo kodo.
+- CSV eksporte taikomas specialiųjų simbolių kodavimas ir apsauga nuo formulių interpretavimo.
+- Klaidos apdorojamos atskirai, naudotojui neatskleidžiant vidinių sistemos detalių.
+- Vietinėje versijoje įdiegta Content Security Policy (CSP), ribojanti resursų šaltinius. Jos diegimas į produkcinę aplinką atliekamas su galutiniu atnaujinimu.
+- Serveryje naudojamas HTTPS, ugniasienė UFW, SSH raktai, Fail2Ban, automatiniai saugumo atnaujinimai ir vietinės SQLite atsarginės kopijos.
+
+### Užklausų dažnio ribojimas
+
+| Veiksmas | Limitas |
+| --- | --- |
+| Nesėkmingas prisijungimas | 5 bandymai per 15 minučių vienam IP adresui |
+| Registracija | 5 bandymai per valandą vienam IP adresui |
+| Flag pateikimas | 20 bandymų per minutę vienam prisijungusiam naudotojui |
+
+Viršijus limitą grąžinamas HTTP 429 atsakymas. Skaitikliai saugomi aplikacijos atmintyje, todėl perkrovus procesą jie nustatomi iš naujo.
 
 ## 9. Testavimas
 
-Bus sudaryta testavimo matrica, kurioje kiekvienam scenarijui nurodomas laukiamas ir faktinis rezultatas. Bus tikrinama:
+Automatiniai testai paleidžiami komanda:
 
-- Registracija, prisijungimas, atsijungimas ir sesijos.
-- Uždavinių CRUD operacijos ir susietų DB įrašų vientisumas.
-- Teisingo ir klaidingo `flag` pateikimas, pakartotinio taškų skyrimo prevencija.
-- Paieška, filtravimas, taškų apskaičiavimas ir spausdinama suvestinė.
-- Netinkamos įvestys ir neleistinos prieigos bandymai.
-- HTML bei CSS validavimas, prisitaikantis dizainas ir prieinamumas.
-- Veikimas bent dviejose šiuolaikinėse naršyklėse (pavadinimus ir versijas įrašyti atlikus testus).
-- Slapuku valdomas temos pasirinkimas; failų apdorojimas – jei tokia funkcija bus įgyvendinta.
+```powershell
+npm.cmd test
+```
 
-**Testavimo komandos:** TODO – nurodyti pagal pasirinktas technologijas.
+| Testavimo failas | Tikrinamos funkcijos |
+| --- | --- |
+| `challenges.test.js` | Kriptografijos uždavinių sprendimai ir pradinio katalogo duomenys. |
+| `database.test.js` | Naudotojų vardų ir el. pašto adresų unikalumas. |
+| `password.test.js` | Argon2id, atsitiktinė druska ir slaptažodžių tikrinimas. |
+| `profile.test.js` | Rezultatų eksportavimas į CSV. |
+| `registration.test.js` | Registracija laikinoje duomenų bazėje. |
+| `validation.test.js` | Registracijos duomenų validavimas. |
+| `rateLimit.test.js` | Prisijungimo, registracijos ir flag pateikimo ribojimai bei pakartotinio taškų skyrimo prevencija. |
+| `admin.test.js` | Administratoriaus teisės ir CRUD operacijos. |
+| `csrf.test.js` | Užklausų atmetimas be tinkamo CSRF žetono ir priėmimas su galiojančiu žetonu. |
 
-**Testavimo rezultatai:** TODO – pildyti tik atlikus testus.
+Pagal komandos pateiktą paskutinio vietinio automatinio testavimo etapo patvirtinimą praėjo **31 iš 31 testų**. Po galutinių vertimų, konfigūracijos ir diegimo pakeitimų testai turi būti paleisti pakartotinai.
 
-Abu komandos nariai prisideda prie projekto, o darbas fiksuojamas nuosekliais Git įrašais. Abu turi gebėti paaiškinti visą programą.
+Papildomai rankiniu būdu tikrinamas svetainės veikimas skirtingose naršyklėse, mobiliuosiuose ekranuose, kalbų ir temų perjungimas, CSP suderinamumas, HTML bei CSS validumas ir prieinamumas. Galutiniai šių patikrinimų rezultatai pateikiami projekto ataskaitoje.
+
+Projektas vykdomas komandoje. Pakeitimai fiksuojami Git įrašais. Individualus indėlis ir galutiniai testavimo rezultatai aprašomi projekto ataskaitoje.
 
 ## 10. Žinomi apribojimai
 
-- Šiuo metu projektas yra planavimo stadijoje; veikiantis funkcionalumas dar nepatvirtintas.
-- Pirmoji versija skirta kriptografijos uždaviniams, o ne savarankiškai paleidžiamoms virtualioms CTF laboratorijoms.
-- Naudotojų kuriami uždaviniai ir vieši sprendimų aprašymai (*writeups*) nėra numatyti privalomoje pirmosios versijos apimtyje.
-- **TODO:** vystant projektą įrašyti tikrus techninius apribojimus ir žinomas klaidas.
+- Platforma skirta mokomiesiems kriptografijos uždaviniams, o ne virtualioms CTF laboratorijoms.
+- Naudotojai patys nekuria uždavinių ir neskelbia viešų sprendimų aprašymų (*writeups*).
+- Base64 režimas yra papildomas sąsajos teksto kodavimo režimas, o ne šifravimas ar atskira natūrali kalba.
+- Naujai administratoriaus sukurtiems uždavinių aprašymams automatinis vertimas netaikomas. Nesant vertimo rodomas originalus tekstas.
+- Pradiniam katalogui užpildyti ir visiems automatiniams testams reikalingas privatus atsakymų failas.
+- Anksčiau į Git istoriją įrašyti atsakymai gali likti joje pasiekiami. Jų atskyrimas nuo naujausio kodo savaime nepanaikina ankstesnio paviešinimo.
+- SQLite ir atmintyje laikomi užklausų skaitikliai pritaikyti vienam aplikacijos serveriui.
+- Galutinis HTML, CSS, prieinamumo ir naršyklių testavimas bei paskutinių vietinių pakeitimų diegimas dar turi būti patvirtinti.
+
+## 11. Šaltiniai ir DI naudojimas
+
+- Projekto pradinis planas: [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+- Naudotų bibliotekų versijos ir priklausomybių informacija: `package.json` ir `package-lock.json`; Bootstrap bei šriftų nuorodos pateiktos `views/partials/head.ejs` ir `views/partials/scripts.ejs`.
+- Kuriant projektą naudota ChatGPT pagalba planuojant, rengiant ir aiškinant programinį kodą, taisant klaidas, kuriant automatinių testų scenarijus ir rengiant dokumentaciją. Galutinį kodą bei jo veikimą komanda tikrina savo aplinkoje.
+- Paveikslėlių kilmę, naudojimo teises ir kitų išorinių išteklių šaltinius reikia patikslinti galutinėje ataskaitoje pagal faktiškai naudotus išteklius.
 
 ---
 
-*Šis README yra pradinis projekto dokumentas. Prieš galutinį pateikimą visus `TODO` punktus būtina pakeisti tikra, patikrinta projekto informacija.*
+CryptoCTF – mokomasis komandinis projektas, skirtas informacijos pateikimo internete technologijų praktiniam darbui.

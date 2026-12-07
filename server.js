@@ -25,6 +25,27 @@ app.set('trust proxy', 'loopback');
 // Express paslepimas
 app.disable('x-powered-by');
 
+// Content Security Policy
+app.use((req, res, next) => {
+    res.setHeader(
+        'Content-Security-Policy',
+        [
+            "default-src 'self'",
+            "script-src 'self' https://cdn.jsdelivr.net",
+            "style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com",
+            "font-src 'self' https://fonts.gstatic.com",
+            "img-src 'self' data:",
+            "connect-src 'self'",
+            "object-src 'none'",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self'"
+        ].join('; ')
+    );
+
+    next();
+});
+
 const PORT = process.env.PORT || 3000;
 
 // Uzdaviniu aprasymu vertimai
@@ -78,17 +99,19 @@ if (!/^[a-f0-9]{64}$/i.test(process.env.SESSION_SECRET || '')) {
 }
 
 // Atskira duomenu baze sesijoms
-const sessionsDb = new Database(
-    path.join(__dirname, 'database', 'sessions.sqlite')
-);
+const sessionsDb = process.env.NODE_ENV === 'test'
+    ? null
+    : new Database(
+        path.join(__dirname, 'database', 'sessions.sqlite')
+    );
 
 // Sesiju konfiguracija
 app.use(session({
     name: 'cryptoctf.sid',
 
-    store: new SQLiteStore({
-        client: sessionsDb
-    }),
+    store: sessionsDb
+        ? new SQLiteStore({ client: sessionsDb })
+        : undefined,
 
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -210,6 +233,9 @@ app.use((error, req, res, next) => {
 });
 
 // Serverio paleidimas
-app.listen(PORT, '127.0.0.1', () => {
+if(require.main === module) {
+    app.listen(PORT, '127.0.0.1', () => {
     console.log(`Server is up: http://127.0.0.1:${PORT}`);
-});
+    });
+}
+module.exports = app;

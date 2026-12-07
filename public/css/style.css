@@ -305,3 +305,7 @@ footer {
     text-decoration: underline;
     text-underline-offset: 6px;
 }
+/* Klaidos puslapio statuso kodas */
+.error-status {
+    font-family: 'Permanent Marker', cursive;
+}

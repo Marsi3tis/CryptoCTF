@@ -4,7 +4,9 @@
   "description": "**CryptoCTF** – internetinė platforma, kurioje registruoti naudotojai galės spręsti kriptografijos CTF (*Capture The Flag*) uždavinius. Išsprendęs uždavinį, naudotojas pateiks rastą atsakymą (*flag*). Sistema patikrins jį serveryje ir už teisingą sprendimą skirs uždaviniui nustatytą taškų skaičių. Naudotojo profilyje bus rodoma surinktų taškų suma ir išspręstų uždavinių istorija.",
   "main": "server.js",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+      "start": "node server.js",
+      "seed": "node database/seed.js",
+      "test": "node --test tests/*.test.js"
   },
   "repository": {
     "type": "git",
