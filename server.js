@@ -8,6 +8,7 @@ const SQLiteStore = require('better-sqlite3-session-store')(session);
 const { csrfSync } = require('csrf-sync');
 const challenges = require('./database/challenge-data');
 
+
 const { loadCurrentUser } = require('./middleware/auth');
 
 // Marsrutai
@@ -17,6 +18,7 @@ const pageRoutes = require('./routes/pages');
 const authRoutes = require('./routes/auth');
 const profileRoutes = require('./routes/profile');
 const leaderboardRoutes = require('./routes/leaderboard');
+const settingsRoutes = require('./routes/settings');
 
 const app = express();
 
@@ -155,6 +157,7 @@ app.use(pageRoutes);
 app.use(authRoutes);
 app.use(profileRoutes);
 app.use(leaderboardRoutes);
+app.use(settingsRoutes);
 
 // 404 klaidos puslapis
 app.use((req, res) => {

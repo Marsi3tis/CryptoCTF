@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+
+<head>
+    <%- include('partials/head') %>
+
+    <title data-en="Settings – CryptoCTF">
+        Nustatymai – CryptoCTF
+    </title>
+
+    <link rel="stylesheet" href="/css/challenges.css">
+    <link rel="stylesheet" href="/css/settings.css">
+</head>
+
+<body class="challenges-page settings-page d-flex flex-column min-vh-100">
+
+    <%- include('partials/navbar') %>
+
+    <main class="challenge-main container flex-grow-1">
+
+        <!-- Puslapio antraste -->
+        <section class="challenge-hero" aria-labelledby="settings-title">
+
+            <div class="challenge-hero-copy">
+
+                <p class="challenge-eyebrow"
+                   data-en="CRYPTOCTF // SETTINGS">
+                    CRYPTOCTF // NUSTATYMAI
+                </p>
+
+                <h1 id="settings-title" data-en="Account settings">
+                    Paskyros nustatymai
+                </h1>
+
+                <p data-en="Manage your account and security settings.">
+                    Valdyk savo paskyrą ir saugumo nustatymus.
+                </p>
+
+            </div>
+
+            <div class="challenge-hero-art" aria-hidden="true"></div>
+
+        </section>
+
+        <!-- Klaidos pranesimas -->
+        <% if (typeof settingsError !== 'undefined' && settingsError) { %>
+
+            <div class="alert alert-danger" role="alert"
+                 data-en="<%= settingsErrorEn %>">
+
+                <%= settingsError %>
+
+            </div>
+
+        <% } %>
+
+        <!-- Sekmes pranesimas -->
+        <% if (typeof settingsSuccess !== 'undefined' && settingsSuccess) { %>
+
+            <div class="alert alert-success" role="status"
+                 data-en="<%= settingsSuccessEn %>">
+
+                <%= settingsSuccess %>
+
+            </div>
+
+        <% } %>
+
+        <!-- Paskyros informacija -->
+        <section class="settings-panel">
+
+            <h2 data-en="Account information">
+                Paskyros informacija
+            </h2>
+
+            <form action="/settings/account" method="POST">
+
+                <input type="hidden" name="_csrf"
+                       value="<%= csrfToken %>">
+
+                <div class="mb-3">
+
+                    <label for="username" class="form-label"
+                           data-en="Username">
+                        Naudotojo vardas
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           class="form-control"
+                           value="<%= account.username %>"
+                           autocomplete="username"
+                           minlength="3"
+                           maxlength="30"
+                           pattern="[a-zA-Z0-9_]{3,30}"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="email" class="form-label"
+                           data-en="Email address">
+                        El. paštas
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           class="form-control"
+                           value="<%= account.email %>"
+                           autocomplete="email"
+                           maxlength="254"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="account-password"
+                           class="form-label"
+                           data-en="Current password">
+                        Dabartinis slaptažodis
+                    </label>
+
+                    <input type="password"
+                           id="account-password"
+                           name="currentPassword"
+                           class="form-control"
+                           autocomplete="current-password"
+                           maxlength="128"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="btn challenge-button"
+                        data-en="Save changes">
+                    Išsaugoti pakeitimus
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Slaptazodzio keitimas -->
+        <section class="settings-panel">
+
+            <h2 data-en="Change password">
+                Slaptažodžio keitimas
+            </h2>
+
+            <form action="/settings/password" method="POST">
+
+                <input type="hidden" name="_csrf"
+                       value="<%= csrfToken %>">
+
+                <div class="mb-3">
+
+                    <label for="current-password"
+                           class="form-label"
+                           data-en="Current password">
+                        Dabartinis slaptažodis
+                    </label>
+
+                    <input type="password"
+                           id="current-password"
+                           name="currentPassword"
+                           class="form-control"
+                           autocomplete="current-password"
+                           maxlength="128"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="new-password"
+                           class="form-label"
+                           data-en="New password">
+                        Naujas slaptažodis
+                    </label>
+
+                    <input type="password"
+                           id="new-password"
+                           name="newPassword"
+                           class="form-control"
+                           autocomplete="new-password"
+                           minlength="15"
+                           maxlength="128"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="confirm-password"
+                           class="form-label"
+                           data-en="Confirm new password">
+                        Pakartok naują slaptažodį
+                    </label>
+
+                    <input type="password"
+                           id="confirm-password"
+                           name="confirmPassword"
+                           class="form-control"
+                           autocomplete="new-password"
+                           minlength="15"
+                           maxlength="128"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="btn challenge-button"
+                        data-en="Change password">
+                    Pakeisti slaptažodį
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Paskyros istrynimas -->
+        <section class="settings-panel settings-danger">
+
+            <h2 data-en="Delete account">
+                Paskyros ištrynimas
+            </h2>
+
+            <p data-en="Deleting your account will permanently remove your personal data, points and progress.">
+                Ištrynus paskyrą bus visam laikui pašalinti
+                tavo asmeniniai duomenys, taškai ir progresas.
+            </p>
+
+            <form action="/settings/delete" method="POST">
+
+                <input type="hidden" name="_csrf"
+                       value="<%= csrfToken %>">
+
+                <div class="mb-3">
+
+                    <label for="delete-password"
+                           class="form-label"
+                           data-en="Current password">
+                        Dabartinis slaptažodis
+                    </label>
+
+                    <input type="password"
+                           id="delete-password"
+                           name="currentPassword"
+                           class="form-control"
+                           autocomplete="current-password"
+                           maxlength="128"
+                           required>
+
+                </div>
+
+                <div class="form-check mb-3">
+
+                    <input type="checkbox"
+                           id="confirm-delete"
+                           name="confirmDelete"
+                           value="yes"
+                           class="form-check-input"
+                           required>
+
+                    <label for="confirm-delete"
+                           class="form-check-label"
+                           data-en="I understand that this action cannot be undone.">
+                        Suprantu, kad šio veiksmo negalima atšaukti.
+                    </label>
+
+                </div>
+
+                <button type="submit"
+                        class="btn settings-delete-button"
+                        data-en="Delete account">
+                    Ištrinti paskyrą
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/scripts') %>
+
+</body>
+</html>
