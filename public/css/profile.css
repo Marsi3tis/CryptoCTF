@@ -335,3 +335,164 @@
         color: #555;
     }
 }
+
+/* Naudotojo pasiekimai */
+
+.profile-achievements {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+
+.profile-achievements h2 {
+    color: var(--color-text);
+    font-family: var(--font-handwritten);
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    font-weight: 700;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Pasiekimu korteles */
+
+.achievement-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    padding: 1.5rem 1rem;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background: #101010;
+    transition: transform 170ms ease,
+                border-color 170ms ease;
+}
+
+/* Pasiekimu piktogramos */
+
+.achievement-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 1rem;
+    border: 1px solid #444;
+    border-radius: 50%;
+}
+
+/* Pasiekimu pavadinimai */
+
+.achievement-card h3 {
+    font-family: var(--font-handwritten);
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.achievement-description {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+/* Pasiekimo busena */
+
+.achievement-status {
+    display: inline-block;
+    margin-top: auto;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.achievement-date {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+}
+
+/* Atrakinti pasiekimai */
+
+.achievement-unlocked {
+    background: var(--color-panel);
+    border-color: var(--color-border-green);
+}
+
+.achievement-unlocked .achievement-icon {
+    background: var(--color-hero);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.achievement-unlocked h3,
+.achievement-unlocked .achievement-status {
+    color: var(--color-primary);
+}
+
+.achievement-unlocked:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+}
+
+/* Uzrakinti pasiekimai */
+
+.achievement-locked .achievement-icon {
+    color: #777;
+}
+
+.achievement-locked h3 {
+    color: #929292;
+}
+
+.achievement-locked .achievement-status {
+    color: #929292;
+}
+
+/* Mobilioji versija */
+
+@media (max-width: 700px) {
+
+    .achievement-card {
+        padding: 1rem 0.5rem;
+    }
+
+    .achievement-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .achievement-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .achievement-description {
+        font-size: 0.8rem;
+    }
+
+    .achievement-status {
+        font-size: 0.7rem;
+    }
+}
+
+/* Animaciju mazinimas */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .achievement-card {
+        transition: none;
+    }
+
+    .achievement-unlocked:hover {
+        transform: none;
+    }
+}

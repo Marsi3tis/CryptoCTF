@@ -53,6 +53,14 @@
                         </li>
 
                         <li class="nav-item">
+                            <a class="nav-link" href="/leaderboard"
+                            <% if (isActive('/leaderboard')) { %>
+                                aria-current="page"
+                            <% } %>
+                            data-en="Leaderboard">Reitingas</a>
+                        </li>
+
+                        <li class="nav-item">
                             <a class="nav-link" href="/game"
                                <% if (isActive('/game')) { %>
                                    aria-current="page"

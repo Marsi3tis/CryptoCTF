@@ -3,6 +3,7 @@ const db = require('../database/db');
 const { requireAuth } = require('../middleware/auth');
 const { verifyFlag } = require('../utils/flag');
 const { flagLimiter } = require('../middleware/rateLimit');
+const { unlockAchievements } = require('../utils/achievements');
 
 const router = express.Router();
 
@@ -23,9 +24,12 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
         isCorrect ? 1 : 0
     );
 
-    // Neteisingam atsakymui taskai neskiriami
+    // Neteisingam atsakymui taskai ir pasiekimai neskiriami
     if (!isCorrect) {
-        return 0;
+        return {
+            changes: 0,
+            newlyUnclocked: []
+        };
     }
 
     // Teisingo sprendimo issaugojimas
@@ -43,7 +47,15 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
         challenge.points
     );
 
-    return result.changes;
+    // Pasiekimai atrakinami tik naujai issprendus uzdavini
+    const newlyUnlocked = result.changes === 1
+        ? unlockAchievements(userId)
+        : [];
+
+    return {
+        changes: result.changes,
+        newlyUnlocked
+    };
 });
 
 // Uzdaviniu katalogas
@@ -194,12 +206,20 @@ router.post('/challenges/:id/submit', requireAuth, flagLimiter, (req, res, next)
             challenge.flag_hash
         );
 
-        // Bandymo ir sprendimo issaugojimas
-        const changes = saveSubmission(
-            req.user.id,
-            challenge,
-            isCorrect
-        );
+        // Bandymo, sprendimo ir pasiekimu issaugojimas
+        let changes;
+        let newlyUnlocked;
+
+        try {
+            ({ changes, newlyUnlocked } = saveSubmission(
+                req.user.id,
+                challenge,
+                isCorrect
+            ));
+        } catch (error) {
+            console.error('PASIEKIMU KLAIDA:', error.stack);
+            return next(error);
+        }
 
         // Neteisingas atsakymas
         if (!isCorrect) {
@@ -210,13 +230,14 @@ router.post('/challenges/:id/submit', requireAuth, flagLimiter, (req, res, next)
                 messageEn: 'Incorrect flag. Try again.'
             };
 
-        // Teisingas atsakymas ir skirti taskai
+        // Teisingas atsakymas, skirti taskai ir pasiekimai
         } else if (changes === 1) {
             req.session.flagResult = {
                 challengeId: challenge.id,
                 type: 'success',
                 message: `Teisingas flag! Gavai ${challenge.points} taškų.`,
-                messageEn: `Correct flag! You earned ${challenge.points} points.`
+                messageEn: `Correct flag! You earned ${challenge.points} points.`,
+                newlyUnlocked
             };
 
         // Uzdavinys jau buvo issprestas

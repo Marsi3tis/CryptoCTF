@@ -156,7 +156,90 @@
             </progress>
 
         </section>
+        <!-- Naudotojo pasiekimai -->
+        <section class="profile-achievements d-print-none">
 
+            <h2 data-en="Achievements">
+                Pasiekimai
+            </h2>
+
+            <div class="profile-progress-info">
+
+                <p data-en="<%= unlockedAchievements %> of <%= achievements.length %> achievements unlocked">
+                    Atrakinta <%= unlockedAchievements %> iš
+                    <%= achievements.length %> pasiekimų
+                </p>
+
+                <strong>
+                    <%= achievementProgress.toFixed(1) %> %
+                </strong>
+
+            </div>
+
+            <progress
+                class="profile-progress-bar"
+                max="100"
+                value="<%= achievementProgress %>"
+                aria-label="Pasiekimų progresas">
+            </progress>
+
+            <div class="row g-3 mt-3">
+
+                <% achievements.forEach(achievement => { %>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+
+                        <article class="achievement-card <%= achievement.unlocked ? 'achievement-unlocked' : 'achievement-locked' %>">
+
+                            <div class="achievement-icon"
+                                aria-hidden="true">
+
+                                <%- include('partials/achievement-icon', {
+                                    icon: achievement.icon
+                                }) %>
+
+                            </div>
+
+                            <h3 data-en="<%= achievement.title %>">
+                                <%= achievement.title %>
+                            </h3>
+
+                            <p class="achievement-description"
+                            data-en="<%= achievement.descriptionEn %>">
+
+                                <%= achievement.description %>
+
+                            </p>
+
+                            <% if (achievement.unlocked) { %>
+
+                                <span class="achievement-status"
+                                    data-en="Unlocked">
+                                    Atrakinta
+                                </span>
+
+                                <p class="achievement-date">
+                                    <%= achievement.unlockedAt %> UTC
+                                </p>
+
+                            <% } else { %>
+
+                                <span class="achievement-status"
+                                    data-en="Locked">
+                                    Užrakinta
+                                </span>
+
+                            <% } %>
+
+                        </article>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        </section>
         <section class="profile-history">
             <h2 data-en="Solved challenge history">
                 Išspręstų uždavinių istorija

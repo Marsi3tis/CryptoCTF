@@ -23,6 +23,38 @@
                 <img src="/images/cat-hood.jpg" alt="">
             </a>
         </div>
+        <!-- Bendra platformos statistika -->
+        <section class="platform-stats">
+
+            <h2 data-en="CryptoCTF stats">
+                CryptoCTF statistika
+            </h2>
+
+            <div class="platform-stats-grid">
+
+                <div class="platform-stat">
+                    <strong><%= platformStats.total_users %></strong>
+                    <span data-en="Users">Naudotojai</span>
+                </div>
+
+                <div class="platform-stat">
+                    <strong><%= platformStats.total_challenges %></strong>
+                    <span data-en="Challenges">Uždaviniai</span>
+                </div>
+
+                <div class="platform-stat">
+                    <strong><%= platformStats.total_solves %></strong>
+                    <span data-en="Solves">Sprendimai</span>
+                </div>
+
+                <div class="platform-stat">
+                    <strong><%= platformStats.total_points %></strong>
+                    <span data-en="Points earned">Surinkti taškai</span>
+                </div>
+
+            </div>
+
+        </section>
     </main>
 
     <%- include('partials/footer') %>

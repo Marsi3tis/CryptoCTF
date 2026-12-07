@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <%- include('partials/head') %>
+
+    <meta name="description"
+          content="CryptoCTF projektas ir jo kūrėjų komanda N1 Gėris.">
+
+    <title data-en="CryptoCTF – About us">
+        CryptoCTF – Apie mus
+    </title>
+
+    <link rel="stylesheet" href="/css/about.css">
+</head>
+
+<body class="about-page challenges-page d-flex flex-column min-vh-100">
+
+    <%- include('partials/navbar') %>
+
+    <main class="container flex-grow-1 py-5">
+
+        <!-- Komandos pristatymas -->
+        <section class="about-hero text-center mb-5">
+
+            <p class="about-label">CRYPTOCTF</p>
+
+            <h1 class="about-title">N1 Gėris</h1>
+
+            <p data-en="The team behind CryptoCTF">
+                CryptoCTF komanda
+            </p>
+
+        </section>
+
+        <!-- Apie projekta -->
+        <section class="about-section mb-5">
+
+            <h2 data-en="About the project">
+                Apie projektą
+            </h2>
+
+            <p data-en="CryptoCTF is an educational platform designed to develop cryptography, cryptanalysis and logical thinking skills through CTF challenges.">
+                CryptoCTF – edukacinė platforma, skirta
+                lavinti kriptografijos, kriptoanalizės
+                ir loginio mąstymo įgūdžius sprendžiant CTF uždavinius.
+            </p>
+        </section>
+
+        <!-- Komandos nariai -->
+        <section class="about-section mb-5">
+
+            <h2 data-en="Our team">
+                Mūsų komanda
+            </h2>
+
+            <div class="row g-4">
+
+                <!-- Karolis -->
+                <div class="col-md-6">
+
+                    <article class="about-card text-center">
+
+                        <div class="about-avatar">KK</div>
+
+                        <h3>Karolis Kiaušas</h3>
+
+                        <p data-en="Developer">
+                            Programuotojas
+                        </p>
+
+                        <a href="mailto:KAROLIO_EMAIL"
+                           class="about-contact">
+                            karolis.kiaušas@knf.stud.vu.lt
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <!-- Matas -->
+                <div class="col-md-6">
+
+                    <article class="about-card text-center">
+
+                        <div class="about-avatar">ME</div>
+
+                        <h3>Matas Eversonas</h3>
+
+                        <p data-en="Developer">
+                            Programuotojas
+                        </p>
+
+                        <a href="mailto:MATO_EMAIL"
+                           class="about-contact">
+                            matas.eversonas@knf.stud.vu.lt
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Technologijos -->
+        <section class="about-section mb-5">
+
+            <h2 data-en="Technologies">
+                Naudojamos technologijos
+            </h2>
+
+            <div class="about-technologies">
+
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Bootstrap</span>
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>EJS</span>
+                <span>SQLite</span>
+                <span>Azure</span>
+                <span>Nginx</span>
+                <span>GitHub</span>
+
+            </div>
+
+        </section>
+
+        <!-- GitHub repozitorija -->
+        <section class="about-section text-center">
+
+            <h2 data-en="Project repository">
+                Projekto repozitorija
+            </h2>
+
+            <p data-en="Explore the CryptoCTF source code on GitHub.">
+                Susipažinkite su CryptoCTF programiniu
+                kodu GitHub platformoje.
+            </p>
+
+            <a href="https://github.com/Marsi3tis/CryptoCTF"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="about-github"
+               data-en="View on GitHub">
+                Peržiūrėti GitHub
+            </a>
+
+        </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <%- include('partials/scripts') %>
+
+</body>
+</html>

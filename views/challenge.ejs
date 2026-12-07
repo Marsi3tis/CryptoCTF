@@ -102,6 +102,54 @@
                         <%= flagResult.message %>
                     </div>
                 <% } %>
+                <!-- Naujai atrakinti pasiekimai -->
+                <% if (flagResult?.newlyUnlocked?.length > 0) { %>
+
+                    <section class="achievement-notification"
+                            role="status">
+
+                        <h2 data-en="Achievement unlocked!">
+                            Naujas pasiekimas!
+                        </h2>
+
+                        <% for (const achievement of flagResult.newlyUnlocked) { %>
+
+                            <div class="achievement-notification-item">
+
+                                <div class="achievement-notification-icon"
+                                    aria-hidden="true">
+
+                                    <%- include('partials/achievement-icon', {
+                                        icon: achievement.icon
+                                    }) %>
+
+                                </div>
+
+                                <div class="achievement-notification-content">
+
+                                    <h3 data-en="<%= achievement.title %>">
+                                        <%= achievement.title %>
+                                    </h3>
+
+                                    <p data-en="<%= achievement.descriptionEn %>">
+                                        <%= achievement.description %>
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        <% } %>
+
+                        <a href="/profile"
+                        class="achievement-notification-link"
+                        data-en="View all achievements">
+                            Peržiūrėti visus pasiekimus
+                        </a>
+
+                    </section>
+
+                <% } %>
 
                 <form method="POST" action="/challenges/<%= challenge.id %>/submit">
 

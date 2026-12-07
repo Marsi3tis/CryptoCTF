@@ -35,6 +35,12 @@ test('Prisijungimo, registracijos ir flag bandymu ribojimas', async (t) => {
     app.use(loadCurrentUser);
     app.use(authRoutes);
     app.use(challengeRoutes);
+    // Laikina klaidu diagnostika
+    app.use((error, req, res, next) => {
+        console.error(error.stack || error);
+
+        res.status(500).send('Testavimo serverio klaida');
+    });
 
     // Dvieju testavimo naudotoju sukurimas
     const password = 'TestPassword123!';

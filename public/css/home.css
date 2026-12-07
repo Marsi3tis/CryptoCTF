@@ -73,3 +73,74 @@
         transition: none;
     }
 }
+
+/* Bendra platformos statistika */
+
+.platform-stats {
+    width: 100%;
+    padding: 1.5rem;
+    background: var(--color-background);
+}
+
+.platform-stats h2 {
+    color: var(--color-muted);
+    font-family: var(--font-handwritten);
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.platform-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.platform-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    text-align: center;
+}
+
+.platform-stat strong {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.platform-stat span {
+    color: var(--color-muted);
+    font-family: var(--font-handwritten);
+    font-size: clamp(1.3rem, 2vw, 2rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+/* Mobilioji versija */
+
+@media (max-width: 700px) {
+
+    .platform-stats {
+        padding: 1rem;
+    }
+
+    .platform-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .platform-stat {
+        padding: 0.75rem;
+    }
+}

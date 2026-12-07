@@ -1,0 +1,205 @@
+/* Bendras puslapio stilius */
+
+.about-page {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+
+/* Komandos pristatymas */
+
+.about-hero {
+    background: var(--color-hero);
+    border: 1px solid var(--color-border-green);
+    padding: clamp(2rem, 5vw, 4rem);
+}
+
+.about-label {
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    margin-bottom: 0.5rem;
+}
+
+.about-title {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.about-hero > p:last-child {
+    color: var(--color-muted);
+    font-family: var(--font-handwritten);
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    margin-bottom: 0;
+}
+
+/* Puslapio skiltys */
+
+.about-section h2 {
+    color: var(--color-text);
+    font-family: var(--font-handwritten);
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    font-weight: 700;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-section p {
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+/* Komandos nariu korteles */
+
+.about-card {
+    height: 100%;
+    padding: 2rem 1rem;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    border-radius: 4px;
+    transition: transform 170ms ease,
+                border-color 170ms ease;
+}
+
+.about-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+}
+
+.about-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 1.5rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-hero);
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+}
+
+.about-card h3 {
+    color: var(--color-primary);
+    font-family: var(--font-handwritten);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.about-card p {
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+}
+
+/* Kontaktai */
+
+.about-contact {
+    color: var(--color-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.about-contact:hover,
+.about-contact:focus-visible {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+/* Naudojamos technologijos */
+
+.about-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.about-technologies span {
+    display: inline-block;
+    background: var(--color-panel);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border-green);
+    border-radius: 4px;
+    padding: 0.65rem 1.2rem;
+    font-weight: 700;
+    transition: border-color 170ms ease;
+}
+
+.about-technologies span:hover {
+    border-color: var(--color-primary);
+}
+
+/* GitHub mygtukas */
+
+.about-github {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    margin-top: 0.5rem;
+    background: var(--color-primary);
+    color: #000;
+    border: 1px solid var(--color-primary);
+    border-radius: 3px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.about-github:hover,
+.about-github:focus-visible {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    color: #000;
+}
+
+/* Mobilioji versija */
+
+@media (max-width: 700px) {
+
+    .about-hero {
+        padding: 2rem 1rem;
+    }
+
+    .about-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .about-avatar {
+        width: 85px;
+        height: 85px;
+        font-size: 2rem;
+    }
+
+    .about-card h3 {
+        font-size: 2rem;
+    }
+
+    .about-technologies {
+        gap: 0.5rem;
+    }
+
+    .about-technologies span {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animaciju mazinimas */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-card,
+    .about-technologies span {
+        transition: none;
+    }
+
+    .about-card:hover {
+        transform: none;
+    }
+}

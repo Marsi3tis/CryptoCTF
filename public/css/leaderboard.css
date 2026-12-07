@@ -1,0 +1,268 @@
+/* Bendras puslapio stilius */
+
+.leaderboard-page {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+
+/* Puslapio pristatymas */
+
+.leaderboard-hero {
+    background: var(--color-hero);
+    border: 1px solid var(--color-border-green);
+    padding: clamp(2rem, 5vw, 4rem);
+}
+
+.leaderboard-label {
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+}
+
+.leaderboard-hero h1 {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-hero > p:last-child {
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* Skilciu antrastes */
+
+.leaderboard-page main h2 {
+    color: var(--color-text);
+    font-family: var(--font-handwritten);
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    font-weight: 700;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Asmenine statistika */
+
+.leaderboard-stat {
+    height: 100%;
+    padding: 1.5rem 0.5rem;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    border-radius: 4px;
+}
+
+.leaderboard-stat strong {
+    display: block;
+    color: var(--color-primary);
+    font-family: var(--font-handwritten);
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-stat span {
+    display: block;
+    color: var(--color-muted);
+    margin-top: 0.5rem;
+}
+
+/* Geriausiu dalyviu korteles */
+
+.podium-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    border-radius: 4px;
+    transition: transform 170ms ease;
+}
+
+.podium-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Pirma vieta */
+
+.podium-rank-1 {
+    min-height: 350px;
+    border-color: #e5bf45;
+    box-shadow: 0 0 20px rgba(229, 191, 69, 0.12);
+}
+
+/* Antra vieta */
+
+.podium-rank-2 {
+    min-height: 310px;
+    border-color: #bdbdbd;
+}
+
+/* Trecia vieta */
+
+.podium-rank-3 {
+    min-height: 280px;
+    border-color: #b87b4b;
+}
+
+.podium-rank {
+    color: var(--color-muted);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.podium-username {
+    color: var(--color-text);
+    font-family: var(--font-handwritten);
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    font-weight: 700;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.podium-points {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    margin-bottom: 0;
+}
+
+.podium-solved {
+    color: var(--color-muted);
+    margin-bottom: 0;
+}
+
+/* Bendra lyderiu lentele */
+
+.leaderboard-table {
+    --bs-table-bg: var(--color-panel);
+    --bs-table-color: var(--color-text);
+    --bs-table-border-color: var(--color-border-green);
+
+    border: 1px solid var(--color-border-green);
+    margin-bottom: 0;
+}
+
+.leaderboard-table thead th {
+    background: var(--color-hero);
+    color: var(--color-primary);
+    padding: 1rem;
+    white-space: nowrap;
+}
+
+.leaderboard-table tbody td {
+    padding: 1rem;
+}
+
+.leaderboard-table tbody tr:hover > td {
+    background: var(--color-hero);
+}
+
+.leaderboard-table td:nth-child(2) {
+    overflow-wrap: anywhere;
+    min-width: 130px;
+    max-width: 350px;
+}
+
+.leaderboard-table .leaderboard-points {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Prisijungusio naudotojo eilute */
+
+.leaderboard-table .leaderboard-current-user > td {
+    background: var(--color-hero);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.leaderboard-current-user td:first-child {
+    border-left: 4px solid var(--color-primary);
+}
+
+.leaderboard-you {
+    display: inline-block;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+}
+
+/* Tuscia lyderiu lentele */
+
+.leaderboard-empty {
+    padding: 2rem;
+    background: var(--color-panel);
+    border: 1px dashed var(--color-border);
+    text-align: center;
+}
+
+.leaderboard-button {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #000;
+    border: 1px solid var(--color-primary);
+    border-radius: 3px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.leaderboard-button:hover,
+.leaderboard-button:focus-visible {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    color: #000;
+}
+
+/* Mobilioji versija */
+
+@media (max-width: 767.98px) {
+
+    .leaderboard-hero {
+        padding: 2rem 1rem;
+    }
+
+    .podium-card {
+        min-height: auto;
+        padding: 1.5rem 1rem;
+    }
+
+    .leaderboard-stat {
+        padding: 1rem 0.25rem;
+    }
+
+    .leaderboard-stat span {
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
+    .leaderboard-table thead th,
+    .leaderboard-table tbody td {
+        padding: 0.75rem;
+    }
+}
+
+/* Animaciju mazinimas */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .podium-card {
+        transition: none;
+    }
+
+    .podium-card:hover {
+        transform: none;
+    }
+}

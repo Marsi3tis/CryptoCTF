@@ -134,3 +134,122 @@
     .challenge-detail-page .challenge-hero { min-height: 180px; }
     .challenge-detail-page .challenge-detail-button { width: 100%; }
 }
+
+/* Pranesimas apie naujus pasiekimus */
+
+.achievement-notification {
+    background: var(--color-panel);
+    border: 1px solid var(--color-primary);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+    animation: achievement-appear 400ms ease-out;
+}
+
+.achievement-notification h2 {
+    color: var(--color-primary);
+    font-family: var(--font-handwritten);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.achievement-notification-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--color-hero);
+    border: 1px solid var(--color-border-green);
+}
+
+.achievement-notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 65px;
+    height: 65px;
+    border: 1px solid var(--color-primary);
+    border-radius: 50%;
+    color: var(--color-primary);
+}
+
+.achievement-notification-icon svg {
+    width: 35px;
+    height: 35px;
+}
+
+.achievement-notification-content {
+    min-width: 0;
+}
+
+.achievement-notification-content h3 {
+    color: var(--color-primary);
+    font-family: var(--font-handwritten);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.achievement-notification-content p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.achievement-notification-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.achievement-notification-link:hover,
+.achievement-notification-link:focus-visible {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+/* Pranesimo animacija */
+
+@keyframes achievement-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 576px) {
+
+    .achievement-notification {
+        padding: 1rem;
+    }
+
+    .achievement-notification-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .achievement-notification-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .achievement-notification-item {
+        padding: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .achievement-notification {
+        animation: none;
+    }
+}

@@ -16,6 +16,7 @@ const challengeRoutes = require('./routes/challenges');
 const pageRoutes = require('./routes/pages');
 const authRoutes = require('./routes/auth');
 const profileRoutes = require('./routes/profile');
+const leaderboardRoutes = require('./routes/leaderboard');
 
 const app = express();
 
@@ -165,6 +166,7 @@ app.use(challengeRoutes);
 app.use(pageRoutes);
 app.use(authRoutes);
 app.use(profileRoutes);
+app.use(leaderboardRoutes);
 
 // 404 klaidos puslapis
 app.use((req, res) => {
@@ -224,6 +226,11 @@ app.use((error, req, res, next) => {
         name: error.name,
         code: error.code
     });
+
+    // Klaidu diagnostika tik programavimo aplinkoje
+    if (process.env.NODE_ENV === 'development') {
+        console.error(error.stack);
+    }
 
     return res.status(500).render('error', {
         statusCode: 500,

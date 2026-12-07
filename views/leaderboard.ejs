@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <%- include('partials/head') %>
+
+    <meta name="description"
+          content="CryptoCTF naudotojų lyderių lentelė.">
+
+    <title data-en="CryptoCTF – Leaderboard">
+        CryptoCTF – Lyderių lentelė
+    </title>
+
+    <link rel="stylesheet" href="/css/leaderboard.css">
+</head>
+
+<body class="leaderboard-page challenges-page d-flex flex-column min-vh-100">
+
+    <%- include('partials/navbar') %>
+
+    <main class="container flex-grow-1 py-5">
+
+        <!-- Puslapio pristatymas -->
+        <section class="leaderboard-hero text-center mb-5">
+
+            <p class="leaderboard-label">CRYPTOCTF</p>
+
+            <h1 data-en="Leaderboard">
+                Lyderių lentelė
+            </h1>
+
+            <p data-en="Solve challenges, earn points and climb the rankings.">
+                Spręsk uždavinius, rink taškus ir kilk reitinge.
+            </p>
+
+        </section>
+
+        <% if (currentRank) { %>
+
+            <!-- Prisijungusio naudotojo rezultatai -->
+            <section class="leaderboard-personal mb-5">
+
+                <h2 data-en="Your ranking">
+                    Tavo vieta
+                </h2>
+
+                <div class="row g-3 text-center">
+
+                    <div class="col-4">
+                        <div class="leaderboard-stat">
+
+                            <strong>#<%= currentRank.rank %></strong>
+
+                            <span data-en="Rank">Vieta</span>
+
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="leaderboard-stat">
+
+                            <strong><%= currentRank.total_points %></strong>
+
+                            <span data-en="Points">Taškai</span>
+
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="leaderboard-stat">
+
+                            <strong>
+                                <%= currentRank.solved %>/<%= totalChallenges %>
+                            </strong>
+
+                            <span data-en="Solved">Išspręsta</span>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        <% } %>
+
+        <% if (topThree.length > 0) { %>
+
+            <!-- Trys geriausi naudotojai -->
+            <section class="leaderboard-top mb-5">
+
+                <h2 data-en="Top players">
+                    Geriausi dalyviai
+                </h2>
+
+                <div class="row g-3 justify-content-center align-items-end">
+
+                    <% for (const rank of [2, 1, 3]) { %>
+
+                        <% const player = topThree.find(user => user.rank === rank); %>
+
+                        <% if (player) { %>
+
+                            <div class="col-md-4">
+
+                                <article class="podium-card podium-rank-<%= player.rank %>">
+                                    <p class="podium-rank">
+                                        #<%= player.rank %>
+                                    </p>
+
+                                    <h3 class="podium-username">
+                                        <%= player.username %>
+                                    </h3>
+
+                                    <p class="podium-points">
+                                        <%= player.total_points %>
+                                    </p>
+
+                                    <p data-en="Points">Taškai</p>
+
+                                    <p class="podium-solved">
+
+                                        <%= player.solved %>/<%= totalChallenges %>
+
+                                        <span data-en="solved">
+                                            išspręsta
+                                        </span>
+
+                                    </p>
+
+                                </article>
+
+                            </div>
+
+                        <% } %>
+
+                    <% } %>
+
+                </div>
+
+            </section>
+
+        <% } %>
+
+        <!-- Bendra lyderiu lentele -->
+        <section class="leaderboard-section">
+
+            <h2 data-en="Overall ranking">
+                Bendras reitingas
+            </h2>
+
+            <% if (leaderboard.length === 0) { %>
+
+                <div class="leaderboard-empty">
+
+                    <p data-en="No challenges have been solved yet. Be the first!">
+                        Dar niekas neišsprendė uždavinių.
+                        Būk pirmasis!
+                    </p>
+
+                    <a href="/challenges"
+                       class="leaderboard-button"
+                       data-en="Browse challenges">
+                        Peržiūrėti uždavinius
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+
+                    <table class="table leaderboard-table align-middle">
+
+                        <caption class="visually-hidden"
+                                 data-en="CryptoCTF player rankings">
+                            CryptoCTF dalyvių reitingas
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col" data-en="Rank">
+                                    Vieta
+                                </th>
+
+                                <th scope="col" data-en="Username">
+                                    Naudotojas
+                                </th>
+
+                                <th scope="col" data-en="Solved">
+                                    Išspręsta
+                                </th>
+
+                                <th scope="col" data-en="Points">
+                                    Taškai
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% for (const player of leaderboard) { %>
+
+                                <tr class="<%= player.id === currentUserId ? 'leaderboard-current-user' : '' %>">
+
+                                    <td>
+                                        #<%= player.rank %>
+                                    </td>
+
+                                    <td>
+
+                                        <%= player.username %>
+
+                                        <% if (player.id === currentUserId) { %>
+
+                                            <span class="leaderboard-you"
+                                                  data-en="You">
+                                                Tu
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <td>
+                                        <%= player.solved %>/<%= totalChallenges %>
+                                    </td>
+
+                                    <td class="leaderboard-points">
+                                        <%= player.total_points %>
+                                    </td>
+
+                                </tr>
+
+                            <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <%- include('partials/scripts') %>
+
+</body>
+</html>
