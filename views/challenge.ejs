@@ -127,6 +127,53 @@
                         <%= challengeFile.name %>
                     </span>
 
+
+                </section>
+
+            <% } %>
+
+            <!-- Uzdavinio uzuominos -->
+            <% if (hints.length > 0) { %>
+
+                <section class="challenge-hints"
+                         aria-labelledby="hints-title">
+
+                    <h2 id="hints-title" data-en="Hints">
+                        Užuominos
+                    </h2>
+
+                    <p class="challenge-hints-description"
+                       data-en="Need some help? Reveal a hint. Using hints does not reduce your points.">
+                        Reikia pagalbos? Atskleisk užuominą.
+                        Užuominų naudojimas nemažina taškų.
+                    </p>
+
+                    <% hints.forEach((hint, index) => { %>
+
+                        <div class="challenge-hint-item">
+
+                            <button type="button"
+                                    class="btn challenge-button hint-toggle"
+                                    aria-expanded="false"
+                                    aria-controls="hint-<%= index %>"
+                                    data-en="Hint <%= index + 1 %>">
+                                        Užuomina <%= index + 1 %>
+                            </button>
+
+                            <div id="hint-<%= index %>"
+                                 class="challenge-hint-content"
+                                 hidden>
+
+                                <p data-en="<%= hint.en %>">
+                                    <%= hint.lt %>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    <% }); %>
+
                 </section>
 
             <% } %>
@@ -238,6 +285,8 @@
 
     <%- include('partials/footer') %>
     <%- include('partials/scripts') %>
+
+    <script src="/js/hints.js"></script>
 
 </body>
 </html>

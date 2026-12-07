@@ -5,6 +5,7 @@ const { verifyFlag } = require('../utils/flag');
 const { flagLimiter } = require('../middleware/rateLimit');
 const { unlockAchievements } = require('../utils/achievements');
 const challengeFiles = require('../database/challenge-files');
+const challengeHints = require('../database/challenge-hints');
 
 const router = express.Router();
 
@@ -29,7 +30,7 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
     if (!isCorrect) {
         return {
             changes: 0,
-            newlyUnclocked: []
+            newlyUnlocked: []
         };
     }
 
@@ -160,12 +161,16 @@ router.get('/challenges/:id', requireAuth, (req, res) => {
         delete req.session.flagResult;
     }
 
+    // Uzdavinio duomenu, failo ir uzuominu perdavimas
     res.render('challenge', {
         challenge,
         flagResult,
         challengeFile: Object.hasOwn(challengeFiles, challenge.title)
             ? challengeFiles[challenge.title]
-            : null
+            : null,
+        hints: Object.hasOwn(challengeHints, challenge.title)
+            ? challengeHints[challenge.title]
+            : []
     });
 });
 

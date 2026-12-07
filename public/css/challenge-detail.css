@@ -290,3 +290,123 @@
     margin-top: 12px;
     overflow-wrap: anywhere;
 }
+
+/* Uzdavinio uzuominos */
+
+.challenge-detail-page .challenge-hints {
+    padding: 36px;
+    border-bottom: 1px solid var(--color-border-green);
+}
+
+.challenge-detail-page .challenge-hints h2 {
+    font-family: var(--font-handwritten);
+    color: var(--color-primary);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.challenge-detail-page .challenge-hints-description {
+    color: var(--color-muted);
+    margin-bottom: 24px;
+}
+
+/* Atskiros uzuominos */
+
+.challenge-detail-page .challenge-hint-item {
+    margin-bottom: 12px;
+}
+
+.challenge-detail-page .challenge-hint-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Uzuominos mygtukas */
+
+.challenge-detail-page .hint-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 18px;
+    background: transparent;
+    border: 1px solid var(--color-border-green);
+    color: var(--color-primary);
+    text-align: left;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.challenge-detail-page .hint-toggle:hover,
+.challenge-detail-page .hint-toggle[aria-expanded="true"] {
+    background: var(--color-hero);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.challenge-detail-page .hint-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Uzuominos rodykle */
+
+.challenge-detail-page .hint-toggle::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.challenge-detail-page .hint-toggle[aria-expanded="true"]::after {
+    transform: rotate(225deg);
+}
+
+/* Atskleistos uzuominos turinys */
+
+.challenge-detail-page .challenge-hint-content {
+    background: var(--color-hero);
+    border: 1px solid var(--color-border-green);
+    border-left: 3px solid var(--color-primary);
+    padding: 18px;
+    margin-top: 8px;
+}
+
+.challenge-detail-page .challenge-hint-content[hidden] {
+    display: none;
+}
+
+.challenge-detail-page .challenge-hint-content p {
+    color: var(--color-text);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Mobilieji irenginiai */
+
+@media (max-width: 576px) {
+
+    .challenge-detail-page .challenge-hints {
+        padding: 20px;
+    }
+
+    .challenge-detail-page .challenge-hints h2 {
+        font-size: 28px;
+    }
+
+    .challenge-detail-page .hint-toggle {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .challenge-detail-page .hint-toggle,
+    .challenge-detail-page .hint-toggle::after {
+        transition: none;
+    }
+}
