@@ -253,3 +253,40 @@
         animation: none;
     }
 }
+
+/* Uzdavinio atsisiunciamas failas */
+
+.challenge-download {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    padding: 20px;
+    margin: 24px 0;
+}
+
+.challenge-download h2 {
+    color: var(--color-primary);
+    font-family: var(--font-handwritten);
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.challenge-download p {
+    color: var(--color-muted);
+    margin-bottom: 16px;
+}
+
+.challenge-download .challenge-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.challenge-download-name {
+    display: block;
+    font-family: monospace;
+    font-size: 13px;
+    color: var(--color-muted);
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}

@@ -2,6 +2,8 @@ const db = require('./db');
 const { hashFlag } = require('../utils/flag');
 const challenges = require('./challenge-data');
 const flags = require('./challenge-flags.json');
+// Leidimas atnaujinti esamus uzdavinius
+const updateExisting = process.argv.includes('--update-existing');
 
 // Unikalios uzdaviniu kategorijos
 const categories = [
@@ -39,25 +41,10 @@ const insertChallenge = db.prepare(`
 
 const updateChallenge = db.prepare(`
     UPDATE challenges
-    SET description = ?
+    SET description = ?,
+        flag_hash = ?
     WHERE id = ?
 `);
-
-// Senieji demonstraciniu uzdaviniu aprasymai
-const oldDescriptions = new Map([
-    [
-        'Caesar Cipher',
-        'Iššifruok Cezario šifru užkoduotą tekstą.'
-    ],
-    [
-        'XOR Challenge',
-        'Išspręsk demonstracinį XOR uždavinį.'
-    ],
-    [
-        'RSA Challenge',
-        'Išbandyk savo žinias apie RSA kriptosistemą.'
-    ]
-]);
 
 // Duomenu uzpildymo transakcija
 const seedDatabase = db.transaction(() => {
@@ -102,12 +89,21 @@ const seedDatabase = db.transaction(() => {
             inserted++;
 
         } else if (
-            existing.description === oldDescriptions.get(challenge.title) &&
-            existing.flag_hash === flagHash
+            existing.description !== challenge.description ||
+            existing.flag_hash !== flagHash
         ) {
+
+            // Atnaujinimas galimas tik su specialiu parametru
+            if (!updateExisting) {
+                throw new Error(
+                    `Uzdavinys pakeistas: ${challenge.title}. ` +
+                    `Naudok --update-existing parametra.`
+                );
+            }
 
             updateChallenge.run(
                 challenge.description,
+                flagHash,
                 existing.id
             );
 

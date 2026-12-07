@@ -4,6 +4,7 @@ const { requireAuth } = require('../middleware/auth');
 const { verifyFlag } = require('../utils/flag');
 const { flagLimiter } = require('../middleware/rateLimit');
 const { unlockAchievements } = require('../utils/achievements');
+const challengeFiles = require('../database/challenge-files');
 
 const router = express.Router();
 
@@ -161,7 +162,10 @@ router.get('/challenges/:id', requireAuth, (req, res) => {
 
     res.render('challenge', {
         challenge,
-        flagResult
+        flagResult,
+        challengeFile: Object.hasOwn(challengeFiles, challenge.title)
+            ? challengeFiles[challenge.title]
+            : null
     });
 });
 

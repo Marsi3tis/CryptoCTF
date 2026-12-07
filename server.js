@@ -6,7 +6,7 @@ const session = require('express-session');
 const Database = require('better-sqlite3');
 const SQLiteStore = require('better-sqlite3-session-store')(session);
 const { csrfSync } = require('csrf-sync');
-const challengeData = require('./database/challenge-data');
+const challenges = require('./database/challenge-data');
 
 const { loadCurrentUser } = require('./middleware/auth');
 
@@ -50,34 +50,22 @@ app.use((req, res, next) => {
 const PORT = process.env.PORT || 3000;
 
 // Uzdaviniu aprasymu vertimai
-app.locals.challengeDescriptionsEn = new Map([
-    [
-        'Iššifruok Cezario šifru užkoduotą tekstą.',
-        'Decode the text encrypted with the Caesar cipher.'
-    ],
-    [
-        'Išspręsk demonstracinį XOR uždavinį.',
-        'Solve the sample XOR challenge.'
-    ],
-    [
-        'Išbandyk savo žinias apie RSA kriptosistemą.',
-        'Test your knowledge of the RSA cryptosystem.'
-    ],
-
-    ...challengeData.map(challenge => [
-        challenge.description,
+app.locals.challengeDescriptionsEn = new Map(
+    challenges.map(challenge => [
+        challenge.title,
         challenge.descriptionEn
     ])
-]);
+);
 
 // Kategoriju vertimai
 app.locals.challengeCategoriesEn = new Map([
-    ['Klasikiniai šifrai', 'Classical ciphers'],
+    ['Klasikiniai šifrai', 'Classical Ciphers'],
     ['Kodavimas', 'Encoding'],
     ['XOR', 'XOR'],
     ['RSA', 'RSA'],
-    ['Raktų apsikeitimas', 'Key exchange'],
-    ['Kombinuoti šifrai', 'Combined ciphers']
+    ['Raktų apsikeitimas', 'Key Exchange'],
+    ['Kombinuoti šifrai', 'Combined Ciphers'],
+    ['Modulinė aritmetika', 'Modular Arithmetic']
 ]);
 
 // Sudetingumo vertimai
