@@ -14,7 +14,7 @@ const { loadCurrentUser } = require('../middleware/auth');
 const { hashPassword } = require('../utils/password');
 const { hashFlag } = require('../utils/flag');
 
-test('Prisijungimo ir flag bandymu ribojimas', async (t) => {
+test('Prisijungimo, registracijos ir flag bandymu ribojimas', async (t) => {
 
     const app = express();
 
@@ -206,4 +206,38 @@ test('Prisijungimo ir flag bandymu ribojimas', async (t) => {
         blockedLogin.body,
         /Per daug prisijungimo bandymų/
     );
+// Penki netinkami registracijos bandymai
+for (let i = 0; i < 5; i++) {
+    const response = await post('/register', {
+        username: 'ab',
+        email: 'invalid',
+        password: 'short',
+        confirmPassword: 'short'
+    });
+
+    assert.equal(response.status, 400);
+}
+
+// Sestas registracijos bandymas turi buti blokuojamas
+const blockedRegister = await post('/register', {
+    username: 'newuser',
+    email: 'newuser@example.com',
+    password: 'TestPassword123!',
+    confirmPassword: 'TestPassword123!'
+});
+
+assert.equal(blockedRegister.status, 429);
+
+assert.match(
+    blockedRegister.body,
+    /Per daug registracijos bandymų/
+);
+
+// Tikriname, ar uzblokuotas naudotojas nebuvo sukurtas
+const registeredUser = db.prepare(`
+    SELECT id FROM users
+    WHERE username = ?
+`).get('newuser');
+
+assert.equal(registeredUser, undefined);
 });

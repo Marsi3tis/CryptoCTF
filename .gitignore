@@ -9,3 +9,5 @@ node_modules/
 *.sqlite3
 *.sqlite-wal
 *.sqlite-shm
+# Privatus uzdaviniu atsakymai
+database/challenge-flags.json
