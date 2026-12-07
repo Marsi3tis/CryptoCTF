@@ -1,0 +1,188 @@
+/* Privatumo politikos puslapis */
+
+.privacy-page main {
+    padding: 45px 0 70px;
+}
+
+/* Puslapio antraste */
+
+.privacy-hero {
+    padding: 40px;
+    margin-bottom: 30px;
+    background: var(--color-hero, #101710);
+    border: 1px solid var(--color-border-green, #245d33);
+    border-radius: 12px;
+}
+
+.privacy-eyebrow {
+    color: var(--color-primary, #26bd50);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.privacy-hero h1 {
+    font-family: var(--font-title, 'Permanent Marker', cursive);
+    color: var(--color-primary, #26bd50);
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 15px 0;
+}
+
+.privacy-hero p {
+    color: var(--color-muted, #aaaaaa);
+    font-size: 17px;
+    max-width: 750px;
+    margin-bottom: 20px;
+}
+
+.privacy-date {
+    display: inline-block;
+    color: var(--color-primary, #26bd50);
+    border: 1px solid var(--color-border-green, #245d33);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+/* Privatumo politikos turinys */
+
+.privacy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Informacijos sekcijos */
+
+.privacy-section {
+    background: var(--color-panel, #101410);
+    border: 1px solid var(--color-border-green, #245d33);
+    border-radius: 10px;
+    padding: 28px 32px;
+    transition: border-color 0.2s ease;
+}
+
+.privacy-section:hover {
+    border-color: var(--color-primary, #26bd50);
+}
+
+.privacy-section h2 {
+    font-family: var(--font-handwritten, 'Caveat', cursive);
+    color: var(--color-primary, #26bd50);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.privacy-section p,
+.privacy-section li {
+    color: var(--color-text, #dddddd);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.privacy-section p:last-child {
+    margin-bottom: 0;
+}
+
+/* Sarasai */
+
+.privacy-section ul {
+    padding-left: 24px;
+    margin-bottom: 0;
+}
+
+.privacy-section li {
+    margin-bottom: 6px;
+}
+
+.privacy-section li::marker {
+    color: var(--color-primary, #26bd50);
+}
+
+/* Slapuku informacija */
+
+.privacy-cookie {
+    background: var(--color-hero, #101710);
+    border: 1px solid var(--color-border-green, #245d33);
+    border-left: 3px solid var(--color-primary, #26bd50);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.privacy-cookie p {
+    margin-bottom: 8px;
+}
+
+.privacy-cookie strong {
+    color: var(--color-primary, #26bd50);
+}
+
+.privacy-section code {
+    color: var(--color-primary, #26bd50);
+    background: var(--color-hero, #101710);
+    padding: 3px 7px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* Nuorodos */
+
+.privacy-section a {
+    color: var(--color-primary, #26bd50);
+    text-decoration: underline;
+}
+
+.privacy-section a:hover {
+    text-decoration: none;
+}
+
+.privacy-section a:focus-visible {
+    outline: 2px solid var(--color-primary, #26bd50);
+    outline-offset: 4px;
+}
+
+/* Mobiliesiems irenginiams */
+
+@media (max-width: 768px) {
+
+    .privacy-page main {
+        padding: 25px 0 40px;
+    }
+
+    .privacy-hero {
+        padding: 25px;
+    }
+
+    .privacy-section {
+        padding: 22px;
+    }
+
+    .privacy-section h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .privacy-hero {
+        padding: 20px;
+    }
+
+    .privacy-hero p {
+        font-size: 15px;
+    }
+
+    .privacy-section {
+        padding: 18px;
+    }
+
+    .privacy-section h2 {
+        font-size: 26px;
+    }
+
+    .privacy-cookie {
+        padding: 14px;
+    }
+}
