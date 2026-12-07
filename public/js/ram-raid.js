@@ -871,8 +871,11 @@ function updatePowerState() {
 
             if (ghost.eaten) {
 
-                ghost.x = ghost.spawnX;
-                ghost.y = ghost.spawnY;
+                teleportCharacter(
+                    ghost,
+                    ghost.spawnX,
+                    ghost.spawnY
+                );
 
                 ghost.previousX = null;
                 ghost.previousY = null;
