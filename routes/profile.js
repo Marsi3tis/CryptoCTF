@@ -1,10 +1,7 @@
 const express = require('express');
 const db = require('../database/db');
 const { requireAuth } = require('../middleware/auth');
-const {
-    unlockAchievements,
-    getUserAchievements
-} = require('../utils/achievements');
+const { getUserAchievements } = require('../utils/achievements');
 
 const router = express.Router();
 
@@ -12,9 +9,6 @@ const router = express.Router();
 router.get('/profile', requireAuth, (req, res) => {
 
     const userId = req.user.id;
-
-    // Ankstesniu pasiekimu atrakinimas
-    unlockAchievements(userId);
 
     // Naudotojo pasiekimai
     const achievements = getUserAchievements(userId);
@@ -114,22 +108,6 @@ function escapeCsv(value) {
 router.get('/profile/export', requireAuth, (req, res, next) => {
     try {
         const userId = req.user.id;
-        // Ankstesniu pasiekimu atrakinimas
-        unlockAchievements(userId);
-
-        // Visu naudotojo pasiekimu gavimas
-        const achievements = getUserAchievements(userId);
-
-        // Atrakintu pasiekimu skaicius
-        const unlockedAchievements = achievements.filter(
-            achievement => achievement.unlocked
-        ).length;
-
-        // Pasiekimu progresas
-        const achievementProgress = achievements.length > 0
-            ? (unlockedAchievements / achievements.length) * 100
-            : 0;
-
         // Naudotojo issprestu uzdaviniu istorija
         const challenges = db.prepare(`
             SELECT
