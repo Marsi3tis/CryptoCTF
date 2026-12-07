@@ -2,7 +2,7 @@ const express = require('express');
 const db = require('../database/db');
 const { validateRegistration } = require('../utils/validation');
 const { hashPassword, verifyPassword } = require('../utils/password');
-const { loginLimiter } = require('../middleware/rateLimit');
+const { loginLimiter, registerLimiter } = require('../middleware/rateLimit');
 
 const router = express.Router();
 
@@ -12,7 +12,7 @@ router.get('/register', (req, res) => {
 });
 
 // Naudotojo registracija
-router.post('/register', async (req, res, next) => {
+router.post('/register', registerLimiter, async (req, res, next) => {
     try {
         const result = validateRegistration(req.body ?? {});
 

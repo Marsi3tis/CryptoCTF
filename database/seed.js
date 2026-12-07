@@ -1,7 +1,7 @@
-
 const db = require('./db');
 const { hashFlag } = require('../utils/flag');
 const challenges = require('./challenge-data');
+const flags = require('./challenge-flags.json');
 
 // Unikalios uzdaviniu kategorijos
 const categories = [
@@ -76,7 +76,17 @@ const seedDatabase = db.transaction(() => {
 
         const category = getCategory.get(challenge.category);
         const existing = getChallenge.get(challenge.title);
-        const flagHash = hashFlag(challenge.flag);
+        const flag = flags[challenge.title];
+
+        // Flag egzistavimo ir formato tikrinimas
+        if (typeof flag !== 'string' ||
+            !/^CTF\{[^{}\s]+\}$/.test(flag)) {
+            throw new Error(
+                `Nerastas arba netinkamas flag: ${challenge.title}`
+            );
+        }
+
+        const flagHash = hashFlag(flag);
 
         if (!existing) {
 

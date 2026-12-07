@@ -11,7 +11,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Lengvas',
         points: 100,
-        flag: 'CTF{caesar_demo}'
     },
     {
         title: 'ROT13',
@@ -20,7 +19,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Lengvas',
         points: 100,
-        flag: 'CTF{rot_secret}'
     },
     {
         title: 'Base64 Encoding',
@@ -29,7 +27,6 @@ const challenges = [
         category: 'Kodavimas',
         difficulty: 'Lengvas',
         points: 100,
-        flag: 'CTF{base64_master}'
     },
     {
         title: 'Hexadecimal Encoding',
@@ -38,7 +35,6 @@ const challenges = [
         category: 'Kodavimas',
         difficulty: 'Lengvas',
         points: 100,
-        flag: 'CTF{hex_reader}'
     },
     {
         title: 'Atbash Cipher',
@@ -47,7 +43,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Lengvas',
         points: 100,
-        flag: 'CTF{mirror}'
     },
 
     // VIDUTINIO SUNKUMO UZDAVINIAI
@@ -59,7 +54,6 @@ const challenges = [
         category: 'XOR',
         difficulty: 'Vidutinis',
         points: 200,
-        flag: 'CTF{xor_demo}'
     },
     {
         title: 'Vigenere Cipher',
@@ -68,7 +62,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Vidutinis',
         points: 200,
-        flag: 'CTF{hiddenmessage}'
     },
     {
         title: 'Rail Fence Cipher',
@@ -77,7 +70,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Vidutinis',
         points: 200,
-        flag: 'CTF{railwaysecret}'
     },
     {
         title: 'Substitution Cipher',
@@ -86,7 +78,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Vidutinis',
         points: 200,
-        flag: 'CTF{secretmap}'
     },
     {
         title: 'Multiple Encodings',
@@ -95,7 +86,6 @@ const challenges = [
         category: 'Kodavimas',
         difficulty: 'Vidutinis',
         points: 200,
-        flag: 'CTF{layered}'
     },
 
     // SUNKUS UZDAVINIAI
@@ -107,7 +97,6 @@ const challenges = [
         category: 'RSA',
         difficulty: 'Sunkus',
         points: 300,
-        flag: 'CTF{rsa_demo}'
     },
     {
         title: 'Affine Cipher',
@@ -116,7 +105,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Sunkus',
         points: 300,
-        flag: 'CTF{modularmath}'
     },
     {
         title: 'Hill Cipher',
@@ -125,7 +113,6 @@ const challenges = [
         category: 'Klasikiniai šifrai',
         difficulty: 'Sunkus',
         points: 300,
-        flag: 'CTF{matrixcode}'
     },
     {
         title: 'Diffie-Hellman',
@@ -134,7 +121,6 @@ const challenges = [
         category: 'Raktų apsikeitimas',
         difficulty: 'Sunkus',
         points: 300,
-        flag: 'CTF{2}'
     },
     {
         title: 'Combined Cipher',
@@ -143,7 +129,6 @@ const challenges = [
         category: 'Kombinuoti šifrai',
         difficulty: 'Sunkus',
         points: 300,
-        flag: 'CTF{finalsecret}'
     }
 ];
 

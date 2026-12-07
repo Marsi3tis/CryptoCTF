@@ -37,7 +37,24 @@ const flagLimiter = rateLimit({
     }
 });
 
+const registerLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 5,
+
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+
+    handler: (req, res) => {
+        return res.status(429).render('error', {
+            statusCode: 429,
+            title: 'Per daug registracijos bandymų',
+            message: 'Bandykite užsiregistruoti vėliau.'
+        });
+    }
+});
+
 module.exports = {
     loginLimiter,
+    registerLimiter,
     flagLimiter
 };

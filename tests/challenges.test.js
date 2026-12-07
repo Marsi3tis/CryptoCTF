@@ -1,6 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const challenges = require('../database/challenge-data');
+const challengeData = require('../database/challenge-data');
+const flags = require('../database/challenge-flags.json');
+
+// Sujungiami uzdaviniu duomenys ir privatus atsakymai
+const challenges = challengeData.map(challenge => ({
+    ...challenge,
+    flag: flags[challenge.title]
+}));
 const { hashFlag, verifyFlag } = require('../utils/flag');
 
 const alphabet = 'abcdefghijklmnopqrstuvwxyz';
