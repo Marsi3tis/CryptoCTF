@@ -410,3 +410,161 @@
         transition: none;
     }
 }
+/* Uzdavinio statistika */
+
+.challenge-stats {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    padding: 24px;
+    margin: 24px 0;
+}
+
+.challenge-stats h2 {
+    color: var(--color-primary);
+    font-family: var(--font-handwritten);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Pirmasis sprendimas */
+
+.challenge-first-solve {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--color-hero);
+    border: 1px solid #b89442;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.first-solve-icon {
+    color: #dfa82e;
+    flex-shrink: 0;
+}
+
+.challenge-first-solve h3 {
+    color: #dfa82e;
+    font-family: var(--font-handwritten);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.first-solve-user {
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.first-solve-date {
+    color: var(--color-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Statistikos korteles */
+
+.challenge-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.challenge-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--color-hero);
+    border: 1px solid var(--color-border-green);
+    padding: 16px 8px;
+    overflow-wrap: anywhere;
+}
+
+.challenge-stat strong {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: clamp(18px, 3vw, 28px);
+    max-width: 100%;
+}
+
+.challenge-stat span {
+    color: var(--color-muted);
+    font-family: var(--font-handwritten);
+    font-size: 20px;
+}
+
+/* Issprendimo progreso juosta */
+
+.challenge-solve-progress {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    background: #222;
+    border: 1px solid var(--color-border-green);
+}
+
+.challenge-solve-progress::-webkit-progress-bar {
+    background: #222;
+}
+
+.challenge-solve-progress::-webkit-progress-value {
+    background: var(--color-primary);
+}
+
+.challenge-solve-progress::-moz-progress-bar {
+    background: var(--color-primary);
+}
+
+/* Mobilioji versija */
+
+@media (max-width: 576px) {
+
+    .challenge-stats {
+        padding: 16px;
+    }
+
+    .challenge-stat {
+        padding: 12px 4px;
+    }
+
+    .challenge-stat span {
+        font-size: 16px;
+    }
+
+    .first-solve-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Uzuominu taskai */
+
+.hint-available-points {
+    background: var(--color-hero);
+    border: 1px solid var(--color-border-green);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    color: var(--color-text);
+}
+
+.hint-available-points strong {
+    color: var(--color-primary);
+    font-size: 20px;
+}
+
+.hint-unlock {
+    width: 100%;
+}
+
+.hint-unlock:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

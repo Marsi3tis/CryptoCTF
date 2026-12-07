@@ -58,17 +58,22 @@
                         <%= challenge.difficulty %>
                     </strong>
                 </span>
+                <div class="challenge-points-display">
 
-                <span class="challenge-detail-points"
-                      data-en="<%= challenge.points %> <%= Number(challenge.points) === 1 ? 'point' : 'points' %>">
-                    <%= challenge.points %>
-                    <%= Number(challenge.points) % 10 === 1 && Number(challenge.points) % 100 !== 11
-                        ? 'taškas'
-                        : Number(challenge.points) % 10 >= 2 && Number(challenge.points) % 10 <= 9 &&
-                          (Number(challenge.points) % 100 < 11 || Number(challenge.points) % 100 > 19)
-                            ? 'taškai'
-                            : 'taškų' %>
-                </span>
+                    <% if (availablePoints < challenge.points) { %>
+
+                        <del class="original-points">
+                            <%= challenge.points %>
+                        </del>
+
+                    <% } %>
+
+                    <span class="challenge-detail-points"
+                        data-en="<%= availablePoints %> PTS">
+                        <%= availablePoints %> PTS
+                    </span>
+
+                </div>
 
             </div>
 
@@ -131,44 +136,158 @@
                 </section>
 
             <% } %>
+            <!-- Uzdavinio statistika -->
+            <section class="challenge-stats">
 
+                <h2 data-en="Challenge statistics">
+                    Uždavinio statistika
+                </h2>
+
+                <div class="challenge-first-solve">
+
+                    <div class="first-solve-icon" aria-hidden="true">
+                        <%- include('partials/achievement-icon', {
+                            icon: 'trophy'
+                        }) %>
+                    </div>
+
+                    <div>
+                        <h3 data-en="First Solve">
+                            Pirmasis sprendimas
+                        </h3>
+
+                        <% if (challengeStats.firstSolve) { %>
+
+                            <p class="first-solve-user">
+                                <%= challengeStats.firstSolve.username %>
+                            </p>
+
+                            <p class="first-solve-date">
+                                <%= challengeStats.firstSolve.solved_at %> UTC
+                            </p>
+
+                        <% } else { %>
+
+                            <p data-en="Nobody has solved this challenge yet.">
+                                Dar niekas neišsprendė šio uždavinio.
+                            </p>
+
+                        <% } %>
+                    </div>
+
+                </div>
+
+                <div class="challenge-stats-grid">
+
+                    <div class="challenge-stat">
+                        <strong><%= challengeStats.attempted %></strong>
+                        <span data-en="Attempted">Bandė spręsti</span>
+                    </div>
+
+                    <div class="challenge-stat">
+                        <strong><%= challengeStats.solved %></strong>
+                        <span data-en="Solved">Išsprendė</span>
+                    </div>
+
+                    <div class="challenge-stat">
+                        <strong>
+                            <%= challengeStats.solveRate.toFixed(1) %> %
+                        </strong>
+                        <span data-en="Solve Rate">Išsprendimo rodiklis</span>
+                    </div>
+
+                </div>
+
+                <progress
+                    class="challenge-solve-progress"
+                    max="100"
+                    value="<%= challengeStats.solveRate %>"
+                    aria-label="Uždavinio išsprendimo rodiklis">
+                </progress>
+
+            </section>
             <!-- Uzdavinio uzuominos -->
             <% if (hints.length > 0) { %>
 
                 <section class="challenge-hints"
-                         aria-labelledby="hints-title">
+                        aria-labelledby="hints-title">
 
                     <h2 id="hints-title" data-en="Hints">
                         Užuominos
                     </h2>
 
-                    <p class="challenge-hints-description"
-                       data-en="Need some help? Reveal a hint. Using hints does not reduce your points.">
-                        Reikia pagalbos? Atskleisk užuominą.
-                        Užuominų naudojimas nemažina taškų.
-                    </p>
+                    <% if (!isSolved) { %>
+
+                        <p class="challenge-hints-description"
+                        data-en="Each new hint reduces the remaining points by 50%.">
+                            Kiekviena nauja užuomina sumažina likusius taškus 50 %.
+                        </p>
+
+                        <p class="hint-available-points">
+                            <span data-en="Available points:">
+                                Galimi gauti taškai:
+                            </span>
+
+                            <strong>
+                                <%= availablePoints %> / <%= challenge.points %>
+                            </strong>
+                        </p>
+
+                    <% } else { %>
+
+                        <p class="challenge-hints-description"
+                        data-en="Challenge solved. All hints are now free.">
+                            Uždavinys išspręstas. Visos užuominos nemokamos.
+                        </p>
+
+                    <% } %>
 
                     <% hints.forEach((hint, index) => { %>
 
                         <div class="challenge-hint-item">
 
-                            <button type="button"
-                                    class="btn challenge-button hint-toggle"
-                                    aria-expanded="false"
-                                    aria-controls="hint-<%= index %>"
-                                    data-en="Hint <%= index + 1 %>">
-                                        Užuomina <%= index + 1 %>
-                            </button>
+                            <% if (hint) { %>
 
-                            <div id="hint-<%= index %>"
-                                 class="challenge-hint-content"
-                                 hidden>
+                                <!-- Atrakinta uzuomina -->
+                                <button type="button"
+                                        class="btn challenge-button hint-toggle"
+                                        aria-expanded="true"
+                                        aria-controls="hint-<%= index %>"
+                                        data-en="Hint <%= index + 1 %>">
+                                    Užuomina <%= index + 1 %>
+                                </button>
 
-                                <p data-en="<%= hint.en %>">
-                                    <%= hint.lt %>
-                                </p>
+                                <div id="hint-<%= index %>"
+                                    class="challenge-hint-content">
 
-                            </div>
+                                    <p data-en="<%= hint.en %>">
+                                        <%= hint.lt %>
+                                    </p>
+
+                                </div>
+
+                            <% } else { %>
+
+                                <!-- Uzrakinta uzuomina -->
+                                <form method="POST"
+                                    action="/challenges/<%= challenge.id %>/hints/<%= index + 1 %>">
+
+                                    <input type="hidden"
+                                        name="_csrf"
+                                        value="<%= csrfToken %>">
+
+                                    <button type="submit"
+                                            class="btn challenge-button hint-unlock"
+                                            <%= index !== unlockedHints.length ? 'disabled' : '' %>
+                                            data-en="Unlock hint <%= index + 1 %> (-50%)">
+
+                                        Atrakinti užuominą <%= index + 1 %> (-50 %)
+
+                                    </button>
+
+                                </form>
+
+                            <% } %>
 
                         </div>
 
@@ -177,7 +296,6 @@
                 </section>
 
             <% } %>
-
             <div class="challenge-detail-submit">
 
                 <h2 data-en="Submit flag">

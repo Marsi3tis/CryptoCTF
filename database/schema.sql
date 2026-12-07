@@ -71,3 +71,18 @@ CREATE TABLE IF NOT EXISTS user_achievements (
 
     UNIQUE (user_id, achievement_key)
 );
+CREATE TABLE IF NOT EXISTS user_hints (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    challenge_id INTEGER NOT NULL,
+    hint_number INTEGER NOT NULL CHECK (hint_number > 0),
+    unlocked_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE,
+
+    FOREIGN KEY (challenge_id)
+        REFERENCES challenges(id) ON DELETE CASCADE,
+
+    UNIQUE (user_id, challenge_id, hint_number)
+);

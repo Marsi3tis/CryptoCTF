@@ -6,8 +6,60 @@ const { flagLimiter } = require('../middleware/rateLimit');
 const { unlockAchievements } = require('../utils/achievements');
 const challengeFiles = require('../database/challenge-files');
 const challengeHints = require('../database/challenge-hints');
+const { getChallengeStats } = require('../utils/challengeStats');
+const {
+    getUnlockedHints,
+    getAvailablePoints,
+    calculateHintPoints
+} = require('../utils/hintPoints');
 
 const router = express.Router();
+
+// Uzuominos atrakinimo transakcija
+const unlockHint = db.transaction((userId, challengeId, hintNumber) => {
+
+    // Tikriname, ar uzdavinys jau issprestas
+    const solved = db.prepare(`
+        SELECT id
+        FROM solves
+        WHERE user_id = ?
+            AND challenge_id = ?
+    `).get(userId, challengeId);
+
+    if (solved) {
+        return 'solved';
+    }
+
+    // Jau atrakintos uzuominos
+    const unlockedHints = getUnlockedHints(
+        userId,
+        challengeId
+    );
+
+    // Pakartotinai taskai nemazinami
+    if (unlockedHints.includes(hintNumber)) {
+        return 'already-unlocked';
+    }
+
+    // Uzuominos atrakinamos is eiles
+    if (hintNumber !== unlockedHints.length + 1) {
+        return 'invalid-order';
+    }
+
+    // Uzuominos atrakinimo issaugojimas
+    db.prepare(`
+        INSERT INTO user_hints (
+            user_id,
+            challenge_id,
+            hint_number
+        )
+        VALUES (?, ?, ?)
+        ON CONFLICT(user_id, challenge_id, hint_number)
+        DO NOTHING
+    `).run(userId, challengeId, hintNumber);
+
+    return 'unlocked';
+});
 
 // Bandymo ir sprendimo issaugojimo transakcija
 const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
@@ -30,9 +82,17 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
     if (!isCorrect) {
         return {
             changes: 0,
-            newlyUnlocked: []
+            newlyUnlocked: [],
+            pointsEarned: 0
         };
     }
+
+    // Tasku skaiciavimas pagal panaudotas uzuominas
+    const pointsEarned = getAvailablePoints(
+        userId,
+        challenge.id,
+        challenge.points
+    );
 
     // Teisingo sprendimo issaugojimas
     const result = db.prepare(`
@@ -46,7 +106,7 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
     `).run(
         userId,
         challenge.id,
-        challenge.points
+        pointsEarned
     );
 
     // Pasiekimai atrakinami tik naujai issprendus uzdavini
@@ -56,7 +116,8 @@ const saveSubmission = db.transaction((userId, challenge, isCorrect) => {
 
     return {
         changes: result.changes,
-        newlyUnlocked
+        newlyUnlocked,
+        pointsEarned: result.changes === 1 ? pointsEarned : 0
     };
 });
 
@@ -118,8 +179,33 @@ router.get('/challenges', requireAuth, (req, res) => {
         difficulty, difficulty
     );
 
+    // Uzdaviniu statistika ir individualus taskai
+    const challengesWithStats = challenges.map(challenge => {
+
+        const solvedRecord = db.prepare(`
+            SELECT points_earned
+            FROM solves
+            WHERE user_id = ?
+                AND challenge_id = ?
+        `).get(userId, challenge.id);
+
+        const availablePoints = solvedRecord
+            ? solvedRecord.points_earned
+            : getAvailablePoints(
+                userId,
+                challenge.id,
+                challenge.points
+            );
+
+        return {
+            ...challenge,
+            stats: getChallengeStats(challenge.id),
+            availablePoints
+        };
+    });
+
     res.render('challenges', {
-        challenges,
+        challenges: challengesWithStats,
         categories,
         search,
         category,
@@ -161,17 +247,114 @@ router.get('/challenges/:id', requireAuth, (req, res) => {
         delete req.session.flagResult;
     }
 
-    // Uzdavinio duomenu, failo ir uzuominu perdavimas
+    // Uzdavinio statistika
+    const challengeStats = getChallengeStats(challenge.id);
+
+    // Naudotojo atrakintos uzuominos
+    const unlockedHints = getUnlockedHints(
+        req.user.id,
+        challenge.id
+    );
+
+    // Tikriname, ar naudotojas jau issprende uzdavini
+    const solvedRecord = db.prepare(`
+        SELECT points_earned
+        FROM solves
+        WHERE user_id = ?
+            AND challenge_id = ?
+    `).get(req.user.id, challenge.id);
+
+    const isSolved = Boolean(solvedRecord);
+
+    // Galimi gauti arba jau uzdirbti taskai
+    const availablePoints = isSolved
+        ? solvedRecord.points_earned
+        : calculateHintPoints(
+            challenge.points,
+            unlockedHints.length
+        );
+
+    // Visos uzdavinio uzuominos
+    const allHints = Object.hasOwn(challengeHints, challenge.title)
+        ? challengeHints[challenge.title]
+        : [];
+
+    // Perduodame tik atrakintu uzuominu turini
+    const hints = allHints.map((hint, index) => {
+        return isSolved || unlockedHints.includes(index + 1)
+            ? hint
+            : null;
+    });
+
+    // Uzdavinio duomenu, failo, uzuominu ir statistikos perdavimas
     res.render('challenge', {
         challenge,
         flagResult,
+        challengeStats,
+        unlockedHints,
+        availablePoints,
+        isSolved,
+        hints,
         challengeFile: Object.hasOwn(challengeFiles, challenge.title)
             ? challengeFiles[challenge.title]
-            : null,
-        hints: Object.hasOwn(challengeHints, challenge.title)
-            ? challengeHints[challenge.title]
-            : []
+            : null
     });
+});
+
+// Uzuominos atrakinimas
+router.post('/challenges/:id/hints/:hintNumber', requireAuth, (req, res) => {
+
+    const userId = req.user.id;
+    const hintNumber = Number(req.params.hintNumber);
+
+    // Uzdavinio paieska
+    const challenge = db.prepare(`
+        SELECT id, title, points
+        FROM challenges
+        WHERE id = ?
+    `).get(req.params.id);
+
+    if (!challenge) {
+        return res.status(404).render('error', {
+            statusCode: 404,
+            title: 'Uždavinys nerastas',
+            message: 'Ieškomas uždavinys neegzistuoja.'
+        });
+    }
+
+    // Uzdaviniui priklausancios uzuominos
+    const hints = Object.hasOwn(challengeHints, challenge.title)
+        ? challengeHints[challenge.title]
+        : [];
+
+    // Uzuominos numerio validavimas
+    if (!Number.isInteger(hintNumber) ||
+        hintNumber < 1 ||
+        hintNumber > hints.length) {
+
+        return res.status(400).render('error', {
+            statusCode: 400,
+            title: 'Neteisinga užuomina',
+            message: 'Pasirinkta užuomina neegzistuoja.'
+        });
+    }
+
+    // Uzuominos atrakinimas
+    const result = unlockHint.immediate(
+        userId,
+        challenge.id,
+        hintNumber
+    );
+
+    if (result === 'invalid-order') {
+        return res.status(400).render('error', {
+            statusCode: 400,
+            title: 'Neteisinga užuominų tvarka',
+            message: 'Pirmiausia atrakink ankstesnę užuominą.'
+        });
+    }
+
+    res.redirect(303, `/challenges/${challenge.id}`);
 });
 
 // Flag pateikimas ir tikrinimas
@@ -218,15 +401,16 @@ router.post('/challenges/:id/submit', requireAuth, flagLimiter, (req, res, next)
         // Bandymo, sprendimo ir pasiekimu issaugojimas
         let changes;
         let newlyUnlocked;
+        let pointsEarned;
 
         try {
-            ({ changes, newlyUnlocked } = saveSubmission(
-                req.user.id,
-                challenge,
-                isCorrect
-            ));
+            ({ changes, newlyUnlocked, pointsEarned } =
+                saveSubmission.immediate(
+                    req.user.id,
+                    challenge,
+                    isCorrect
+                ));
         } catch (error) {
-            console.error('PASIEKIMU KLAIDA:', error.stack);
             return next(error);
         }
 
@@ -244,8 +428,8 @@ router.post('/challenges/:id/submit', requireAuth, flagLimiter, (req, res, next)
             req.session.flagResult = {
                 challengeId: challenge.id,
                 type: 'success',
-                message: `Teisingas flag! Gavai ${challenge.points} taškų.`,
-                messageEn: `Correct flag! You earned ${challenge.points} points.`,
+                message: `Teisingas flag! Gavai ${pointsEarned} taškų.`,
+                messageEn: `Correct flag! You earned ${pointsEarned} points.`,
                 newlyUnlocked
             };
 
