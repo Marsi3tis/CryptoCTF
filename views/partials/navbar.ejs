@@ -54,10 +54,10 @@
 
                         <li class="nav-item">
                             <a class="nav-link" href="/leaderboard"
-                            <% if (isActive('/leaderboard')) { %>
-                                aria-current="page"
-                            <% } %>
-                            data-en="Leaderboard">Reitingas</a>
+                               <% if (isActive('/leaderboard')) { %>
+                                   aria-current="page"
+                               <% } %>
+                               data-en="Leaderboard">Reitingas</a>
                         </li>
 
                         <li class="nav-item">
@@ -74,6 +74,15 @@
                                    aria-current="page"
                                <% } %>
                                data-en="Profile">Profilis</a>
+                        </li>
+
+                        <!-- Paskyros nustatymai -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="/settings"
+                               <% if (isActive('/settings')) { %>
+                                   aria-current="<%= activePath === '/settings' ? 'page' : 'location' %>"
+                               <% } %>
+                               data-en="Settings">Nustatymai</a>
                         </li>
 
                         <% if (currentUser.role === 'admin') { %>

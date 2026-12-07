@@ -18,6 +18,19 @@ const schema = fs.readFileSync(
 
 db.exec(schema);
 
+// Esamos duomenu bazes atnaujinimas
+const userColumns = db.pragma('table_info(users)');
+
+if (!userColumns.some(column => column.name === 'auth_version')) {
+
+    db.exec(`
+        ALTER TABLE users
+        ADD COLUMN auth_version INTEGER NOT NULL DEFAULT 0
+    `);
+
+    console.log('Migration completed: auth_version added');
+}
+
 console.log('Database initialized successfully!');
 
 module.exports = db;

@@ -53,8 +53,30 @@ const registerLimiter = rateLimit({
     }
 });
 
+// Paskyros nustatymu keitimo bandymu ribojimas
+const settingsLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+
+    keyGenerator: (req) => String(req.user.id),
+
+    skipSuccessfulRequests: true,
+
+    handler: (req, res) => {
+        return res.status(429).render('error', {
+            statusCode: 429,
+            title: 'Per daug bandymų',
+            message: 'Per daug paskyros keitimo bandymų. Bandykite vėliau.'
+        });
+    }
+});
+
 module.exports = {
     loginLimiter,
     registerLimiter,
-    flagLimiter
+    flagLimiter,
+    settingsLimiter
 };
