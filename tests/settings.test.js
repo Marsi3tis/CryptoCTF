@@ -282,6 +282,69 @@ test('Paskyros nustatymai ir sesiju atsaukimas', async (t) => {
 
     assert.equal(unconfirmedDelete.status, 400);
 
+    // Susijusiu testiniu duomenu sukurimas
+    const categoryId = db.prepare(`
+    INSERT INTO categories (name)
+    VALUES (?)
+`).run('Deletion Test Category').lastInsertRowid;
+
+    const challengeId = db.prepare(`
+    INSERT INTO challenges (
+        category_id,
+        title,
+        description,
+        difficulty,
+        points,
+        flag_hash
+    )
+    VALUES (?, ?, ?, ?, ?, ?)
+`).run(
+        categoryId,
+        'Deletion Test Challenge',
+        'Test challenge',
+        'Lengvas',
+        100,
+        'test-hash'
+    ).lastInsertRowid;
+
+    // Kito naudotojo ID
+    const otherUser = db.prepare(`
+    SELECT id FROM users
+    WHERE username = ?
+`).get('OtherUser');
+
+    // Susijusiu duomenu sukurimas abiem naudotojams
+    for (const id of [userId, otherUser.id]) {
+
+        db.prepare(`
+        INSERT INTO submissions (
+            user_id, challenge_id, is_correct
+        )
+        VALUES (?, ?, 1)
+    `).run(id, challengeId);
+
+        db.prepare(`
+        INSERT INTO solves (
+            user_id, challenge_id, points_earned
+        )
+        VALUES (?, ?, 50)
+    `).run(id, challengeId);
+
+        db.prepare(`
+        INSERT INTO user_achievements (
+            user_id, achievement_key
+        )
+        VALUES (?, ?)
+    `).run(id, 'test_achievement');
+
+        db.prepare(`
+        INSERT INTO user_hints (
+            user_id, challenge_id, hint_number
+        )
+        VALUES (?, ?, 1)
+    `).run(id, challengeId);
+    }
+
     // 13. Sekmingas paskyros istrynimas
     const deleted = await settingsPost(
         client,
@@ -302,9 +365,95 @@ test('Paskyros nustatymai ir sesiju atsaukimas', async (t) => {
 
     assert.equal(deletedUser, undefined);
 
+    // Susijusiu duomenu istrynimo tikrinimas
+    const relatedTables = [
+        'submissions',
+        'solves',
+        'user_achievements',
+        'user_hints'
+    ];
+
+    for (const table of relatedTables) {
+
+        const deletedRecords = db.prepare(`
+        SELECT COUNT(*) AS count
+        FROM ${table}
+        WHERE user_id = ?
+    `).get(userId);
+
+        assert.equal(
+            deletedRecords.count,
+            0,
+            `Duomenys neistrinti is ${table}`
+        );
+
+        // Kito naudotojo duomenys turi islikti
+        const otherRecords = db.prepare(`
+        SELECT COUNT(*) AS count
+        FROM ${table}
+        WHERE user_id = ?
+    `).get(otherUser.id);
+
+        assert.equal(
+            otherRecords.count,
+            1,
+            `Pazeisti kito naudotojo duomenys: ${table}`
+        );
+    }
+
+    // Duomenu bazes rysiu vientisumo tikrinimas
+    assert.deepEqual(
+        db.pragma('foreign_key_check'),
+        []
+    );
+
     // 14. Istrinta paskyra nebeturi prieigos
     const finalResponse = await client('/settings');
 
     assert.equal(finalResponse.status, 302);
     assert.equal(finalResponse.location, '/login');
+
+    // 15. Administratoriaus paskyros apsauga
+    const adminId = db.prepare(`
+        INSERT INTO users (
+            username, email, password_hash, role
+        )
+        VALUES (?, ?, ?, 'admin')
+    `).run(
+        'SettingsAdmin',
+        'settingsadmin@example.com',
+        passwordHash
+    ).lastInsertRowid;
+
+    const adminClient = createClient();
+
+    const adminLogin = await login(
+        adminClient,
+        'SettingsAdmin',
+        oldPassword
+    );
+
+    assert.equal(adminLogin.status, 303);
+
+    // Bandymas istrinti administratoriaus paskyra
+    const adminDelete = await settingsPost(
+        adminClient,
+        '/settings/delete',
+        {
+            currentPassword: oldPassword,
+            confirmDelete: 'yes'
+        }
+    );
+
+    assert.equal(adminDelete.status, 403);
+
+    // Administratoriaus paskyra turi islikti
+    const adminAccount = db.prepare(`
+        SELECT id, role
+        FROM users
+        WHERE id = ?
+    `).get(adminId);
+
+    assert.ok(adminAccount);
+    assert.equal(adminAccount.role, 'admin');
 });
