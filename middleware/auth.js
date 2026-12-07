@@ -3,20 +3,39 @@ const db = require('../database/db');
 // Gauname naudotojo duomenis
 function loadCurrentUser(req, res, next) {
     req.user = null;
+    res.locals.currentUser = null;
 
-    if (req.session.userId) {
-        req.user = db.prepare(`
-            SELECT id, username, role
-            FROM users
-            WHERE id = ?
-        `).get(req.session.userId) || null;
-
-        if (!req.user) {
-            delete req.session.userId;
-        }
+    // Naudotojas neprisijunges
+    if (!req.session.userId) {
+        return next();
     }
 
-    res.locals.currentUser = req.user;
+    // Aktualus naudotojo vaidmuo duomenu bazeje
+    const user = db.prepare(`
+        SELECT id, username, role
+        FROM users
+        WHERE id = ?
+    `).get(req.session.userId);
+
+    // Sesija panaikinama, jeigu naudotojas
+    // nebeegzistuoja arba pasikeite jo vaidmuo
+    if (!user || req.session.userRole !== user.role) {
+
+        return req.session.destroy(error => {
+            if (error) {
+                return next(error);
+            }
+
+            res.clearCookie('cryptoctf.sid');
+
+            return res.redirect(303, '/login');
+        });
+    }
+
+    // Naudotojo duomenys perduodami tik patikrinus vaidmeni
+    req.user = user;
+    res.locals.currentUser = user;
+
     next();
 }
 

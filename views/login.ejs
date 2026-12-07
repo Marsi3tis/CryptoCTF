@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="lt" data-bs-theme="dark">
 <head>
@@ -11,30 +10,57 @@
 </head>
 
 <body class="challenges-page auth-page login-page d-flex flex-column min-vh-100">
-        <%- include('partials/navbar') %>
+
+    <%- include('partials/navbar') %>
+
     <main class="container flex-grow-1 py-5">
 
         <section class="auth-panel">
 
-        <p class="auth-eyebrow" data-en="Welcome back">
-            Sveiki sugrįžę
-        </p>
+            <p class="auth-eyebrow" data-en="Welcome back">
+                Sveiki sugrįžę
+            </p>
 
             <h1 data-en="Login">Prisijungimas</h1>
 
-        <p class="auth-description"
-            data-en="Log in, solve challenges and earn points!">
-            Prisijunk, spręsk uždavinius ir rink taškus!
-        </p>
-        <% if (typeof loginError !== 'undefined' && loginError) { %>
-            <div class="alert alert-danger text-center" role="alert">
-                <%= loginError %>
-            </div>
-        <% } %>
-        <form action="/login" method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <p class="auth-description"
+               data-en="Log in, solve challenges and earn points!">
+                Prisijunk, spręsk uždavinius ir rink taškus!
+            </p>
+
+            <!-- Sekmingos registracijos pranesimas -->
+            <% if (typeof registrationSuccess !== 'undefined' && registrationSuccess) { %>
+
+                <div class="alert alert-success text-center" role="status">
+
+                    <span data-en="Account created successfully. You can now log in.">
+                        Paskyra sėkmingai sukurta. Dabar galite prisijungti.
+                    </span>
+
+                </div>
+
+            <% } %>
+
+            <!-- Prisijungimo klaidos pranesimas -->
+            <% if (typeof loginError !== 'undefined' && loginError) { %>
+
+                <div class="alert alert-danger text-center" role="alert">
+
+                    <span data-en="<%= typeof loginErrorEn !== 'undefined' ? loginErrorEn : loginError %>">
+                        <%= loginError %>
+                    </span>
+
+                </div>
+
+            <% } %>
+
+            <form action="/login" method="POST">
+
+                <input type="hidden" name="_csrf"
+                       value="<%= csrfToken %>">
 
                 <div class="mb-3">
+
                     <label for="identifier" class="form-label"
                            data-en="Username or email">
                         Naudotojo vardas arba el. paštas
@@ -46,10 +72,13 @@
                            name="identifier"
                            maxlength="254"
                            autocomplete="username"
+                           value="<%= typeof loginIdentifier !== 'undefined' ? loginIdentifier : '' %>"
                            required>
+
                 </div>
 
                 <div class="mb-4">
+
                     <label for="password" class="form-label"
                            data-en="Password">
                         Slaptažodis
@@ -62,10 +91,11 @@
                            maxlength="128"
                            autocomplete="current-password"
                            required>
+
                 </div>
 
                 <button type="submit"
-                class="btn auth-submit w-100"
+                        class="btn auth-submit w-100"
                         data-en="Log in">
                     Prisijungti
                 </button>
@@ -73,6 +103,7 @@
             </form>
 
             <p class="text-center mt-4">
+
                 <span data-en="Don't have an account?">
                     Neturi paskyros?
                 </span>
@@ -81,6 +112,7 @@
                    data-en="Register">
                     Registruotis
                 </a>
+
             </p>
 
         </section>

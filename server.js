@@ -21,6 +21,7 @@ const app = express();
 
 // vietinis Nginx reverse proxy
 app.set('trust proxy', 'loopback');
+
 // Express paslepimas
 app.disable('x-powered-by');
 
@@ -104,7 +105,7 @@ app.use(session({
 // HTML formu duomenu nuskaitymas
 app.use(express.urlencoded({
     extended: false,
-    limit: '10kb'
+    limit: '64kb'
 }));
 
 // CSRF apsaugos konfiguracija
@@ -126,6 +127,12 @@ app.use(loadCurrentUser);
 // CSRF zetonas EJS sablonams
 app.use((req, res, next) => {
     res.locals.csrfToken = generateToken(req);
+    next();
+});
+
+// Dabartinio puslapio adresas navigacijai
+app.use((req, res, next) => {
+    res.locals.currentPath = req.path;
     next();
 });
 
@@ -160,8 +167,40 @@ app.use((error, req, res, next) => {
         });
     }
 
+    // Per didele uzklausa
+    if (error.status === 413) {
+        return res.status(413).render('error', {
+            statusCode: 413,
+            title: 'Užklausa per didelė',
+            message: 'Pateikta per daug duomenų. Sumažinkite duomenų kiekį ir bandykite dar kartą.'
+        });
+    }
+
+    // Netinkama uzklausa
+    if (error.status === 400) {
+        return res.status(400).render('error', {
+            statusCode: 400,
+            title: 'Netinkama užklausa',
+            message: 'Pateikti netinkami užklausos duomenys.'
+        });
+    }
+
+    // Nepalaikomas duomenu formatas
+    if (error.status === 415) {
+        return res.status(415).render('error', {
+            statusCode: 415,
+            title: 'Nepalaikomas duomenų formatas',
+            message: 'Pateiktas nepalaikomas užklausos duomenų formatas.'
+        });
+    }
+
     // Serverio klaida
-    console.error(error);
+    // Neregistruojame konfidencialiu duomenu
+    console.error('Serverio klaida:', {
+        method: req.method,
+        name: error.name,
+        code: error.code
+    });
 
     return res.status(500).render('error', {
         statusCode: 500,

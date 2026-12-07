@@ -12,7 +12,8 @@ const loginLimiter = rateLimit({
 
     handler: (req, res) => {
         return res.status(429).render('login', {
-            loginError: 'Per daug prisijungimo bandymų. Bandykite vėliau.'
+        loginError: 'Per daug prisijungimo bandymų. Bandykite vėliau.',
+        loginErrorEn: 'Too many login attempts. Please try again later.'
         });
     }
 });

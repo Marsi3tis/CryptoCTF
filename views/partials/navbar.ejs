@@ -1,3 +1,15 @@
+<%
+    // Aktyvaus navigacijos puslapio nustatymas
+    const activePath = typeof currentPath === 'string'
+        ? currentPath.toLowerCase().replace(/\/+$/, '') || '/'
+        : '';
+
+    function isActive(href) {
+        return activePath === href ||
+            (href !== '/' && activePath.startsWith(href + '/'));
+    }
+%>
+
 <% if (typeof compactNavbar === 'undefined' || !compactNavbar) { %>
 <header>
 <% } %>
@@ -19,27 +31,40 @@
             </button>
 
             <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav me-auto <%= currentUser?.role === 'admin' ? 'admin-navigation' : '' %>">
+
+                <ul class="navbar-nav me-auto <%= currentUser?.role === 'admin' ? 'admin-navigation' : '' %>">
 
                     <% if (currentUser) { %>
 
                         <li class="nav-item">
                             <a class="nav-link" href="/"
+                               <% if (isActive('/')) { %>
+                                   aria-current="page"
+                               <% } %>
                                data-en="Home">Pradžia</a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link" href="/challenges"
+                               <% if (isActive('/challenges')) { %>
+                                   aria-current="<%= activePath === '/challenges' ? 'page' : 'location' %>"
+                               <% } %>
                                data-en="Challenges">Uždaviniai</a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link" href="/game"
+                               <% if (isActive('/game')) { %>
+                                   aria-current="page"
+                               <% } %>
                                data-en="Game">Žaidimas</a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link" href="/profile"
+                               <% if (isActive('/profile')) { %>
+                                   aria-current="page"
+                               <% } %>
                                data-en="Profile">Profilis</a>
                         </li>
 
@@ -47,6 +72,9 @@
 
                             <li class="nav-item">
                                 <a class="nav-link" href="/admin"
+                                   <% if (isActive('/admin')) { %>
+                                       aria-current="<%= activePath === '/admin' ? 'page' : 'location' %>"
+                                   <% } %>
                                    data-en="Admin">Administravimas</a>
                             </li>
 
@@ -56,16 +84,23 @@
 
                         <li class="nav-item">
                             <a class="nav-link" href="/login"
+                               <% if (isActive('/login')) { %>
+                                   aria-current="page"
+                               <% } %>
                                data-en="Log in">Prisijungti</a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link" href="/register"
+                               <% if (isActive('/register')) { %>
+                                   aria-current="page"
+                               <% } %>
                                data-en="Register">Registruotis</a>
                         </li>
 
                     <% } %>
 
+                    <!-- Svetaines kalbos pasirinkimas -->
                     <li class="nav-item">
                         <label for="siteLanguage" class="visually-hidden">
                             Language
@@ -73,32 +108,32 @@
 
                         <select id="siteLanguage"
                                 class="nav-link site-language-select">
+
                             <option value="lt">Lithuanian</option>
                             <option value="en">English</option>
                             <option value="base64">Base64</option>
+
                         </select>
                     </li>
 
-                    
-                <!-- Svetaines temos pasirinkimas -->
-                <li class="nav-item">
-                    <label for="siteTheme"
-                        class="visually-hidden"
-                        data-en="Theme">
-                        Tema
-                    </label>
+                    <!-- Svetaines temos pasirinkimas -->
+                    <li class="nav-item">
+                        <label for="siteTheme"
+                               class="visually-hidden"
+                               data-en="Theme">
+                            Tema
+                        </label>
 
-                    <select id="siteTheme"
-                            class="nav-link site-theme-select">
+                        <select id="siteTheme"
+                                class="nav-link site-theme-select">
 
-                        <option value="green" data-en="Green">Žalia</option>
-                        <option value="blue" data-en="Blue">Mėlyna</option>
-                        <option value="purple" data-en="Purple">Violetinė</option>
-                        <option value="red" data-en="Red">Raudona</option>
+                            <option value="green" data-en="Green">Žalia</option>
+                            <option value="blue" data-en="Blue">Mėlyna</option>
+                            <option value="purple" data-en="Purple">Violetinė</option>
+                            <option value="red" data-en="Red">Raudona</option>
 
-                    </select>
-                </li>
-
+                        </select>
+                    </li>
 
                 </ul>
 

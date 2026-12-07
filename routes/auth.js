@@ -14,16 +14,17 @@ router.get('/register', (req, res) => {
 // Naudotojo registracija
 router.post('/register', async (req, res, next) => {
     try {
-        const result = validateRegistration(req.body);
+        const result = validateRegistration(req.body ?? {});
+
         // Saugus formos duomenu issaugojimas
         res.locals.formValues = {
-        username: result.username,
-        email: result.email
+            username: result.username,
+            email: result.email
         };
 
         if (!result.isValid) {
             return res.status(400).render('register', {
-            errors: result.errors
+                errors: result.errors
             });
         }
 
@@ -38,7 +39,7 @@ router.post('/register', async (req, res, next) => {
 
         if (existingUser) {
             return res.status(409).render('register', {
-            formError: 'Naudotojo vardas arba el. paštas jau naudojamas.'
+                formError: 'Naudotojo vardas arba el. paštas jau naudojamas.'
             });
         }
 
@@ -51,12 +52,21 @@ router.post('/register', async (req, res, next) => {
             VALUES (?, ?, ?)
         `).run(username, email, passwordHash);
 
-        res.redirect(303, '/login');
+        // Sekmingos registracijos pranesimas
+        req.session.registrationSuccess = true;
+
+        req.session.save(error => {
+            if (error) {
+                return next(error);
+            }
+
+            res.redirect(303, '/login');
+        });
 
     } catch (error) {
         if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') {
             return res.status(409).render('register', {
-            formError: 'Naudotojo vardas arba el. paštas jau naudojamas.'
+                formError: 'Naudotojo vardas arba el. paštas jau naudojamas.'
             });
         }
 
@@ -70,13 +80,33 @@ router.get('/login', (req, res) => {
         return res.redirect('/');
     }
 
-    res.render('login');
+    // Vienkartinis registracijos pranesimas
+    const registrationSuccess =
+        req.session.registrationSuccess === true;
+
+    delete req.session.registrationSuccess;
+
+    res.render('login', {
+        registrationSuccess
+    });
 });
 
+// Saugus prisijungimo vardo issaugojimas
+function preserveLoginIdentifier(req, res, next) {
+    const identifier = req.body?.identifier;
+
+    res.locals.loginIdentifier =
+        typeof identifier === 'string'
+            ? identifier.slice(0, 254)
+            : '';
+
+    next();
+}
+
 // Naudotojo prisijungimas
-router.post('/login', loginLimiter, async (req, res, next) => {
+router.post('/login', preserveLoginIdentifier, loginLimiter, async (req, res, next) => {
     try {
-        const { identifier, password } = req.body;
+        const { identifier, password } = req.body ?? {};
 
         // Ivestu duomenu tikrinimas
         if (typeof identifier !== 'string' ||
@@ -86,13 +116,14 @@ router.post('/login', loginLimiter, async (req, res, next) => {
             password.length === 0 ||
             password.length > 128) {
             return res.status(400).render('login', {
-                loginError: 'Neteisingi prisijungimo duomenys.'
+                loginError: 'Neteisingi prisijungimo duomenys.',
+                loginErrorEn: 'Invalid login credentials.'
             });
         }
 
         // Naudotojo paieska duomenu bazeje
         const user = db.prepare(`
-            SELECT id, password_hash
+            SELECT id, password_hash, role
             FROM users
             WHERE username = ? COLLATE NOCASE
             OR email = ? COLLATE NOCASE
@@ -101,20 +132,23 @@ router.post('/login', loginLimiter, async (req, res, next) => {
         // Slaptazodzio tikrinimas
         if (!user || !(await verifyPassword(user.password_hash, password))) {
             return res.status(401).render('login', {
-                loginError: 'Neteisingi prisijungimo duomenys.'
+                loginError: 'Neteisingi prisijungimo duomenys.',
+                loginErrorEn: 'Invalid login credentials.'
             });
         }
 
         // Naujo sesijos identifikatoriaus generavimas
-        req.session.regenerate((error) => {
+        req.session.regenerate(error => {
             if (error) {
                 return next(error);
             }
 
+            // Issaugome naudotojo ID ir dabartini vaidmeni
             req.session.userId = user.id;
+            req.session.userRole = user.role;
 
             // Sesijos issaugojimas
-            req.session.save((error) => {
+            req.session.save(error => {
                 if (error) {
                     return next(error);
                 }
@@ -130,7 +164,7 @@ router.post('/login', loginLimiter, async (req, res, next) => {
 
 // Naudotojo atsijungimas
 router.post('/logout', (req, res, next) => {
-    req.session.destroy((error) => {
+    req.session.destroy(error => {
         if (error) {
             return next(error);
         }
