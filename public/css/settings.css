@@ -1,0 +1,148 @@
+/* Nustatymu sekcijos */
+
+.settings-page .settings-panel {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    padding: 28px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.settings-page .settings-panel h2 {
+    font-family: var(--font-handwritten);
+    color: var(--color-primary);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.settings-page .settings-panel p {
+    color: var(--color-muted);
+    margin-bottom: 24px;
+}
+
+
+/* Formos */
+
+.settings-page .settings-panel form {
+    max-width: 650px;
+}
+
+.settings-page .form-label {
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.settings-page .form-control {
+    background: #101010;
+    color: var(--color-text);
+    border: 1px solid var(--color-border-green);
+    border-radius: 4px;
+    padding: 12px 15px;
+}
+
+.settings-page .form-control:focus {
+    background: #101010;
+    color: var(--color-text);
+    border-color: var(--color-primary);
+    box-shadow: none;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.settings-page .challenge-button {
+    margin-top: 10px;
+    padding: 12px 24px;
+}
+
+
+/* Paskyros istrynimas */
+
+.settings-page .settings-danger {
+    border-color: #963b3b;
+    margin-bottom: 40px;
+}
+
+.settings-page .settings-danger h2 {
+    color: #ef6464;
+}
+
+.settings-page .settings-delete-button {
+    background: transparent;
+    border: 1px solid #ef6464;
+    color: #ef6464;
+    font-weight: 600;
+    padding: 12px 24px;
+    margin-top: 10px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.settings-page .settings-delete-button:hover {
+    background: #ef6464;
+    color: #000;
+}
+
+.settings-page .settings-delete-button:focus-visible {
+    outline: 2px solid #ef6464;
+    outline-offset: 4px;
+}
+
+
+/* Patvirtinimo laukelis */
+
+.settings-page .form-check-input:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.settings-page .form-check-input:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.settings-page .form-check-label {
+    color: var(--color-muted);
+}
+
+
+/* Mobilieji irenginiai */
+
+@media (max-width: 576px) {
+
+    .settings-page .settings-panel {
+        padding: 20px;
+    }
+
+    .settings-page .settings-panel h2 {
+        font-size: 28px;
+    }
+
+    .settings-page .challenge-button,
+    .settings-page .settings-delete-button {
+        width: 100%;
+    }
+}
+
+/* Sekmes ir klaidu pranesimai */
+
+.settings-page .alert {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border-radius: 4px;
+}
+
+.settings-page .alert-success {
+    background: #102419;
+    border: 1px solid #26bd50;
+    color: #70dc8c;
+}
+
+.settings-page .alert-danger {
+    background: #281414;
+    border: 1px solid #ef6464;
+    color: #ff9090;
+}

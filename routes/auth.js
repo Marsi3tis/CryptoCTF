@@ -123,7 +123,7 @@ router.post('/login', preserveLoginIdentifier, loginLimiter, async (req, res, ne
 
         // Naudotojo paieska duomenu bazeje
         const user = db.prepare(`
-            SELECT id, password_hash, role
+            SELECT id, password_hash, role, auth_version
             FROM users
             WHERE username = ? COLLATE NOCASE
             OR email = ? COLLATE NOCASE
@@ -146,6 +146,7 @@ router.post('/login', preserveLoginIdentifier, loginLimiter, async (req, res, ne
             // Issaugome naudotojo ID ir dabartini vaidmeni
             req.session.userId = user.id;
             req.session.userRole = user.role;
+            req.session.authVersion = user.auth_version;
 
             // Sesijos issaugojimas
             req.session.save(error => {
