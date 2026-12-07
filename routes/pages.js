@@ -32,4 +32,11 @@ router.get('/about', (req, res) => {
     res.render('about');
 });
 
+// Privatumo politikos puslapis
+router.get('/privacy', (req, res) => {
+
+    res.render('privacy');
+
+});
+
 module.exports = router;
