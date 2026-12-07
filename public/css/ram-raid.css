@@ -1,0 +1,125 @@
+/* RAM RAID zaidimas */
+
+.raid-panel {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.raid-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.raid-stats strong {
+    display: block;
+    font-family: var(--font-title);
+    color: var(--color-primary);
+    font-size: 26px;
+}
+
+#raidCanvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+    background: var(--color-background);
+    border: 2px solid var(--color-border-green);
+    touch-action: none;
+}
+
+#raidStart {
+    min-width: 200px;
+}
+
+@media (max-width: 576px) {
+
+    .raid-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .raid-stats strong {
+        font-size: 22px;
+    }
+}
+/* Zaidimo pabaiga */
+
+.raid-game-over {
+    color: #ff6464;
+    font-family: var(--font-title);
+    font-size: clamp(24px, 5vw, 42px);
+    text-align: center;
+    margin: 20px 0;
+}
+/* RAM galios laikmatis */
+
+.raid-power {
+    color: #4b9eff;
+    background: var(--color-panel);
+    border: 1px solid #4b9eff;
+    padding: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-family: var(--font-title);
+    font-size: 22px;
+}
+
+.raid-power[hidden] {
+    display: none;
+}
+/* Mobilusis zaidimo valdymas */
+
+.raid-mobile-controls {
+    display: none;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(2, 60px);
+    justify-content: center;
+    gap: 8px;
+    margin: 20px auto;
+    touch-action: manipulation;
+}
+
+.raid-direction {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-green);
+    color: var(--color-primary);
+    font-size: 30px;
+    font-weight: bold;
+    border-radius: 6px;
+    user-select: none;
+}
+
+.raid-direction:active {
+    background: var(--color-primary);
+    color: #000;
+}
+
+.raid-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.raid-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.raid-down {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.raid-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+
+    .raid-mobile-controls {
+        display: grid;
+    }
+}

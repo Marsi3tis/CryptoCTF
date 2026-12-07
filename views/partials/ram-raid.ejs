@@ -1,0 +1,122 @@
+<!-- RAM RAID zaidimas -->
+
+<section class="challenge-hero game-hero"
+         aria-labelledby="raidTitle">
+
+    <div class="challenge-hero-copy">
+
+        <h1 id="raidTitle">RAM RAID</h1>
+
+        <p data-en="COLLECT ALL THE RAM AND ESCAPE THE GHOSTS">
+            SURINK VISĄ RAM ATMINTĮ IR PABĖK NUO VAIDUOKLIŲ
+        </p>
+
+    </div>
+
+</section>
+
+<section class="game-panel raid-panel mt-4"
+         aria-label="RAM RAID žaidimo aikštelė">
+
+    <!-- Zaidimo statistika -->
+    <div class="game-stats raid-stats">
+
+        <div>
+            <span data-en="Score">Taškai</span>
+            <strong id="raidScore">0</strong>
+        </div>
+
+        <div>
+            <span data-en="Lives">Gyvybės</span>
+            <strong id="raidLives">3</strong>
+        </div>
+
+        <div>
+            <span data-en="Level">Lygis</span>
+            <strong id="raidLevel">1</strong>
+        </div>
+
+        <div>
+            <span data-en="High score">Rekordas</span>
+            <strong id="raidBest">0</strong>
+        </div>
+
+    </div>
+    <div id="raidPower" class="raid-power" hidden>
+
+        <span data-en="RAM POWER">RAM GALIA</span>
+
+        <strong id="raidPowerTime">0</strong> s
+
+    </div>
+    <!-- Zaidimo aikstele -->
+    <canvas id="raidCanvas"
+            width="600"
+            height="440"
+            aria-label="RAM RAID labirintas">
+
+        Tavo naršyklė nepalaiko „Canvas“.
+
+    </canvas>
+    <!-- Mobilusis zaidimo valdymas -->
+    <div class="raid-mobile-controls"
+        role="group"
+        aria-label="Žaidėjo valdymas">
+
+        <button type="button"
+                class="raid-direction raid-up"
+                data-direction="ArrowUp"
+                aria-label="Aukštyn">
+            ↑
+        </button>
+
+        <button type="button"
+                class="raid-direction raid-left"
+                data-direction="ArrowLeft"
+                aria-label="Kairėn">
+            ←
+        </button>
+
+        <button type="button"
+                class="raid-direction raid-down"
+                data-direction="ArrowDown"
+                aria-label="Žemyn">
+            ↓
+        </button>
+
+        <button type="button"
+                class="raid-direction raid-right"
+                data-direction="ArrowRight"
+                aria-label="Dešinėn">
+            →
+        </button>
+
+    </div>
+
+    <!-- Zaidimo valdymas -->
+    <div class="game-controls">
+
+        <p data-en="Use WASD, arrow keys, touch buttons or swipe across the maze.">
+            Judėk naudodamas WASD, rodykles,
+            valdymo mygtukus arba brauk pirštu per labirintą.
+        </p>
+
+        <p id="raidMessage"
+            class="raid-game-over"
+            role="status"
+            data-en="GAME OVER"
+            hidden>
+            ŽAIDIMAS BAIGTAS
+        </p>
+
+        <button class="btn challenge-button"
+                id="raidStart"
+                type="button"
+                data-en="Start game"
+                disabled>
+            Pradėti žaidimą
+        </button>
+
+    </div>
+
+</section>

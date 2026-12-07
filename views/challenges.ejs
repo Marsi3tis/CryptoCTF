@@ -233,7 +233,7 @@
 
                                     <!-- Aprasymas -->
                                     <p class="challenge-card-description"
-                                       data-en="<%= challengeDescriptionsEn.get(challenge.description) ?? challenge.description %>">
+                                    data-en="<%= challengeDescriptionsEn.get(challenge.title) ?? challenge.description %>">
                                         <%= challenge.description %>
                                     </p>
 
@@ -250,17 +250,67 @@
                                             </strong>
                                         </span>
 
-                                        <span class="challenge-points">
-                                            <%= challenge.points %>
+                                        <div class="challenge-points-display">
 
-                                            <span data-en="<%= Number(challenge.points) === 1 ? 'point' : 'points' %>">
-                                                <%= Number(challenge.points) === 1 ? 'taškas' : 'taškų' %>
+                                            <% if (challenge.availablePoints < challenge.points) { %>
+
+                                                <del class="original-points">
+                                                    <%= challenge.points %>
+                                                </del>
+
+                                            <% } %>
+
+                                            <span class="challenge-points"
+                                                data-en="<%= challenge.availablePoints %> PTS">
+                                                <%= challenge.availablePoints %> PTS
                                             </span>
-                                        </span>
+
+                                        </div>
 
                                     </div>
+                                    <!-- Trumpa uzdavinio statistika -->
+                                    <div class="card-challenge-stats">
 
+                                        <div class="card-stat-row">
+                                            <span data-en="Solved">Išsprendė</span>
+                                            <strong><%= challenge.stats.solved %></strong>
+                                        </div>
 
+                                        <div class="card-stat-row">
+                                            <span data-en="Solve Rate">Išsprendimo rodiklis</span>
+                                            <strong>
+                                                <%= challenge.stats.solveRate.toFixed(1) %> %
+                                            </strong>
+                                        </div>
+
+                                        <progress
+                                            class="card-solve-progress"
+                                            max="100"
+                                            value="<%= challenge.stats.solveRate %>"
+                                            aria-label="Uždavinio išsprendimo rodiklis">
+                                        </progress>
+
+                                        <div class="card-first-solve">
+
+                                            <span data-en="First Solve:">
+                                                Pirmasis sprendimas:
+                                            </span>
+
+                                            <% if (challenge.stats.firstSolve) { %>
+
+                                                <strong>
+                                                    <%= challenge.stats.firstSolve.username %>
+                                                </strong>
+
+                                            <% } else { %>
+
+                                                <span data-en="None yet">Dar nėra</span>
+
+                                            <% } %>
+
+                                        </div>
+
+                                    </div>
                                     <!-- Nuoroda i uzdavini -->
                                     <% if (challenge.is_solved) { %>
 
