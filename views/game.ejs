@@ -2,49 +2,129 @@
 <html lang="lt" data-bs-theme="dark">
 <head>
     <%- include('partials/head') %>
-    <title data-en="RAM Game – CryptoCTF">RAM žaidimas – CryptoCTF</title>
+
+    <title data-en="Games – CryptoCTF">
+        Žaidimai – CryptoCTF
+    </title>
+
     <link rel="stylesheet" href="/css/challenges.css">
     <link rel="stylesheet" href="/css/game.css">
+    <link rel="stylesheet" href="/css/ram-raid.css">
 </head>
 
 <body class="challenges-page game-page d-flex flex-column min-vh-100">
-        <%- include('partials/navbar') %>
+
+    <%- include('partials/navbar') %>
+
     <main class="challenge-main container flex-grow-1">
-        <section class="challenge-hero game-hero" aria-labelledby="gameTitle">
-            <div class="challenge-hero-copy">
-                <h1 id="gameTitle" data-en="RAM Game">RAM Žaidimas</h1>
-                <p data-en="HELP SAM ALTMAN STEAL ALL THE CONSUMER RAM"
-                >PADĖK SEMUI ALTMANUI PAVOGTI VISĄ VARTOTOJŲ RAM ATMINTĮ</p>
-            </div>
-        </section>
 
-        <section class="game-panel mt-4" aria-label="Žaidimo aikštelė">
-            <div class="game-stats">
-                <div><span data-en="Eaten">Suvalgyta</span> <strong id="gameScore">0</strong></div>
-                <div><span data-en="Lives">Gyvybės</span> <strong id="gameLives">3</strong></div>
-                <div><span data-en="High score">Rekordas</span> <strong id="gameBest">0</strong></div>
-            </div>
+        <!-- Zaidimo pasirinkimas -->
+        <nav class="game-selector"
+             aria-label="Žaidimo pasirinkimas">
 
-            <canvas id="gameCanvas" width="720" height="400"
-                    aria-label="RAM medžioklės žaidimo aikštelė">
-                Tavo naršyklė nepalaiko „Canvas“.
-            </canvas>
+            <a href="/game"
+               class="game-select-button <%= gameMode === 'catcher' ? 'active' : '' %>"
+               <%= gameMode === 'catcher' ? 'aria-current="page"' : '' %>>
+                RAM Catcher
+            </a>
 
-            <div class="game-controls">
-                <p data-en="Use the arrow keys, move the mouse, or swipe across the game area.">
-                    Judėk rodyklėmis, pele arba brauk pirštu per aikštelę.
-                </p>
-                <p id="gameMessage" role="status"></p>
-                <button class="btn challenge-button" id="restartGame" type="button" disabled>
-                    Start Game
-                </button>
-            </div>
-        </section>
+            <a href="/game?mode=raid"
+               class="game-select-button <%= gameMode === 'raid' ? 'active' : '' %>"
+               <%= gameMode === 'raid' ? 'aria-current="page"' : '' %>>
+                RAM RAID
+            </a>
+
+        </nav>
+
+        <% if (gameMode === 'catcher') { %>
+
+            <!-- RAM Catcher -->
+            <section class="challenge-hero game-hero"
+                     aria-labelledby="gameTitle">
+
+                <div class="challenge-hero-copy">
+
+                    <h1 id="gameTitle">RAM Catcher</h1>
+
+                    <p data-en="HELP SAM ALTMAN STEAL ALL THE CONSUMER RAM">
+                        PADĖK SEMUI ALTMANUI PAVOGTI VISĄ VARTOTOJŲ RAM ATMINTĮ
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section class="game-panel mt-4"
+                     aria-label="Žaidimo aikštelė">
+
+                <div class="game-stats">
+
+                    <div>
+                        <span data-en="Eaten">Suvalgyta</span>
+                        <strong id="gameScore">0</strong>
+                    </div>
+
+                    <div>
+                        <span data-en="Lives">Gyvybės</span>
+                        <strong id="gameLives">3</strong>
+                    </div>
+
+                    <div>
+                        <span data-en="High score">Rekordas</span>
+                        <strong id="gameBest">0</strong>
+                    </div>
+
+                </div>
+
+                <canvas id="gameCanvas"
+                        width="720"
+                        height="400"
+                        aria-label="RAM medžioklės žaidimo aikštelė">
+
+                    Tavo naršyklė nepalaiko „Canvas“.
+
+                </canvas>
+
+                <div class="game-controls">
+
+                    <p data-en="Use the arrow keys, move the mouse, or swipe across the game area.">
+                        Judėk rodyklėmis, pele arba brauk pirštu per aikštelę.
+                    </p>
+
+                    <p id="gameMessage" role="status"></p>
+
+                    <button class="btn challenge-button"
+                            id="restartGame"
+                            type="button"
+                            disabled>
+                        Start Game
+                    </button>
+
+                </div>
+
+            </section>
+
+        <% } else { %>
+
+            <!-- RAM RAID -->
+            <%- include('partials/ram-raid') %>
+
+        <% } %>
+
     </main>
 
-        <%- include('partials/footer') %>
+    <%- include('partials/footer') %>
+    <%- include('partials/scripts') %>
 
-        <%- include('partials/scripts') %>
-    <script src="/js/game.js"></script>
-    </body>
+    <% if (gameMode === 'catcher') { %>
+
+        <script src="/js/game.js"></script>
+
+    <% } else { %>
+
+        <script src="/js/ram-raid.js"></script>
+
+    <% } %>
+
+</body>
 </html>

@@ -17,7 +17,14 @@ router.get('/', requireAuth, (req, res) => {
 
 // Zaidimo puslapis
 router.get('/game', requireAuth, (req, res) => {
-    res.render('game');
+
+    const gameMode = req.query.mode === 'raid'
+        ? 'raid'
+        : 'catcher';
+
+    res.render('game', {
+        gameMode
+    });
 });
 
 // Apie mus puslapis
